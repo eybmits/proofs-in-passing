@@ -4,6 +4,8 @@
 
 Every so often, a side question in my research leads to a result worth publishing in its own right. I collect those proofs, counterexamples, and algorithms here, and I’ll keep adding to the collection as I write them up.
 
+Each resolved problem comes with a full written argument. Where I use Lean, the entry links the formalization and describes which parts of the argument Lean checks.
+
 ## Results
 
 | Problem | Result | Why it matters | Proof and further reading |
@@ -18,3 +20,5 @@ Every so often, a side question in my research leads to a result worth publishin
 | [The sharp distance cap for G₂ symmetry sectors](results/g2-distance-cap/) | The largest eventual collective-error distance on a regular highest-weight ray is exactly four. | This settles Jakob’s question for every finite subgroup of compact G₂. Two further symmetries attain the bound. | [Two-page proof (PDF)](results/g2-distance-cap/proof.pdf) · [Character averages (Lean)](results/g2-distance-cap/lean/AdjointCertificate.lean) |
 
 [Research loop and problem selection](loop/) · [Research questions in progress](loop/problems/) · [First research session](loop/runs/2026-12-04/pilot.md)
+
+I publish exploratory studies and short papers in the companion archive [**Research Marginalia**](https://github.com/eybmits/research-marginalia#readme).
