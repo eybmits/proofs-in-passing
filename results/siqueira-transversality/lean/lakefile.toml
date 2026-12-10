@@ -1,0 +1,32 @@
+name = "siqueiraTransversality"
+version = "1.0.0"
+defaultTargets = ["TransversalityProof"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "TransversalityProof"
+roots = [
+  "Expansion",
+  "BoundedOrbit",
+  "Branch",
+  "Portrait",
+  "OrbitIntegral",
+  "Global",
+  "Analytic",
+  "Arithmetic",
+  "SmallOrder",
+  "ModTwo",
+  "SmallOdd",
+  "Trapping",
+  "LargeOrder",
+  "QuadraticCases",
+  "Conjecture",
+  "GermExistence",
+  "ThreeBranches",
+  "Proof",
+  "Rate",
+]

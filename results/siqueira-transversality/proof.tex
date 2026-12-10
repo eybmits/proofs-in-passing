@@ -1,0 +1,116 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=24mm,top=22mm,bottom=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{15333E}\definecolor{accent}{HTML}{136D68}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Transversality at every Misiurewicz parameter of a unicritical correspondence}}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[L]{\small\sffamily\color{ink}Proofs in Passing}\fancyfoot[R]{\small\sffamily\thepage}\renewcommand{\headrulewidth}{0pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\newcommand{\sectiontitle}[1]{{\Large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\lead}[1]{\par\smallskip\textbf{\color{ink}#1}\enspace}
+\newcommand{\abs}[1]{\lvert#1\rvert}\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}
+\begin{document}
+{\small\sffamily\bfseries\color{accent} COMPLEX DYNAMICS\hfill 10 DECEMBER 2026}\par\vspace{3mm}
+{\LARGE\bfseries\color{ink}Transversality at every Misiurewicz parameter\\[2pt]of a unicritical correspondence}\par\vspace{2mm}\hrule\vspace{1mm}
+For integers $p>q\ge2$, a point $z$ has $q$ possible successors $w$ when $z\ne0$, determined by $(w-c)^q=z^p$. A parameter $a$ is \emph{Misiurewicz} if $0$ has exactly one bounded forward orbit and that orbit is strictly preperiodic. Follow its critical value $z_0=a$ to its first cycle point $z_\ell$, with minimal entry time $\ell$ and exact period $n$. Continue its chosen branches holomorphically as $c$ varies, writing $z_j(c)$ for the resulting local functions and $z_j=z_j(a)$.
+
+\lead{Theorem.} For every such $p,q,a$, the critical relation $w(c)=z_{\ell+n}(c)-z_\ell(c)$ has a simple zero at $a$.
+
+This proves the conjecture in \href{https://arxiv.org/html/2509.07266v1#S1.SS5}{Siqueira, \S1.5}. By his Theorem B the Multibrot set and the filled Julia set have the same local scaling factor at $a$ and their limit models agree up to a nonzero complex factor. Mandap's \href{https://arxiv.org/html/2612.14856v1#S6}{Proposition 6.1} reduces the difficulty to quadratic branches. We give a norm version of that reduction and prove the remaining case by dyadic arithmetic and by a geometric argument using uniqueness.
+
+\lead{The orbit and its derivatives.} The critical value is strictly preperiodic with $\ell\ge1$. No $z_j$ is zero, since a return to $0$ would make the unique bounded orbit periodic. Also $z_j\ne a$ for $j>0$, as $0$ is the only predecessor of $a$. Set $r=p/q$ and $V_j=z'_j(a)$. Implicit differentiation of a single step gives
+\[
+ D_j=r\frac{z_j-a}{z_{j-1}},\qquad V_0=1,\qquad V_j=1+D_j V_{j-1}.
+\]
+Let $A=\ell-1$, $B=\ell+n-1$ and $\eta=z_B/z_A$. The closing equation gives $\eta^p=1$. Equality $\eta=1$ would put $z_A$ on the cycle one step earlier, since there is just one bounded continuation. The two derivatives at the closing step satisfy $D_{B+1}=D_{A+1}/\eta$. Therefore
+\[
+ w'(a)=D_{B+1}(V_B-\eta V_A),\qquad D_{B+1}\ne0.
+\]
+\lead{Why the orbit coordinates are algebraic integers.} Let $P$ be the finite set of orbit sites, including $a$. Every $x\in P$ has a successor $y\in P$, so $x^p=(y-a)^q$. Consider a monomial in the elements of $P$. If some exponent is at least $p$, replacing that factor $x^p$ by $(y-a)^q$ expresses the monomial as a sum of monomials of strictly smaller total degree, because $q<p$. By induction, the monomials with all exponents below $p$ span $\mathbb Z[P]$ over $\mathbb Z$. There are finitely many of them. A ring finite as a module over $\mathbb Z$ is integral over $\mathbb Z$, so all sites are algebraic integers.
+
+\newpage
+\sectiontitle{The exceptional quadratic relation}
+\lead{The reduction to $p=2q$.} Write $r=M/d$ in lowest terms, and set $s_j=(z_j-a)/z_{j-1}$. Since $s_j^q=z_{j-1}^{p-q}$, every $s_j$ is an algebraic integer. The recurrence $V_j=1+(M/d)s_jV_{j-1}$ gives
+\[
+ d^jV_j=d^j+ML_j,\qquad L_j\text{ an algebraic integer},
+\]
+by induction, with $L_0=0$ and $L_j=s_jd^{j-1}V_{j-1}$. If $w'(a)=0$, then $V_B=\eta V_A$. Substitution gives
+\[
+ d^{A+B}\frac{\eta-1}{M}=d^AL_B-\eta d^BL_A.
+\]
+Both $d^{A+B}(\eta-1)/M$ and $M(\eta-1)/M$ are integral. The multipliers are coprime, so B\'ezout's identity gives integrality of $(\eta-1)/M$. This nonzero algebraic integer has all complex conjugates of modulus at most $2/M$. The absolute norm of a nonzero algebraic integer is a positive integer. This forces $M\le2$. Since $M>d\ge1$, we have $M=2$, $d=1$. In this case every conjugate of $(\eta-1)/2$ has modulus exactly one. In particular $|\eta-1|=2$, so $\eta=-1$.
+
+\lead{Quadratic orbits.} Now $p=2q$ and each chosen branch is $z\mapsto c+u_jz^2$ with $u_j^q=1$. Put
+\[
+ F_0(T)=T,\qquad F_j(T)=T+u_jF_{j-1}(T)^2.
+\]
+Then $z_j=F_j(a)$, $V_j=F'_j(a)$ and $F'_j(T)\equiv1\pmod2$ coefficientwise. At any complex embedding let $U$ be the largest modulus among the finitely many orbit sites. A site with modulus $U$ has a successor of modulus at most $U$, whence $U^2\le U+|a|\le2U$. Thus every conjugate of every orbit point, including $a$, has modulus at most two.
+
+At the exceptional relation, $z_B=-z_A$ and vanishing would require $V_B=-V_A$. If $A=0$, then $u_Bz_{B-1}^2=-2a$. At any dyadic place $z_{B-1}$ reduces to zero, while $(V_B+V_0)/2=1+u_Bz_{B-1}V_{B-1}$ reduces to one. Hence $A\ge1$ at any proposed tangency.
+
+\lead{The two equations.} Set $x=z_{A-1}$, $y=z_{B-1}$, $\alpha=u_A$ and $\beta=u_B$. For $H=F_A+F_B$ and $K=H'/2$, tangency gives
+\begin{align*}
+ H(a)&=2a+\alpha x^2+\beta y^2=0,\\
+ K(a)&=1+\alpha x V_{A-1}+\beta y V_{B-1}=0.
+\end{align*}
+At any dyadic place, use bars for reduction in its residue field. If $\bar\alpha=\bar\beta$, then $\bar x^2=\bar y^2$, hence $\bar x=\bar y$, and the second equation reduces to $1=0$. This already excludes tangency for every power of two $q$, since all the labels then reduce to one. We turn to the other small branch counts next.
+
+\newpage
+\sectiontitle{Squaring in the finite orbit ring}
+Assume $4\nmid q$. Let $S=\mathbb Z[a,u_1,\ldots,u_{\ell+n}]$ and $E=S/2S$. The finitely many generators are algebraic integers, so $S$ is a finite $\mathbb Z$-module and $E$ is finite. It is nonzero, since $1/2$ is not an algebraic integer. Bars now denote classes in $E$. We will show that squaring is injective in this ring at a putative tangency.
+
+\lead{Every generator is a square modulo two.} Take the odd part $k$ of $q$, so $q\mid 2k$. For any $q$-th root $u$, $u^k=\pm1$ and $(u^{(k+1)/2})^2=\pm u$. In particular $\bar u$ is a square. From the two tangency equations on the preceding page we have
+\[
+ t=\bar\alpha\bar x^2=\bar\beta\bar y^2,\qquad
+ 1=\bar\alpha\bar x+\bar\beta\bar y,\qquad
+ 1=(\bar\alpha+\bar\beta)t.
+\]
+The last identity follows by squaring the middle one. Thus $\bar\alpha+\bar\beta$ is both a unit and a square. Each earlier orbit site reduces to $\bar a$ plus a square, including the initial site $a$ itself. Substituting these expressions for $\bar x,\bar y$ into the middle identity shows that $(\bar\alpha+\bar\beta)\bar a$ is a square. The inverse of a unit square is a square, so $\bar a$ is a square as well. In characteristic two the squaring map is a ring homomorphism. Its image contains every generator of $E$, so it is surjective, and finiteness makes it injective.
+
+\lead{Lifting to a congruence modulo four.} Apply the signed-square observation to $u=\alpha/\beta$, giving $\alpha=\epsilon\beta\rho^2$ with $\epsilon=\pm1$ and $\rho$ a power of $u$. The equality defining $t$ gives $(\bar\rho\bar x)^2=\bar y^2$. Injectivity gives $\rho x\equiv y\pmod{2S}$. Their squares therefore agree modulo $4S$, and $\alpha x^2\equiv\epsilon\beta y^2\pmod{4S}$. If $\epsilon=-1$, the equation $H(a)=0$ gives $a\in2S$. Every site then reduces to zero, contradicting $1=\bar\alpha\bar x+\bar\beta\bar y$. This also shows that $a\notin2S$ at any proposed tangency. If $\epsilon=1$, then $2z_A=\alpha x^2-\beta y^2\in4S$, so $z_A/2\in S$.
+
+\lead{The extremal conjugate.} The nonzero algebraic integer $z_A/2$ has all conjugates of modulus at most one. Its norm forces them all to have modulus one. In particular $|z_A|=2$. Its successor has modulus between $4-|a|$ and $2$, forcing $|a|=2$. Now $|1+u_1a|\le1$ and $|u_1a|=2$, so equality in the reverse triangle inequality gives $u_1a=-2$. Since $u_1^{-1}\in S$, this contradicts $a\notin2S$. This proves transversality for every $q$ indivisible by four.
+
+\newpage
+\sectiontitle{A bounded continuation for twelve or more branches}
+Let $q\ge12$, $b=|a|$. We first show $b>\sqrt3$. Otherwise $0<b\le2\cos(2\pi/q)$. At any $0<|z|\le b$ put $s=|z|^2$. At least two of the $q$ possible displacements make an angle of at most $2\pi/q$ with $-a$. Each successor then has squared modulus at most $b^2+s^2-2bs\cos(2\pi/q)\le b^2$, since $s\le b^2$. From $0$ the successor is $a$. The disk therefore allows indefinite bounded continuation. At $z=a$ two distinct choices give two bounded critical orbits, a contradiction.
+
+\lead{A viable annulus.} Set $m=3/4$, $R=11/6$. From every $z$ with $m\le|z|\le R$, some branch has a successor in the same annulus. To see this, write $s=|z|^2$ and $h(\theta)=|b e^{i\theta}-s|$. The successor moduli are values of $h$ on a rotated grid of mesh $2\pi/q$. The function increases on $[0,\pi]$ and is $b$-Lipschitz. Also $h(\pi)=b+s>R$.
+
+If $h(0)<m$, the interval on which $h$ increases from $m$ to $R$ has length at least $(R-m)/2=13/24>\pi/6\ge2\pi/q$, so it contains a grid angle. Otherwise use a grid angle within $\pi/q$ of zero. Since $17/10<b\le2$ and $9/16\le s\le121/36$, one has $|b-s|\le5/3$. The inequality $1-\cos(\pi/q)\le(\pi/12)^2/2<1/25$ gives
+\[
+ m^2\le h(\theta)^2\le (b-s)^2+2bs(1-\cos(\pi/q))
+ <\frac{25}{9}+\frac{121}{225}=\frac{746}{225}<R^2.
+\]
+Iterating the annulus choice gives a bounded continuation. Suppose the unique orbit first drops below $m$. Its predecessor $z$ has $|z|\ge m$ and $|z|^2\le b+|z_{\rm next}|<2+m<R^2$. It could instead continue inside the annulus forever. The two bounded orbits contradict uniqueness. Thus every $|z_j|\ge3/4$.
+
+\lead{Strict derivative growth.} Here $|D_1|=2b>3$ and every $|D_j|\ge3/2$. Hence $|V_1|\ge|D_1|-1>2$. Whenever $|V_j|>2$, the recurrence yields
+\[
+ |V_{j+1}|\ \ge\ \tfrac32 |V_j|-1\ >\ |V_j|.
+\]
+More precisely, $E_j=|V_j|-2$ satisfies $E_1\ge2b-3>0$ and $E_{j+1}\ge\tfrac32E_j$. The reverse triangle inequality gives an explicit lower bound
+\[
+ |w'(a)|\ \ge\ \bigl((3/2)^n-1\bigr)(3/2)^{\ell-1}(2|a|-3)>0.
+\]
+Since $b>\sqrt3$, we even have $|w'(a)|>\sqrt3-3/2$ throughout this range. Every integer $2\le q<12$ is a power of two or is indivisible by four. Together with the reduction this proves the theorem.\hfill$\square$
+
+\begin{center}
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[x=0.74cm,y=0.74cm]
+ \fill[accent!11,even odd rule] (0,0) circle (1.8333) (0,0) circle (.75);
+ \draw[accent!65] (0,0) circle (1.8333) (0,0) circle (.75);
+ \draw[ink!50,dashed] (1.85,0) circle (1.5);
+ \foreach \k in {0,...,11}{\fill[ink!65] ({1.85+1.5*cos(18+30*\k)},{1.5*sin(18+30*\k)}) circle (1.45pt);}
+ \foreach \k in {4,7}{\filldraw[fill=accent,draw=white,line width=.5pt] ({1.85+1.5*cos(18+30*\k)},{1.5*sin(18+30*\k)}) circle (3.1pt);}
+ \fill[ink] (0,0) circle (.8pt) (1.85,0) circle (.8pt);
+ \node[below,font=\scriptsize] at (0,0) {$0$};\node[below,font=\scriptsize] at (1.85,0) {$a$};
+\end{tikzpicture}
+\end{minipage}\hfill\begin{minipage}{0.53\linewidth}
+\small\textbf{One step with twelve branches.} The successors lie on a circle about $a$. Two of them enter the shaded annulus in this example ($a=1.85$, $|z|^2=1.5$). The proof guarantees at least one such choice from every point of the annulus.
+\end{minipage}
+\end{center}
+
+\smallskip\hrule\smallskip
+{\small \textbf{References.} C. Siqueira, \emph{Similarity between the Multibrot set and the Julia set of correspondences at Misiurewicz points}, \href{https://arxiv.org/abs/2509.07266}{arXiv:2509.07266} (2025), \S\S1.5--1.6. M. Mandap, \emph{A proof of Siqueira's transversality conjecture for coprime exponents}, \href{https://arxiv.org/abs/2612.14856}{arXiv:2612.14856} (2026), Propositions 6.1 and 6.3, \S7.4.}
+\end{document}
