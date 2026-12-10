@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,microtype,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{183848}\definecolor{accent}{HTML}{176968}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={A sharp guarantee for every 14 by 4 base}}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[L]{\small\color{ink}Proofs in Passing}\fancyfoot[R]{\small\thepage}\renewcommand{\headrulewidth}{0pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\raggedbottom
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\begin{document}
+{\small\sffamily\bfseries\color{accent} EXTREMAL COMBINATORICS \hfill 10 DECEMBER 2026}\par\vspace{5mm}
+{\LARGE\bfseries\color{ink} A sharp guarantee for every $14\times4$ base}\par
+\vspace{2mm}\hrule\vspace{2mm}
+Fix a maximum $C_4$-free set $F$ of cells on a $14\times4$ board. Write $R(F)$ for the largest number of disjoint pairs of other cells that can be added under the strengthened recursive-line rules. Each base cell and each selected pair counts as one edge. The choice of base matters because it changes where the remaining cells can be paired.
+
+\sub{The worst base attains exactly 37}
+Every maximum base admits at least 17 pairs. Some bases admit exactly 17. Thus
+\[
+        \min_F R(F)=17,\qquad \min_F \bigl(|F|+R(F)\bigr)=37.
+\]
+Chen and Chen's Problem~5.1 asks for the \emph{maximum} over bases. Its known interval remains $[37,38]$. The new guarantee applies even when the base is fixed in advance.
+
+\sub{Proof by fifteen finite certificates}
+Each maximum base has 20 cells. Six rows contain the six possible column pairs exactly once. Each of the other eight rows contains one base cell. Row and column relabeling reduces the possibilities to the partitions of eight into at most four parts. Written in increasing order and padded with zeros, the fifteen types are
+\[
+\begin{array}{lllll}
+0008 &0017&0026&0035&0044\\
+0116&0125&0134&0224&0233\\
+1115&1124&1133&1223&2222.
+\end{array}
+\]
+For every type the accompanying certificate gives 17 disjoint pairs and two holes. To check a certificate, start with the prescribed values at holes, on lines, and at complementary selected diagonals. Transfer a known value across a rectangle. After identifying both ends of a selected pair, substitute either representative in a known relation. For each of the fifteen boards this produces all prescribed values. In particular every selected pair is identified and all $\binom{37}{2}=666$ distinct labels are mutually orthogonal. Relabeling carries the corresponding certificate to any base of the same type. This proves the lower bound. Chen and Chen already excluded a hole-free completion for $0008$, so this base proves sharpness.\hfill$\square$
+
+\sub{What is formally checked}
+The supplied Lean 4 traces check the concrete base of each type, its counts and every cell-pair derivation under the stated rules. The classification of maximum bases and the published upper bound for $0008$ enter separately. The original paper's Definition~2.1 gives the mathematical meaning of the encoded rules.
+\sub{An independent restriction on a 38-edge example}
+Among boards whose singleton cells and matched pairs admit a nonidentity row and column relabeling, the exact maximum is also 37. At 38 a symmetry fixing the columns would leave a hole-free board on its fixed rows, contrary to parity or the known smaller maxima. Thus the symmetry group embeds in $S_4$. An exhaustive check rules out lifts of both involution types and of a three-cycle. A symmetric 37-board attains the upper bound. The accompanying symmetry proof gives the classification and replay instructions.
+\newpage
+\sub{A second base that attains the minimum}
+The fixed-base optimum for $0017$ is also 37. A 38-edge board would match all 36 cells outside its base. The following finite exclusion covers every such matching. The first page establishes the matching lower bound.
+
+For columns $c,d$, write $a_c$ for the number of singleton rows based in $c$, $h_c$ for same-column pairs and $p_{cd}$ for pairs crossing from $c$ to $d$. Every perfect matching must satisfy
+\[
+2h_c+\sum_{d\ne c}p_{cd}=11-a_c,\qquad
+h_c+h_d+p_{cd}\le 9-a_c-a_d.
+\]
+For the inequality, retain the two columns, all rows supporting the chosen pairs, and the distinguished row with both base cells in $c,d$. If $r$ rows remain and $b$ have neither cell in the base, there are $r-b+1$ remaining base cells. Any sum of squares of bilinear forms on $\mathbb R^r\times\mathbb R^2$ can be expressed using at most $r+1$ squares. An admissible complete subfamily is irreducible, so it contains at most $b$ selected pairs. Applying this bound to every subfamily gives a Hall matching to incident eligible rows. A corresponding three-column check follows from the known upper bound $z_{\rm RL}(r,3)\le2r$ on the retained maximum bases.
+
+The integer conditions leave seven labeled profiles for $0017$. Swapping the two columns with no singleton rows leaves five inequivalent profiles. The exact search enumerates disjoint pairs on each profile. It uses complete-edge deletion to reject any partial family already failing closure, Hall tests on incident rows, and exact residual matching feasibility. A terminal transfer path between two singleton ends with no possible ground excludes any completion containing it. Untouched rows with identical bases may be relabeled. The implementation and its mathematical notes detail each pruning rule and the branch coverage.
+
+Three profiles were exhausted directly. A fourth has one vertical pair in a light column. Its endpoints must have disjoint base-column sets by the two-column Hall bound. Up to permutation of the seven identical singleton rows, this gives three choices, each of which was exhausted. The last profile has eight choices for the first pair. All eight were exhausted, with the largest root split into thirty subtrees. None reaches an admissible matching. The finite upper bound was checked by native enumeration. The positive certificates are checked in Lean.\hfill$\square$
+
+The two excluded distributions are the only ones having seven or eight singleton rows based in a single column. Consequently any board attaining 38 must put at most six singleton rows in each column. Thirteen possible distributions remain.
+
+\sub{Sources and reproduction}
+\small Z. Chen and Y. Chen, \href{https://arxiv.org/abs/2609.11093}{\emph{Recursive-Line Zarankiewicz Numbers with Four Columns}}, §§2--5. N. Lebedev, \href{https://arxiv.org/abs/2610.05442}{\emph{Asymptotic equivalence and exact values for second-order Zarankiewicz numbers}}, §1. J. L\"ofberg and L. Qi, \href{https://arxiv.org/abs/2608.30555}{three-column theorem and recursive-line verifier}. G. Blekherman et al., \href{https://doi.org/10.1093/imrn/rnx113}{low-rank sums of squares on varieties of minimal degree}. The repository entry supplies the witnesses, Lean generator, exact search and instructions.
+\end{document}

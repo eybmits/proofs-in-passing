@@ -1,0 +1,60 @@
+{
+  "excluded_profiles": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "profile1_excluded_vertical_orbits": [
+    "9,25",
+    "5,29",
+    "25,29"
+  ],
+  "profile3_excluded_roots": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "profile3_roots56_depth3_offset": 6,
+  "profile3_root7_depth3_count": 30,
+  "profile3_root7_baseline_last_proved_zero_based": 23,
+  "profile3_root7_split_proved_zero_based": {
+    "16-22": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "23-29": [
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "26-26": [
+      26
+    ],
+    "27-28": [
+      27,
+      28
+    ],
+    "29-29": [
+      29
+    ]
+  },
+  "profile3_root7_remaining_zero_based": [],
+  "complete_skeleton_exclusion": true
+}

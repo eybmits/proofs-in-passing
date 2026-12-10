@@ -1,0 +1,154 @@
+{
+  "historical_builds": {
+    "z14type-reader5": {
+      "source": "history/reader5/type_search.cpp",
+      "source_sha256": "65d3f519dc4279b6655d7aaf6398910ecb95a0a400bc2f1420644e63f4c8c786",
+      "historical_binary_sha256": "58b0d7dd1bc755424d87459d95ae1e5c9ee3978bf4fc3f08c20e8ede1a3ab650",
+      "historical_build_argv": [
+        "clang++",
+        "-std=c++17",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "type_search.cpp",
+        "-o",
+        "z14type-reader5"
+      ],
+      "reconstructed_binary_byte_identical": true
+    },
+    "z14type-reader9": {
+      "source": "history/reader9/type_search.cpp",
+      "source_sha256": "773e7ecee21b26f267776a4553f99b6655ab0623423b88a04a10ec9f8f72bbdf",
+      "historical_binary_sha256": "907b069b5cc261ff4435781938e5711e8fe82966bebacca34b14acca777cada7",
+      "historical_build_argv": [
+        "clang++",
+        "-std=c++17",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "type_search.cpp",
+        "-o",
+        "z14type-reader9"
+      ],
+      "reconstructed_binary_byte_identical": true
+    },
+    "z14type-reader10": {
+      "source": "type_search.cpp",
+      "source_sha256": "d796869c0b315eade432a0e545de78c645efda1d79f9beb79683398f24b5a337",
+      "historical_binary_sha256": "f210029ecfb6c829d8f2fa92096820696fdea9d61cd43c95fb73ccc11bfa8bbc",
+      "historical_build_argv": [
+        "clang++",
+        "-O3",
+        "-std=c++17",
+        "-DNDEBUG",
+        "type_search.cpp",
+        "-o",
+        "z14type-reader10"
+      ],
+      "reconstructed_binary_byte_identical": true
+    }
+  },
+  "historical_jobs": {
+    "profile5": {
+      "argv": [
+        "z14type-reader5",
+        "0017",
+        "1720",
+        "tips",
+        "extra",
+        "residual",
+        "profile=5"
+      ],
+      "stdout": "type_0017_profile5.out",
+      "stderr": "type_0017_profile5.log",
+      "stdout_sha256": "5408b5c05a464c7995676845169ab8cc3f6a841e1b174387280420b16a5a2f37",
+      "stderr_sha256": "628b96f65c6ff35dddc95f66f108740293b3763f9cedefc938b23e38ab9002e9"
+    },
+    "profile2": {
+      "argv": [
+        "z14type-reader9",
+        "0017",
+        "1260",
+        "tips",
+        "extra",
+        "residual",
+        "swap",
+        "profile=2"
+      ],
+      "stdout": "type_0017_profile2.out",
+      "stderr": "type_0017_profile2.log",
+      "stdout_sha256": "5408b5c05a464c7995676845169ab8cc3f6a841e1b174387280420b16a5a2f37",
+      "stderr_sha256": "3ee002d8fd264c994ce1a06af8cf3d3470039edc5e158c1ad2f53245a2aeaff6"
+    },
+    "profile0": {
+      "argv": [
+        "z14type-reader9",
+        "0017",
+        "1130",
+        "tips",
+        "extra",
+        "residual",
+        "swap",
+        "profile=0"
+      ],
+      "stdout": "type_0017_profile0.out",
+      "stderr": "type_0017_profile0.log",
+      "stdout_sha256": "5408b5c05a464c7995676845169ab8cc3f6a841e1b174387280420b16a5a2f37",
+      "stderr_sha256": "2890b86b78b164127238fb379d791ff62f0f16f6420a8aebf6d07ced16c59b19"
+    },
+    "profile1_vertical0": {
+      "argv": [
+        "z14type-reader9",
+        "0017",
+        "975",
+        "tips",
+        "extra",
+        "residual",
+        "profile=1",
+        "force=9,25"
+      ],
+      "stdout": "type_0017_profile1_vertical0.out",
+      "stderr": "type_0017_profile1_vertical0.log",
+      "stdout_sha256": "5408b5c05a464c7995676845169ab8cc3f6a841e1b174387280420b16a5a2f37",
+      "stderr_sha256": "7aaf503ae964ccaf37c6a1834370b2d142bdd2c595073b425f2041d91984992d",
+      "budget_provenance": "Controller computed floor(deadline_monotonic - now_monotonic - 5). Reconstructed from receipt creation time and recorded wall/monotonic origins; 975 seconds additionally observed in the process table."
+    },
+    "profile1_vertical1": {
+      "argv": [
+        "z14type-reader9",
+        "0017",
+        "809",
+        "tips",
+        "extra",
+        "residual",
+        "profile=1",
+        "force=5,29"
+      ],
+      "stdout": "type_0017_profile1_vertical1.out",
+      "stderr": "type_0017_profile1_vertical1.log",
+      "stdout_sha256": "5408b5c05a464c7995676845169ab8cc3f6a841e1b174387280420b16a5a2f37",
+      "stderr_sha256": "de23ed861cee38d74b79a5d6fede334ae319e1c8562e86f54b8ca10e5cdfb9ba",
+      "budget_provenance": "Controller computed floor(deadline_monotonic - now_monotonic - 5). Reconstructed from receipt creation time and recorded wall/monotonic origins; 975 seconds additionally observed in the process table."
+    },
+    "profile3_root7_split29-29": {
+      "argv": [
+        "z14type-reader10",
+        "0017",
+        "399",
+        "tips",
+        "extra",
+        "residual",
+        "profile=3",
+        "start=7",
+        "stop=7",
+        "split=3,29,29"
+      ],
+      "stdout": "type_0017_profile3_root7_split29-29.out",
+      "stderr": "type_0017_profile3_root7_split29-29.log",
+      "stdout_sha256": "b90e1eef051fcd084843f299da80d5bc6926de824818256b3ffb47cc9687a58e",
+      "stderr_sha256": "50e96a422893d1775cb46e3fae7de9486d3e6030c961e2e329f3cc0334691186"
+    }
+  },
+  "compiler": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+  "public_path_convention": "Historical executable arguments are shown by filename. All source and receipt references are relative to the exclusion directory."
+}

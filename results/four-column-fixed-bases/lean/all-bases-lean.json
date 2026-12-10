@@ -1,0 +1,77 @@
+[
+  {
+    "type": "0017",
+    "exit_code": 0,
+    "output": "'Base0017.every_prescribed_value' depends on axioms: [propext, Quot.sound]\n'Base0017.base_check' depends on axioms: [propext]\n'Base0017.counts_check' does not depend on any axioms\n"
+  },
+  {
+    "type": "0008",
+    "exit_code": 0,
+    "output": "'Base0008.every_prescribed_value' depends on axioms: [propext, Quot.sound]\n'Base0008.base_check' depends on axioms: [propext]\n'Base0008.counts_check' does not depend on any axioms\n"
+  },
+  {
+    "type": "0026",
+    "exit_code": 0,
+    "output": "'Base0026.every_prescribed_value' depends on axioms: [propext, Quot.sound]\n'Base0026.base_check' depends on axioms: [propext]\n'Base0026.counts_check' does not depend on any axioms\n"
+  },
+  {
+    "type": "0035",
+    "exit_code": 0,
+    "output": "'Base0035.every_prescribed_value' depends on axioms: [propext, Quot.sound]\n'Base0035.base_check' depends on axioms: [propext]\n'Base0035.counts_check' does not depend on any axioms\n"
+  },
+  {
+    "type": "0044",
+    "exit_code": 0,
+    "output": "'Base0044.every_prescribed_value' depends on axioms: [propext, Quot.sound]\n'Base0044.base_check' depends on axioms: [propext]\n'Base0044.counts_check' does not depend on any axioms\n"
+  },
+  {
+    "type": "0116",
+    "exit_code": 0,
+    "output": "'Base0116.every_prescribed_value' depends on axioms: [propext, Quot.sound]\n'Base0116.base_check' depends on axioms: [propext]\n'Base0116.counts_check' does not depend on any axioms\n"
+  },
+  {
+    "type": "0125",
+    "exit_code": 0,
+    "output": "'Base0125.every_prescribed_value' depends on axioms: [propext, Quot.sound]\n'Base0125.base_check' depends on axioms: [propext]\n'Base0125.counts_check' does not depend on any axioms\n"
+  },
+  {
+    "type": "0134",
+    "exit_code": 0,
+    "output": "'Base0134.every_prescribed_value' depends on axioms: [propext, Quot.sound]\n'Base0134.base_check' depends on axioms: [propext]\n'Base0134.counts_check' does not depend on any axioms\n"
+  },
+  {
+    "type": "0224",
+    "exit_code": 0,
+    "output": "'Base0224.every_prescribed_value' depends on axioms: [propext, Quot.sound]\n'Base0224.base_check' depends on axioms: [propext]\n'Base0224.counts_check' does not depend on any axioms\n"
+  },
+  {
+    "type": "0233",
+    "exit_code": 0,
+    "output": "'Base0233.every_prescribed_value' depends on axioms: [propext, Quot.sound]\n'Base0233.base_check' depends on axioms: [propext]\n'Base0233.counts_check' does not depend on any axioms\n"
+  },
+  {
+    "type": "1115",
+    "exit_code": 0,
+    "output": "'Base1115.every_prescribed_value' depends on axioms: [propext, Quot.sound]\n'Base1115.base_check' depends on axioms: [propext]\n'Base1115.counts_check' does not depend on any axioms\n"
+  },
+  {
+    "type": "1124",
+    "exit_code": 0,
+    "output": "'Base1124.every_prescribed_value' depends on axioms: [propext, Quot.sound]\n'Base1124.base_check' depends on axioms: [propext]\n'Base1124.counts_check' does not depend on any axioms\n"
+  },
+  {
+    "type": "1133",
+    "exit_code": 0,
+    "output": "'Base1133.every_prescribed_value' depends on axioms: [propext, Quot.sound]\n'Base1133.base_check' depends on axioms: [propext]\n'Base1133.counts_check' does not depend on any axioms\n"
+  },
+  {
+    "type": "1223",
+    "exit_code": 0,
+    "output": "'Base1223.every_prescribed_value' depends on axioms: [propext, Quot.sound]\n'Base1223.base_check' depends on axioms: [propext]\n'Base1223.counts_check' does not depend on any axioms\n"
+  },
+  {
+    "type": "2222",
+    "exit_code": 0,
+    "output": "'Base2222.every_prescribed_value' depends on axioms: [propext, Quot.sound]\n'Base2222.base_check' depends on axioms: [propext]\n'Base2222.counts_check' does not depend on any axioms\n"
+  }
+]

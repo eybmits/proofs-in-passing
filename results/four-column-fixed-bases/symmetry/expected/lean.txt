@@ -1,0 +1,3 @@
+'Symmetric37.every_prescribed_value' depends on axioms: [propext, Quot.sound]
+'Symmetric37.symmetry_check' depends on axioms: [propext]
+'Symmetric37.counts_check' does not depend on any axioms
