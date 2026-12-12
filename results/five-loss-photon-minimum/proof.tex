@@ -1,0 +1,160 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=21mm,bottom=22mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,booktabs,array,xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black,pdftitle={Twenty-eight photons are necessary and sufficient to correct five losses in two modes}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Five-loss correction in two modes}\fancyhead[R]{\small Exact photon-number threshold}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.25pt}\setlength{\headheight}{13pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 0.6pt}\setcounter{secnumdepth}{0}
+\newcommand{\tr}{\operatorname{Tr}}\newcommand{\End}{\operatorname{End}}\newcommand{\id}{\mathbb I}\newcommand{\sym}{\operatorname{Sym}}\newcommand{\SU}{\mathrm{SU}(2)}\newcommand{\ket}[1]{\lvert #1\rangle}\newcommand{\bra}[1]{\langle #1\rvert}\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}\newcommand{\vvec}{\mathrm{vec}}\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\sprod}[2]{\langle #1,#2\rangle}\newcommand{\eqn}[1]{\eqref{#1}}
+\begin{document}
+\thispagestyle{plain}
+{\Large\bfseries Twenty-eight photons are necessary and sufficient\\[2pt] to correct five losses in two modes\par}
+\vspace{2pt}{\small 12 December 2026}\par\vspace{4pt}
+\textbf{Abstract.} A qubit encoded in two bosonic modes at fixed total photon number can correct every loss pattern of order at most five precisely at a minimum cost of 28 photons. Giannisis Manes, Subramanian and Jiang constructed the 28-photon code and identified 26 and 27 as the unresolved lengths. We exclude both by exact rational certificates valid for arbitrary complex encoders and degenerate codes. At 27 photons, an explicit rational point satisfies the ordinary three-copy relaxation. Requiring positivity of the partial transpose of the first--third swap times the moment, an inequality of Rains, excludes every such point. The scalar, ordinary three-copy, and strengthened three-copy relaxations first admit 26, 27, and 28 photons, respectively.
+
+\section{The coding problem}
+Let $V=\sym^n(\C^2)$ be the two-mode sector of total photon number $n$. An ordered word in the annihilators $a_0,a_1$ represents loss of its indicated photons. At a fixed length $s$ the annihilators commute, giving the $s+1$ patterns $A_{s,r}=a_0^{s-r}a_1^r$, $0\le r\le s$. In the loss channel with common transmissivity $0<\eta<1$, each Kraus operator restricted to the fixed sector is a scalar multiple of its corresponding word. Outputs of different word lengths lie in orthogonal photon-number sectors. The Knill--Laflamme condition for five losses thus asks for a rank-two orthogonal projector $P$ on $V$ satisfying
+\begin{equation}
+ P A_{s,r}^{\dagger} A_{s,t}P=c_{srt}P,\qquad 0\le r,t\le s\le5 . \label{KL}
+\end{equation}
+The scalars $c_{srt}$ may be nonzero. Under the spin-$j$ identification $j=n/2$, the span of these products is the sum of operator spins $0,\ldots,\min(5,n)$ in $\End(V)$. Indeed, at order $s\le n$ the products are the image of the adjoint of the $s$-particle reduction, up to normalization. This adjoint is injective on operators on $\sym^s(\C^2)$. Evaluating its image on $n$-particle coherent powers gives the $s$-particle coherent-state symbol, which determines every entry by polarization. Coupling spin $s/2$ with its dual gives precisely the listed spins through $s$. This is also the condition for a pointwise permutation-invariant qubit code to have distance at least six.
+
+\textbf{Theorem.} The least $n$ admitting a complex two-dimensional code satisfying \eqn{KL} is $28$.
+
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+Necessary conditions & $1\le n\le25$ & $n=26$ & $n=27$ & $n=28$\\\midrule
+Scalar MacWilliams and shadow inequalities & excluded & feasible & feasible & feasible\\
+Ordinary three-copy system \cite{zhang} & excluded & excluded & feasible & feasible\\
+Three copies with the Rains swap inequality & excluded & excluded & excluded & feasible\\\bottomrule
+\end{tabular}\end{center}
+Fig.~3 of \cite{gmsj} first permits distance six at $n=26$. The exact scalar checks below cover every smaller positive length. The exclusions at 26 and 27 supply the missing lower bound. The octahedral code in Supplement VII.3 of \cite{gmsj} supplies the matching upper bound. Our lower bound assumes no symmetry of the code plane beyond membership in $V$ and makes no use of monotonicity of code existence.
+
+\newpage
+\section{What a code forces on its third moment}
+Write $P_g=U_gPU_g^\dagger$ for collective spin rotations and $\Omega=\int_{\SU}P_g^{\otimes3}\,dg$ for normalized Haar measure. Its trace is $2^3=8$. It commutes with the collective action and all copy permutations. Let $F=F_{13}$ exchange the first and third copies. If $E$ has operator spin at most five, rotation preserves the detected space, so $P_gEP_g=\tr(P_gE)P_g/2$. For arbitrary $A,B,C,E$ the measured partial trace satisfies
+\begin{align}
+ \tr_3[(\id\otimes\id\otimes E)F(A\otimes B\otimes C)]&=(CEA)\otimes B,\nonumber\\
+ \tr_3[(\id\otimes\id\otimes E)(A\otimes B\otimes C)]&=\tr(EC)(A\otimes B).\label{elementary}
+\end{align}
+For example, the first contraction sums $E_{ts}A_{si'}B_{jj'}C_{it}$ over $s,t$. Subtracting half the second identity and averaging yields the linear detection equations
+\begin{equation}
+ \tr_3[(\id\otimes\id\otimes E)(F\Omega-\Omega/2)]=0 .\label{lift}
+\end{equation}
+
+\textbf{A positive seed.} Let $u_0,u_1$ be orthonormal codewords, and write $\ket{abc}=u_a\otimes u_b\otimes u_c$. The positive sum
+\[
+ S=\proj{000}+\proj{111}+3\proj{001}+3\proj{110}
+\]
+has symmetric first and second factors. Its average over copy permutations equals $P^{\otimes3}$: each constant word occurs with coefficient one, and the three placements of each mixed word also acquire coefficient one. Twirling $S$ over the physical rotations produces a positive seed supported on the $+1$ eigenspace of $F_{12}$. Permutation averaging this seed recovers $\Omega$. This construction retains moment components of mixed permutation symmetry. In the Dicke basis the rotation matrices are closed under complex conjugation, the detected tensor space is conjugation invariant, and the permutation matrices are real. Replacing the twirled seed and moment by their averages with their entrywise conjugates gives real symmetric multiplicity blocks. Every equality and positivity condition used below survives this averaging. The argument applies to a complex $P$ without imposing reality on the codewords.
+
+\textbf{The swap inequality.} Let $Y\ket{j,m}=(-1)^{j-m}\ket{j,-m}$ and $\Theta_3(X)=Y_3X^{T_3}Y_3^\dagger$, with transpose on the third physical factor. The identity $Y\overline{U_g}Y^\dagger=U_g$ restores covariance after transposition. The ordinary condition $\Theta_3(\Omega)\succeq0$ follows from the product form of the integrand. Rains's Theorem~7.1 and Lemma~7.2 \cite{rains} also give
+\begin{equation}
+ \Theta_3(F\Omega)\succeq0.\label{rains}
+\end{equation}
+In fact $(P\otimes P)F_{13}=(P\otimes\id)F_{13}(P\otimes\id)$ on slots one and three. Since the partially transposed swap is the outer product of $\vvec(\id)$ with itself, the full untwirled result before conjugation by $Y_3$ is
+\[
+ (FP^{\otimes3})^{T_3}=\proj{\vvec(P)}_{13}\otimes P_2,
+ \qquad \vvec(P)=\sum_{ik}P_{ik}\ket{i}\ket{k}.
+\]
+It is positive for each rotated projector. This argument identifies the copy order and complex conjugation in the constraint. Stempin et al.\ used this three-copy swap test in another setting \cite{stempin}. Here it separates two tests of the same copy order at the first unresolved odd length.
+
+\newpage
+\section{Finite blocks and the exact separating functional}
+Couple physical spins one and two to $a$ and then couple $a$ with $j$ to total spin $J$. The multiplicity index runs over the integers
+\[
+ I_J=\{a: |J-j|\le a\le\min(n,J+j)\},\qquad
+ 2J=n\bmod2,\ n\bmod2+2,\ldots,3n .
+\]
+An invariant operator has blocks $X_J\otimes\id_{2J+1}$ in this basis. To give the exact coordinate conventions define
+\[
+ \delta(x,y,z)=\frac{(x+y-z)!(x-y+z)!(-x+y+z)!}{(x+y+z+1)!},\quad
+ d_{Ja}=q_{Ja}\sqrt{(2a+1)\delta(j,j,a)\delta(j,J,a)} .
+\]
+Here $q_{Ja}$ is the unique power of two making $1\le d_{Ja}<2$. Put $D_J=\mathrm{diag}(d_{Ja})$ and $X_J=D_J Z_J D_J$. If $\widehat F_J$ is the orthonormal matrix of $F_{13}$, set $R_J=D_J^{-1}\widehat F_JD_J$ and $D^{12}_J=\mathrm{diag}((-1)^{n-a})$. Let $I_+$ denote the inclusion of the columns with $n-a$ even. The real symmetric seed parametrization is
+\begin{equation}
+ Z_J=\tfrac13\sum_{W\in\{I_+,\ R_JI_+,\ D^{12}_JR_JI_+\}} W H_J W^T,\qquad H_J\succeq0 .\label{seed}
+\end{equation}
+Indeed, the six permutations give these three column maps twice each on the first-pair symmetric support. In these coordinates the physical trace is $\tau(Z)=\sum_J (2J+1)\tr(D_J^2Z_J)=8$. The block of $F\Omega$ is represented by $R_J Z_J$; it is symmetric because $F$ commutes with $\Omega$.
+
+Write $L_{\ell ab}(Z)$ for the scalar row of \eqn{lift} testing a rank-$\ell$ operator on the third slot against the rank-$\ell$ transition between pair spins $a,b$. The normalization is given on the following page. Write $C_J(Z)$ for the $J$ block of \eqn{rains} in the same congruence coordinates. The swap can couple opposite parities of $a,b$ in this block. The certificates contain a trace multiplier $y_0=-1/16$, rational row weights $y_{\ell ab}$, and positive matrices $Q_J$ for selected total spins. For every choice of symmetric seeds define $S_J$ by pulling back the linear functional
+\begin{equation}
+ y_0\tau(Z)+\sum_{\ell ab}y_{\ell ab}L_{\ell ab}(Z)-\sum_J\tr[Q_J C_J(Z)]
+   =\sum_J\tr(S_J H_J).\label{dual}
+\end{equation}
+This equality fixes the entire seed slack, including its off-diagonal entries. The checker reconstructs each $S_J$ from \eqn{seed} and \eqn{dual}; it does not read a proposed slack matrix from the certificate.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+$n$ & detection rows & supplied $Q_J$ & seed slacks & $Q_J$ pivots & $S_J$ pivots & $8y_0$\\\midrule
+26&313&4&39&98&280&$-1/2$\\
+27&328&14&41&210&301&$-1/2$\\\bottomrule
+\end{tabular}\end{center}
+At 26 the supported $2J$ are $28,30,32,34$; at 27 they are $1,3,\ldots,27$. All listed pivots are strictly positive in exact rational $LDL^T$ elimination. A physical seed would satisfy $L_{\ell ab}=0$, $H_J\succeq0$, and $C_J(Z)\succeq0$. Equation~\eqn{dual} would give $-1/2=\sum_J\tr(S_JH_J)+\sum_J\tr(Q_JC_J(Z))\ge0$. This proves both exclusions. Neither sparse witness needs scalar inequality multipliers or the ordinary partial-transpose multipliers.
+
+\newpage
+\section{Reconstructing the coefficient maps}
+The following magnetic-basis contractions specify the rows and signs without a choice of Racah notation. Write $C^{LM}_{au,bv}=\langle a,u;b,v\mid L,M\rangle$ for real Condon--Shortley Clebsch--Gordan coefficients, zero outside their selection rules. The orthonormal three-spin coefficient at total magnetic number $M$ is
+\[
+ U^{JM}_{m_1m_2m_3,a}=C^{a,m_1+m_2}_{jm_1,jm_2}\,C^{JM}_{a,m_1+m_2;jm_3}.
+\]
+At $M=J$, $\widehat F_{J,ab}=\sum_{m_1m_2m_3}U^{JJ}_{m_1m_2m_3,a}U^{JJ}_{m_3m_2m_1,b}$. For a lifted row take the positive square root $\kappa_{\ell ab}$ and put
+\[
+ \kappa_{\ell ab}^{2}=(2a+1)(2b+1)\delta(j,j,a)\delta(j,j,b)\delta(a,b,\ell)\delta(j,j,\ell),
+ \qquad L_{\ell ab}=\sum_J h_{Jab\ell}[(R_J-\id/2)Z_J]_{ab} .
+\]
+Terms with either index outside $I_J$ vanish. The kernel consists of the $q=0$ tensor contractions
+\begin{align*}
+ h_{Jab\ell}={d_{Ja}d_{Jb}\over\kappa_{\ell ab}}
+ \sum_{u,m} &(-1)^{b-u+j-m} C^{\ell0}_{a u,b(-u)} C^{\ell0}_{j m,j(-m)}\\[-2pt]
+ &\hspace{8mm}\cdot C^{J,u+m}_{a u,j m} C^{J,u+m}_{b u,j m} .
+\end{align*}
+The sum uses the pair transition $\sum_u(-1)^{b-u}C^{\ell0}_{a u,b(-u)}\ket{a,u}\bra{b,u}$ and the corresponding tensor on the third copy. Rotational covariance determines the other magnetic components; every row displayed already follows by testing these two tensors in \eqn{lift}. All ranks used are $0\le\ell\le5$ and $|a-b|\le\ell\le a+b$.
+
+For time reversal let $M^K_{ab}=\sum_M\ket{K,M;a}\bra{K,M;b}$ be a multiplicity matrix unit tensored with the identity. Its image in the $J$ block follows by moving the two third indices across the bra and ket and changing their signs. With $u=J-s$, $v=J-t$, and $m'=J-s-t$, the scaled transfer entry is
+\begin{align*}
+ t_{JK;ab}={d_{Ka}d_{Kb}\over d_{Ja}d_{Jb}}
+ \sum_{s,t=-j}^j &(-1)^{2j-s-t}C^{JJ}_{a u,j s}C^{JJ}_{b v,j t}\\[-2pt]
+ &\hspace{8mm}\cdot C^{K m'}_{a u,j(-t)}C^{K m'}_{b v,j(-s)} .
+\end{align*}
+Thus $[C_J(Z)]_{ab}=\sum_K t_{JK;ab}(R_K Z_K)_{ab}$, on all allowed ordered pairs. These formulas can be evaluated exactly by storing a real coefficient $c$ as its signed square $c|c|$. For each term the positive rescaling makes the absolute square a rational square; integer square roots of numerator and denominator recover its magnitude, and the signed factors recover its sign. The independent magnetic replay checks this property at every extraction. The shorter default replay uses factorial Racah sums in the same coordinates. The baseline checkers adapt Xiang's MIT-licensed rational verification routines \cite{xiang}. Once each functional is formed on the full $Z_J$ block, take its symmetric part $G_J$ and compute $S_J=\sum_W W^T G_J W/3$. This is also a direct recipe for \eqn{dual}.
+
+\section{The scalar threshold}
+\small
+Choose orthonormal spin tensors $T_{\ell q}$ for the Hilbert--Schmidt inner product. Define $A_\ell=\sum_q|\tr(PT_{\ell q})|^2$ and $B_\ell=\sum_q\tr(PT_{\ell q}P T_{\ell q}^\dagger)$. The scalar transform \cite{gmsj,okada} is $B=MA$, where
+\[
+ M_{\ell a}=(-1)^{n+\ell+a}(2\ell+1)\begin{Bmatrix}j&j&a\\j&j&\ell\end{Bmatrix}.
+\]
+The equations are $A_0=4/(n+1)$, $\sum A_\ell=2$, and $B_\ell=A_\ell/2$ through spin $\min(n,5)$. The other conditions are $A\ge0$, $B_\ell\ge A_\ell/2$ above that cutoff, and the shadow inequalities $M\,\mathrm{diag}((-1)^a)A\ge0$, all entrywise.
+
+Time reversal sends the rank-$a$ Hermitian component of $P$ to $(-1)^a$ times itself. Pairing $P$ with its time reverse thus gives cross-enumerators $\mathrm{diag}((-1)^a)A$ and $M\,\mathrm{diag}((-1)^a)A$. The latter traces products of positive operators. Rational Farkas vectors exclude every $1\le n\le25$ and explicit rational $A$'s pass at 26 and 27. At zero photons the sector has dimension one, and the two scalar normalizations themselves disagree.
+
+\newpage
+\section{Why the ordinary three-copy system stops at 27}
+Zhang's ordinary system uses the seed, trace and lifted equations, $\Theta_3(\Omega)\succeq0$, and scalar inequalities on $\tr_3(\Omega)/2$. Write $W=\tr_3(\Omega)/2$, so $\tr W=4$. With $T=T_{\ell q}$, write $A_\ell(W)=\sum_q\tr[(T^\dagger\otimes T)W]$ and $B_\ell(W)=\sum_q\tr[(T^\dagger\otimes T)F_{12}W]$. The normalized scalar tensor is $T_{00}=\id/\sqrt{n+1}$, giving $A_0=\tr W/(n+1)=4/(n+1)$. The rank-zero lifted equation gives $\tr(F\Omega)=\tr(\Omega)/2$, also valid for $F_{12}$ by permutation symmetry. Tensor completeness gives $\sum A_\ell=\tr(F_{12}W)=2$. For a detected $T=T_{\ell q}$, pair \eqn{lift} with $T^\dagger\otimes\id$ on slots one and two, and exchange slots two and three. The result is $\tr[(T^\dagger\otimes T)(F_{12}-\id/2)W]=0$. Summing over $q$ yields $B_\ell=A_\ell/2$. Hence the systems in the table are nested. At 26 a separate ordinary-system dual has right side $-1/2$, with 547 positive ordinary partial-transpose pivots and 280 positive seed pivots. At 27 the ordinary-system witness has 1,575 rational seed coordinates. It obeys all 904 affine equations (including trace eight) and all 84 scalar inequalities. The 78 scalar inequalities beyond the six forced zero rows are strict. Exact positive lower bounds have 301 seed and 588 ordinary partial-transpose pivots. In the added $2J=37$ block a supplied rational vector has quadratic form below $-1/2000$. The witness establishes ordinary feasibility; the separate dual \eqn{dual} excludes the entire strengthened feasible set.
+
+\textbf{Attainment and verification.} The published 28-photon amplitudes \cite{gmsj,code28} define two orthonormal columns. An independent exact check uses creation-monomial weights $(28-r)!r!$ and differentiates for each annihilation. Ordered words reduce to $\sum_{s=0}^5(s+1)^2=91$ distinct pairs of mode allocations at equal total loss. Pairings of different total orders vanish by photon number. The Lean upper theorem checks rank two and scalar compression for every pair of ordered loss words. Other Lean files check the scalar infeasibility statements through 25, the positive seed, physical moment identities and the endpoint Gram signs. The kernel also reconstructs 27 of 39 seed sectors at 26 and 27 of 41 at 27. The complete endpoint dual reconstruction and its physical angular-momentum interpretation rely on the exact checkers and the argument above.
+
+\small\textbf{Replay.} Use Python 3 with assertions enabled. The last two commands check the original three-copy hierarchy.
+\begin{verbatim}
+cd checks
+python3 verify_scalar.py
+python3 verify_small.py small-26.json.gz small-27.json.gz
+python3 magnetic_replay.py small-26.json.gz small-27.json.gz
+cd baseline
+python3 verify_depth.py n26-d6-certificate.json.gz
+python3 barrier/verify_primal.py barrier/n27-primal-compact.json.gz
+\end{verbatim}
+\normalsize
+\vspace{-2pt}
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{gmsj} A. Giannisis Manes, M. Subramanian and L. Jiang. \href{https://arxiv.org/abs/2610.00561}{Optimal two-mode bosonic loss codes from finite group symmetry}. Fig.~3 and Supplement VII.3 (2026).
+\bibitem{code28} Giannisis Manes, Subramanian and Jiang. \href{https://github.com/argy-gm-code/optimal-two-mode-bosonic-loss-codes/tree/20cfba3901ac37f898161c76152cb67ad92fb8ea/n28_symbolic_2O_code}{Exact coefficients and symbolic verification of the 28-photon code} (2026).
+\bibitem{zhang} Y. Zhang. \href{https://yuxuanzhang1995.github.io/assets/pdf/agentic/symmetric-two-error-code-length-v1.pdf}{Nineteen qubits are necessary and sufficient for symmetric quantum codes correcting two errors}. Eqs.~(13)--(21), v1.0 (2026).
+\bibitem{rains} E. M. Rains. \href{https://arxiv.org/abs/quant-ph/0008047}{A semidefinite program for distillable entanglement}. Theorem~7.1 and Lemma~7.2 (2001).
+\bibitem{stempin} J. Stempin, G. Angl\`es Munn\'e, S. Llorens and F. Huber. \href{https://arxiv.org/abs/2605.13832}{Combining moment matrices, symmetric extension, and Lov\'asz theta: $\Phi_{\mathrm{E8}}$ is entangled}. Appendix II.1, Eq.~(36) (2026).
+\bibitem{okada} R. S. Okada. \href{https://escholarship.org/content/qt6jg5h7cj/qt6jg5h7cj.pdf#page=94}{A Quantum Analog of Delsarte's Linear Programming Bounds}. Table~3.1, UC Davis (2023).
+\bibitem{xiang} C. Xiang. \href{https://github.com/xccElephant/pi-qec-t3-exact/tree/a749faf1a911ca17505086b22d49a340f5b09651}{Exact permutation-invariant code certificates and MIT-licensed verifier} (2026). The baseline arithmetic uses this rational recoupling implementation.
+\end{thebibliography}
+\end{document}
