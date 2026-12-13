@@ -1,0 +1,351 @@
+% From this directory, run python3 orders.py, then pdflatex proof.tex twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=28mm,bottom=23mm,headheight=24pt,headsep=16pt,footskip=22pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,mathtools,newtxtext,newtxmath}
+\usepackage{microtype,booktabs,array,xcolor,graphicx,fancyhdr}
+\definecolor{ink}{HTML}{162E43}
+\definecolor{sea}{HTML}{006D72}
+\definecolor{light}{HTML}{ABBFCA}
+\definecolor{copper}{HTML}{99451B}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+ pdftitle={Eight-vertex paths in graphs without a nine-vertex path},
+ pdfsubject={An exact generalized Turan number and all equality cases}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{sea}PROOFS IN PASSING}
+\fancyhead[R]{\sffamily\small\color{ink}Extremal graph theory \quad / \quad 13 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}Eight-vertex paths in $P_9$-free graphs}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{light}\leaders\hrule height 0.45pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 0.4pt}
+\setlength{\abovedisplayskip}{5pt plus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.19}
+\linespread{1.055}\selectfont
+\raggedbottom
+\newcommand{\sect}[2]{\par\noindent{\sffamily\color{sea}\bfseries\large #1\quad}{\sffamily\bfseries\LARGE\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\addvspace{6pt}{\sffamily\bfseries\large\color{sea}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\ff}[2]{(#1)_{#2}}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\ord}[1]{\ensuremath{\mathsf{#1}}}
+\newcommand{\refg}{\hyperlink{gstz}{[1]}}
+\newcommand{\refp}{\hyperlink{survey}{[2]}}
+\newcommand{\refz}{\hyperlink{cycles}{[3]}}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Ff}{\mathcal F}
+\newcommand{\Ll}{\mathcal L}
+\newcommand{\cmark}{\hfill\ensuremath{\square}}
+\begin{document}
+\color{ink}
+
+{\sffamily\bfseries\fontsize{24}{27}\selectfont Eight-vertex paths in graphs\\without a nine-vertex path\par}
+\vspace{2pt}
+How many eight-vertex paths can a graph contain if no path can reach a ninth vertex? At order 39 the best graphs have three anchors and one edge outside them. At order 40 the outside edge gives way to a star with nine leaves. We prove that the change occurs exactly here and classify every extremal graph.
+
+Throughout, $P_j$ has $j$ \emph{vertices}. Graphs are finite, simple and undirected. We count simple paths up to reversal, allowing extra edges between path vertices. Write $N(G)$ for the number of copies of $P_8$ in $G$ and $\ff{x}{r}=x(x-1)\cdots(x-r+1)$.
+
+\sub{Theorem}
+The maximum of $N(G)$ over all $n$-vertex $P_9$-free graphs is given below. The third column lists all equality cases up to isomorphism. The symbol $\sqcup$ denotes disjoint union and $R_j$ is an arbitrary graph on $j$ vertices.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{Order} & $\boldsymbol{\ex(n,P_8,P_9)}$ & \textbf{Extremal graphs}\\
+\midrule
+$0\le n\le7$ & $0$ & $R_n$\\
+$8\le n\le15$ & $20\,160$ & $K_8\sqcup R_{n-8}$\\
+$16\le n\le17$ & $40\,320$ & $K_8\sqcup K_8\sqcup R_{n-16}$\\
+$18\le n\le39$ & $H(n)=24\ff{n-5}{3}$ & $\Hh_n$\\
+$n\ge40$ & $F(n)=\max_{a+b=n-4}6b\ff{a}{3}$ & $\Ff_{a,b}$ for every maximizing split\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Both large families have three anchors $U=\{1,2,3\}$. Every choice of the edges inside $U$ is allowed. All other edges are prescribed.
+
+\lead{One extra edge $\Hh_n$} Join every vertex outside $U$ to all three anchors. Add exactly one edge $pq$ among the outside vertices.
+
+\lead{Private leaves $\Ff_{a,b}$} Take $a$ ordinary vertices adjacent precisely to $U$, a vertex $v$ joined to $U$, and $b$ leaves adjacent only to $v$. The sizes $a,b$ are positive integers. With $M=n-4$, the maximizing splits are exactly those with
+\[
+ 3M-1\le 4a\le 3M+3.
+\]
+\begin{center}
+\includegraphics[width=.96\linewidth]{orders.pdf}\\[-1pt]
+{\small Each row shows one counted path. Here $x,y,z$ are ordinary vertices and $\ell$ is a leaf.}
+\end{center}
+
+\lead{Scope} Gy\H{o}ri, Salia, Tompkins and Zamora gave the private-leaf construction, its count and the optional anchor edges \refg. Our upper bound resolves the first remaining parameter of their conjecture as listed in \refp, with the necessary order restriction. It gives the sharp leading term $(81/128)n^4$ and leaves the larger odd parameters open.
+
+\newpage
+\sect{1}{The candidate graphs and the reduction}
+Deleting the three anchors from a path in $\Hh_n$ leaves at most four runs, at most one of which has two vertices. To reach eight vertices we need all three anchors, the pair in one of four slots in either order, and three ordered singletons. This gives
+\[
+ N(\Hh_n)=3!\cdot 4\cdot 2\cdot\ff{n-5}{3}/2=H(n).
+\]
+In $\Ff_{a,b}$ a path avoiding the leaves has at most seven vertices. A long path using a leaf starts there, up to reversal, then visits $v$. Its remaining vertices must fit around the three anchors, starting with an anchor. At eight vertices they alternate strictly, giving $3!\,b\ff{a}{3}$ choices. These arguments exclude $P_9$ in both families. Every prescribed edge occurs on a counted path whenever the count is positive, by permuting the labels in the orders on page 1. Thus every subgraph with the full count retains every prescribed edge.
+
+A third connected competitor $\Ll_m$ consists of a $K_7$ with $m-7$ leaves at a single clique vertex. An eight-vertex path must start at one leaf and visit the whole clique, so its count is $L(m)=720(m-7)$. Again no longer path is possible.
+
+\sub{Comparing the counts}
+For $m\ge8$ put $M=m-4$. The forward difference of $6(M-a)\ff{a}{3}$ is $6a(a-1)(3M-4a-1)$. The positive maximum therefore has the stated split condition. We may choose $a=\lceil 3M/4\rceil$ and $b=\lfloor M/4\rfloor$. This immediately gives $F(m)=(81/128)m^4+O(m^3)$. Keeping $a$ fixed and adding one leaf gives
+\[
+ \frac{F(m+1)}{F(m)}\ge 1+\frac1b\ge \frac{m}{m-4}>(1+1/m)^4,
+\]
+where the last inequality follows by expanding the fourth power. For $m\ge16$ the middle bound is at least $H(m+1)/H(m)=1+3/(m-7)$. Direct substitution for $8\le m\le15$ gives $F(m)<H(m)$. The only switch is between the following two rows.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$m$ & $H(m)$ & $F(m)$ & Optimal $(a,b)$\\
+\midrule
+39 & $\mathbf{861\,696}$ & $842\,400$ & $(26,9),(27,8)$\\
+40 & $942\,480$ & $\mathbf{947\,700}$ & $(27,9)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $m\ge9$ we have $L(m)\ge H(m)$ precisely through $m=11$, with equality only at 11. We will prove the connected upper bound
+\[
+             N(G)\le B(m)=\max\{L(m),H(m),F(m)\}, \qquad m\ge9.
+\]
+For $m\ge18$ we will track equality. Any completion used as an upper bound adds edges on the same vertex set. It may create longer paths, but it never decreases $N(G)$. In particular, if a completion to $\Hh_m$ or $\Ff_{a,b}$ gives equality, the original graph differs at most inside the anchor triple.
+
+\sub{Proof by the longest cycle} In a connected graph of order $m\ge9$ an eight-cycle would extend to a $P_9$ using an outside neighbor. Thus the longest cycle has at most seven vertices. We first treat the case of no cycle longer than five by counting routes through one block. The seven-cycle forces a small set of contacts. The six-cycle is the delicate case, since two disjoint pairs of contacts can already produce quartic growth.
+
+In a cycle labelled in cyclic order, a string such as $0x21340$ denotes the successive vertices of a walk. We call the vertices of the chosen cycle the rim, and all other vertices exterior.
+
+\newpage
+\sect{2}{A bound for short cycles}
+We claim $N(G)\le m^4/6$ if there is no cycle longer than five. This is strictly below $B(m)$. For $9\le m\le39$ substitute in $m^4/(6\max\{L(m),H(m)\})$, whose largest value is $14641/17280$ at 11. For $m\ge40$ use $F(40)>40^4/3$ and the increasing ratio $F(m)/m^4$.
+
+\lead{The middle edge} Assume a $P_8$ exists. Take a block $B$ containing its middle edge, that is, a maximal connected subgraph without a cut vertex. A bridge itself is a block. Each component of $G-B$ attaches at one vertex, since a path through it between distinct block vertices could be added to $B$ without creating a cut vertex. For $i\in B$, let $t_i$ count vertices attached through $i$ and $h_i$ be the maximum length in edges of an arm from $i$ otherwise outside $B$.
+
+We have $h_i\le3$. Go from $i$ inside $B$ to a first hit on the fixed path, then toward its farther end. This simple route has at least four edges and crosses the middle edge. It avoids all components attached at $i$, since entering one would require repeating $i$ to reach the middle edge or to enter the component after crossing that edge. Hence a four-edge arm would give a $P_9$. Every $P_8$ uses a block edge. A path disjoint from $B$ would give a four-edge arm by the same first-hit argument applied from its attachment vertex. One meeting $B$ just once has length at most six.
+
+\lead{Routes} Put $b=|B|$. For $i\ne j$ in $B$ let $d$ be the longest internal $i$--$j$ length and $k$ its multiplicity. We have $h_i+d+h_j\le7$ by concatenation. A counted path requires equality and maximum lengths in all three pieces, since a simple path cannot leave $B$ and reenter through the same vertex. We prove $d\le6$, with $k=1$ for $d=1$, $k\le2b$ for $d=2,3$ and $k\le b^2$ otherwise, improved to $2b$ if $h_i=3$ or $h_j=3$.
+
+For $d=2$ choose the middle vertex. For $d=3$ the middle edges pairwise intersect, else two routes give a six-cycle. They lie in a star or triangle, with at most $2b$ orientations. For $b\le5$ the only other case is $d=4$, with at most six orders.
+
+For $b\ge6$ take a longest cycle $C$ in $B$. Each component off it in $B$ has at least two contacts on $C$, since $B$ has no cut vertex. A route between distinct contacts with at least two internal vertices in that component gives a longer cycle using the longer arc. Thus two attachment edges to distinct cycle vertices have a common outside endpoint. Comparing every other attachment edge to one of these two shows they all share this endpoint. It would be a cut vertex unless the component were a singleton. Its neighbors are nonconsecutive, so $|C|=4$ or 5 and each singleton sees a pair. Disjoint pairs give a longer cycle, up to symmetry $0x21y30$ or $0x21y340$ in cyclic numbering. There is only one type on a four-cycle and at most two on a five-cycle, whose diagonals form a five-cycle.
+
+\lead{One pair} For pair $02$ deleting these two hubs leaves at most one edge. On a four-cycle the chord $13$ would give a five-cycle via a representative $x$ of $02$. On a five-cycle chords $13,14$ give $0x21340,0x23410$, leaving only $34$. There are at most three nonhub runs and only one may have two vertices. A route has length at most five, and length at least four requires both hubs. Fix the endpoints, length and hub order. An isolated nonhub between the hubs has at most $b-2$ choices and fixes the end runs, since at most one run can be enlarged by the sole edge. If both its ends are prescribed, neither run can grow. Without such an isolated middle vertex only the ends of the sole edge can be inserted in addition to the hubs and the prescribed endpoints. They have at most two orders in the middle, or, if one is prescribed, the other can go at that end or in the middle. Both hub orders give at most $2b$ routes.
+
+\newpage
+\sect{2}{Short cycles, continued}
+\lead{Two pairs} Label the five-cycle so the pairs are $02,03$, with representatives $x,y$. The chords $13,24,14$ are excluded by $0x213y0$, $0x243y0$, $0x2143y0$. Thus the hubs $X=0,Y=2,Z=3$ have two independent classes $P,Q$ seeing $XY,XZ$ respectively, with $1\in P,4\in Q$. Put $p=|P|,q=|Q|$. Both are at least two and $b=p+q+3$. The edge $YZ$ is on the cycle, while $XY,XZ$ are optional.
+
+Every route has length at most six. A longest route for its prescribed endpoints, of length at least four, must use all three hubs. Otherwise length four would require two nonhub endpoints, and each such pair admits a longer route. For two in $P$ use $P\,X\,Q\,Z\,Y\,P'$, and reflect for two in $Q$. For different classes use $P\,Y\,P'\,X\,Q'\,Z\,Q$. Here different occurrences denote distinct vertices.
+
+For fixed endpoints and hub order only the two internal gaps need filling. The gaps $XY,XZ,YZ$ have at most $p+1,q+1,1$ choices respectively, including a direct edge. Thus
+\[
+  k\le 2\big((p+1)(q+1)+(p+1)+(q+1)\big)\le b^2.
+\]
+Only $X$ can have height three. Every nonhub starts a six-edge path and $Y,Z$ start paths of length five, for instance $Y\,P\,X\,Q'\,Z\,Q$. The two orders starting at $X$ give at most $p+q+2$ choices. This proves all route bounds.
+
+\sub{Combining the arms}
+For each pair with $h_i+d+h_j=7$, the number of paths is the product of $k$ and the two counts of maximum arms. There is no factor of two, since fixing which endpoint of the internal route comes first orients the whole path.
+
+At heights $0,1,2,3$ there are at most $1,t_i,t_i,t_i^2$ maximum arms, respectively. At height two the tip determines the intermediate vertex. At height three the first and last vertices after $i$ determine the middle one. In either case a different middle choice could be appended after the tip, contradicting maximality.
+
+Write $A=\{i:h_i=3\}$, $D=\{i:h_i\in\{1,2\}\}$ and $z=\sum_{i\in D}t_i$. At least one arm is nonempty since $d\le6$. For two nonempty arms the required $d$ is one on $A,A$, two or three on $A,D$ and at least three on $D,D$. For just one nonempty arm allow $b$ choices at the other end. The five respective contributions give
+\[
+ N(G)\le
+ \sum_{\{i,j\}\subseteq A}t_i^2t_j^2
+ +2bz\sum_{i\in A}t_i^2
+ +b^2\sum_{\{i,j\}\subseteq D}t_it_j
+ +2b^2\sum_{i\in A}t_i^2+b^3z .
+\]
+Expand $m^4/6=(b+z+\sum_{i\in A}t_i)^4/6$. The first two terms occur directly, with multinomial coefficients $6$ and $12$ before dividing by six. For each $i\in A$, unused terms give
+\[
+ b^2t_i^2+\tfrac23(b^3t_i+bt_i^3)\ge2b^2t_i^2.
+\]
+Finally $\sum_{\{i,j\}\subseteq D}t_it_j\le z^2/2$ and
+\[
+ \frac{(b+z)^4}{6}-b^3z-\frac{b^2z^2}{2}
+ =\frac{b^2(b-z)^2+2b^2z^2+4bz^3+z^4}{6}\ge0 .
+\] This covers the other two terms and proves the short-cycle claim. \cmark
+
+\newpage
+\sect{3}{A longest cycle of order seven}
+Put $s=m-7\ge2$. The exterior is independent, since a two-edge arm would extend through the entire cycle. Call a rim vertex a contact if it has an exterior neighbor. A spanning path on the rim cannot join two distinct contacts. Different exterior neighbors would extend it to $P_9$, and a shared one closes an eight-cycle. Hence contacts are pairwise nonconsecutive and there are at most three.
+
+\lead{One or three contacts} With just one, every exterior vertex is a leaf there, giving the $\Ll_m$ completion. With three, label the cycle $AxByCrs$, with contacts $A,B,C$. Any edge in $\{x,y,r,s\}$ beyond $rs$ gives a forbidden spanning route.
+\begin{center}
+\begin{tabular}{@{}c@{\quad}ccccc@{}}
+\toprule
+Edge & $xy$ & $xr$ & $xs$ & $yr$ & $ys$\\
+Route & $AsrCyxB$ & $AsrxByC$ & $Axs rCyB$ & $BxAsryC$ & $AxBysrC$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus the three contacts give the $\Hh_m$ completion.
+
+\lead{Two contacts} Write them as $A,B$. Let $Q$ be the graph on the five remaining rim vertices. The absence of a spanning $A$--$B$ route puts $Q$ inside one of the five graphs below. The six right-hand columns count permutations of all five vertices cut after $j$ places, requiring adjacency only within each of the two runs.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Containing graph & $j=0$ & 1 & 2 & 3 & 4 & 5 & Total\\
+\midrule
+$K_4$ and an isolate &0&24&0&0&24&0&48\\
+$K_3\sqcup K_2$ &0&0&12&12&0&0&24\\
+Triangle with two leaves at one vertex &0&8&4&4&8&0&24\\
+Triangle with a two-edge tail &4&8&16&16&8&4&56\\
+Triangle with leaves at two vertices &2&10&8&8&10&2&40\\
+\bottomrule
+\end{tabular}
+\end{center}
+Columns 0 and 5 count spanning orders, columns 1 and 4 count ordered four-vertex paths, and column 2 sums the ordered three-vertex path counts left after deleting each ordered edge. Reversing orders gives column 3.
+
+For cyclic distance two write $AxBdcba$. Edges $xa,xd$ give the forbidden routes $AxabcdB,AabcdxB$, and $xb,xc$ together give $AabxcdB$. With neither, $x$ is isolated. With $xb$ only, edges $ac,ad$ give $AxbacdB,AadcbxB$. This leaves a triangle with two leaves at $b$. Reflect for $xc$.
+
+For distance three write $AxyBcba$. Edges $ya,xc$ give $AxyabcB,AabcxyB$. The pairs
+\[
+ (xa,yc),\ (xa,yb),\ (xb,yc),\ (xb,ac),\ (yb,ac)
+\]
+give $AxabcyB,AaxybcB,AabxycB,AacbxyB,AxybacB$, respectively. With $xa$ one can add at most one of $xb,ac$, giving the last two models. Reflect for $yc$. With neither, $ac$ gives the disjoint model, and without $ac$ we have at most the triangle on $x,b,y$ with two leaves at $b$.
+
+Every counted path uses both contacts. One exterior vertex requires the entire rim, and two with only one contact would force a path of at most three vertices. Orient $A$ before $B$. Every exterior vertex occupies an entire run among the three around $A,B$, since it sees only these contacts. Three such vertices would leave room for just five vertices in total. One leaves a split cover of $Q$, two leave a four-vertex path. Hence
+\[
+ N(G)\le 3\cdot56s+3\cdot24\ff{s}{2}<24s(s+1)(s+2)=H(m).
+\]
+
+\newpage
+\sect{4}{A six-cycle with independent exterior}
+Number the rim $0,\ldots,5$ in order. A single exterior vertex sees only nonconsecutive positions, since otherwise we obtain a seven-cycle. Suppose first that the exterior is independent. Put $s=m-6$ and mark a pair of rim positions if some exterior vertex sees both. A triple marks all its pairs. A mark records a common neighbor outside the rim, independently of whether a chord is present. We prove, also for $m=8$ with this longest cycle,
+\[
+ N(G)\le A(m)=\max\{F(m),\,R(m),\,(m-4)^4/4\},
+ \qquad R(m)=72\ff{s}{2}+6\ff{s}{3}.
+\]
+\lead{At most one mark} Complete the rim to a clique. An exterior vertex internal to a path must join the marked pair, so at most one is internal. With two exterior vertices, fix their order. If both are endpoints there are at most two ordered choices of distinct neighboring anchors, then $4!$ orders of the rest. Dividing by reversal gives $24\ff{s}{2}$. With one internal, orient from the exterior end. If its anchor belongs to the pair, it must be followed by the internal vertex and the other anchor, giving at most $2\cdot4!$ choices. Otherwise the first anchor is fixed and the marked pair is a block in the remaining five, again giving $2\cdot4!$ choices.
+
+With three exterior vertices, the two ends are exterior. Fix the three in order. The five rim vertices must include the marked pair consecutively in their order. If neither terminal anchor belongs to the pair, both are fixed, leaving two choices of the fifth vertex, two positions for the pair and two orientations. If one belongs, the other is fixed outside the pair and there are at most $2\ff{3}{2}=12$ choices. These alternatives are exclusive for fixed ends, since only the marked pair can share a neighbor. The two terminals cannot both belong to the pair, whose members are consecutive in the anchor order. Dividing by two gives at most $6\ff{s}{3}$, proving the bound $R(m)$.
+
+\lead{Disjoint marks} Up to symmetry the only possible disjoint pair of marks is $15,24$. Indeed, for representatives $x,y$ the other configurations give longer cycles.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Marks & $03,14$ & $03,15$ & $02,13$\\
+Cycle & $0x321y450$ & $0x345y10$ & $0x21y3450$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The sole allowed configuration has two distance-two pairs whose midpoints on the rim are opposite. Thus each one has a unique possible disjoint partner. A third mark must meet both $15,24$, hence is $14$ or $25$. A representative $z$ of $14$ gives $05x1z4y23$, a $P_9$. The other case is symmetric. The representatives are distinct since a diameter lies in no independent triple. Neither representative can see 0 or 3, since that would require consecutive neighbors or a third mark. No further exterior vertex can see 0, as it would extend $01x54y23$, and likewise for 3. Chords $03,02$ close this route or its prefix ending at 2 into longer cycles, as do their symmetric images.
+
+Take $1,5,2,4$ as anchors. All others, including $0,3$, are independent and can be assigned to pairs $15$ or $24$ containing their neighborhoods. Complete their adjacencies to those pairs and make the anchors a clique. Let the two class sizes be $a,b$. Each $P_8$ must use four anchors and four nonanchors, since three anchors separate at most four independent vertices. Exactly one of the five slots around the anchors is empty. Two adjacent internal slots cannot both be filled, since the two pairs are disjoint. The central slot is therefore empty. Orient from the first class to the second. Ordering the two anchor pairs internally gives
+\[
+ 4\ff{a}{2}\ff{b}{2}\le4a^2b^2\le (m-4)^4/4 .
+\]
+
+\newpage
+\sect{4}{Intersecting marks}
+Assume there are at least two distinct marks and every two intersect.
+
+\lead{Without a diameter} Without a diameter every mark joins positions of the same parity. Marks of opposite parities would be disjoint, so all lie in one alternating triple $E$, say $\{0,2,4\}$. No edge can join two of $1,3,5$. For example, $13$ gives spanning paths $054312$ and $231054$. A mark $02$ or $24$ closes one to a seven-cycle. At least one of these marks exists, and rotation excludes the other chords.
+
+Only leaves can attach to odd positions. At most one odd position has such leaves. Otherwise one of the positions with a leaf lies between the ends of a marked pair, say $1$ between $0,2$. Replace 1 on the cycle by an exterior representative of $02$. Each of $0,2$ now has a two-edge arm through 1 to its leaf. The other odd position with a leaf is next to 0 or 2. Open the new cycle along that edge and extend by the two-edge arm and the other leaf to obtain $P_9$.
+
+With no such leaves, deleting $E$ leaves an independent set, excluding $P_8$. Otherwise the unique odd position with leaves plays $v$ and $E$ plays $U$ in a completion to $\Ff_{a,b}$. This is the only case here that can give the large-order maximum.
+
+\lead{With a diameter} Take marks $02,03$ represented by $x,z$. The only possible further mark is $04$, since a pair meeting both without 0 would be $23$. The path $12x0z345$ excludes exterior neighbors of 1 or 5 and the chord $15$. Neither representative can itself see 1 or 5. Chords $13,14,25$ give the longer cycles
+\[
+ 054312x0,\qquad054123z0,\qquad012543z0.
+\]
+Use anchors $0,2,3,4$. The nonanchors are independent. Vertex 1 sees $02$ and vertex 5 sees $04$, possibly also 3. If $53$ is absent, complete the anchors to a clique and enlarge every nonanchor neighborhood to $0i$ for some $i\in\{2,3,4\}$. Write $a_i$ for the class sizes and $M=m-4$ for their sum.
+
+Here again there is one empty slot. The three allowed pairs form a star, admitting neither a three-edge simple path nor two disjoint edges. Thus precisely two adjacent internal slots are occupied. Orient from the end nearer those slots. The order of classes and anchors is
+\[
+    [i],\ i,\ [i],\ 0,\ [j],\ j,\ k,\ [k],
+\]
+where $i,j,k$ are distinct. The brackets denote nonanchors in the indicated classes. The two occurrences of $[i]$ must be distinct. Summing the six orders and applying the arithmetic--geometric mean inequality gives
+\[
+ \sum_{(i,j,k)}\ff{a_i}{2}a_ja_k=2a_2a_3a_4(M-3)\le2M^4/27 .
+\]
+
+If $53$ is present, $453z012x$ excludes exterior neighbors of 4. In particular $x$ cannot itself see 4, since $24$ would be disjoint from $03$. Thus 5 is the only nonanchor neighbor of 4 and every other nonanchor sees a subset of $02$ or $03$. The two slots beside 4 must be the empty one and vertex 5. Orient so that 4 is first or second among the anchors.
+
+Fix the ordered triple of other nonanchors. When 4 is first, each of the two placements of 5 leaves two consecutive internal pairs forcing the remaining anchor order. Those pairs must be $02$ and $03$ in some order, with shared anchor 0. When 4 is second, each placement fixes the unordered pair of the last two anchors, leaving at most two orders. Thus the bound is $6\ff{s+1}{3}\le R(m)$. This proves the claimed $A(m)$. \cmark
+
+\newpage
+\sect{5}{A six-cycle with exterior edges}
+Let $U$ be the set of contacts and $D\subseteq U$ those supporting a two-edge arm off the rim. No arm has three edges, since it could be extended along the rim to a $P_9$. Each exterior component containing an edge is therefore a star. Only its center sees the rim unless it is a single edge, in which case both ends may see the rim. Indeed every neighbor within that component of a vertex seeing the rim must have degree one there.
+
+No spanning rim path can join distinct $u\in D,v\in U$. Choose an arm $uab$ and exterior neighbor $c$ of $v$. With $c\notin\{a,b\}$ the path extends to $P_9$, otherwise it closes to a seven- or eight-cycle. In particular $D$ and $U$ cannot occupy consecutive positions. Two positions of $D$ at distance two cannot have arms in distinct components, since using the longer arc would give a $P_9$.
+
+\begin{center}
+\includegraphics[width=.94\linewidth]{arms.pdf}\\[3pt]
+{\small The highlighted rim vertices support the indicated two-edge arms. Other edges are omitted.}
+\end{center}
+\sub{Two contacts at distance two in $D$}
+They have just one common nontrivial exterior component. A second such component would need a contact equal or antipodal to each of the two, which is impossible. The star attaches only through its center, even if it is an edge. Indeed opposite ends of an edge attached at distance two would close a seven-cycle. Thus both positions see the same end, and the other end cannot see any position equal or antipodal to both.
+
+Write the cycle $AxByCz$ with $U\subseteq\{A,B,C\}$, as forced by nonconsecutiveness. If there are no chords inside $\{x,y,z\}$ we have a completion to $\Ff_{a,b}$ with the star center as $v$. Otherwise rotate or reflect to take chord $xy$. The spanning routes $AzCyxB$ and $ByxAzC$ force $B\notin U$, since at least one of $A,C$ belongs to $D$. Thus $U=D=\{A,C\}$.
+
+\sub{Antipodal contacts in $D$}
+The remaining possibility with $|D|>1$ is $D=U=\{0,3\}$. Suppose first these positions support vertex-disjoint exterior two-edge arms or are joined by a three-edge exterior bridge. Every $0$--$3$ route on the rim has at most three edges, since otherwise the arms give a $P_9$ or the bridge closes a longer cycle. No edge can join $\{1,2\}$ to $\{4,5\}$, as $15$ and $14$ give $01543$ and $054123$, and the other two cases follow by symmetry.
+
+After removing the two contacts, each run adjacent to a contact uses at most two vertices, including in the two remaining rim edges. A path avoiding the contacts lies in a single star or edge. One contact allows at most five vertices. Thus a $P_8$ must use both contacts and three runs of two. Orient from 0 to 3. Each run has at most $m-2$ choices, since a star offers at most one directed choice per leaf at a specified contact, and a single edge at most two. We get $(m-2)^3<H(m)$ for $m\ge9$, by checking 9 and observing the ratio decreases.
+
+Otherwise there is one star attached only by its center, since two components would allow disjoint arms, and opposite ends of an edge attached across the contacts would form the bridge.
+
+\newpage
+\sect{5}{Counting the remaining arms}
+\lead{One star and two contacts} In the cases left on page 8 let $p\ge1$ count the star leaves and $r\ge0$ the exterior isolates. Put $s=r+p=m-7\ge2$. Without leaves the center behaves as one more isolate. At least two are needed to reach eight vertices. A third would fill all three runs around the contacts with singletons. Orient between those contacts. Two of the three runs are singletons and the other orders the four remaining rim vertices. This gives at most $3\cdot4!\ff{r+1}{2}$ paths.
+
+With a leaf start at it, then use the center and one of the two contacts. With no isolate there are at most $2\cdot5!$ choices per leaf. An isolate must either lie directly between the two contacts or be terminal after the second. Using both positions leaves the path too short. This adds at most $2\cdot2\ff{4}{3}=96$ choices per leaf and isolate. Hence
+\[
+ N(G)\le72r(r+1)+p(240+96r)<H(m).
+\]
+The difference divided by 24 is $r(r-1)(r+1)+p(p^2+3p-8)+rp(3r+3p+2)$, positive also for $p=1$ since then $r\ge1$.
+
+\lead{One position in $D$} Label it 0. Remove the $q\ge2$ vertices of all nontrivial exterior components. Put $t=m-q$ and $s=t-6$. A counted path meeting the removed set starts with a two-vertex arm followed by 0. The removed components can meet the remainder only through 0. A single shorter arm could be replaced by a longer one, creating a $P_9$. Two arms leave at most five vertices. There are at most $q$ ordered arms, allowing both orientations of an edge.
+
+For the next five positions complete the rim to a clique. Each of the $s$ exterior isolates sees a subset of $E=\{0,2,4\}$ or $J=\{0,3\}$, since 1 and 5 are excluded. Fix the list of distinct isolates in order and enlarge their neighborhoods to these types. The numbers of valid fillings of the five positions are
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Types & none & $E$ & $J$ & $EE$ & $EJ$ & $JE$ & $JJ$ & $EEE$\\
+Orders & 120 &132&48&18&8&8&0&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+To reproduce the row, put isolates in nonconsecutive slots among $1,\ldots,5$. Assign distinct labels from $1,\ldots,5$ to the remaining slots, requiring each neighbor of an isolate to lie in its type. For example $EE$ contributes six each at $13,15,35$ and zero elsewhere. For a single $E$ the two end slots give 48 arrangements each and each interior slot gives 12. With three isolates only $135$ and $EEE$ work. This gives at most
+\[
+ q\,p(t),\qquad p(t)=120+132s+18\ff{s}{2}+2\ff{s}{3}
+\]
+additional paths beyond the residual count. For $t=6$ this gives $120q<H(6+q)$ since $q\ge3$. For $7\le t<30$ the residual count is at most $H(t)$, as checked on the next page, and
+\[
+ \tfrac12\big(H(t+2)-H(t)\big)-p(t)=2s^2(30-s)+26s-48>0.
+\]
+Convexity of $H$ and $q\ge2$ give strict inequality against $H(m)$.
+
+\newpage
+\sect{6}{Sharpness and all equality cases}
+\lead{Comparisons for the six-cycle} For $8\le t\le39$ we have $A(t)\le H(t)$. Indeed $F(t)<H(t)$ by page 2, $H(t)-R(t)=18\ff{t-6}{3}$ and $(t-4)^4<4H(t)$ by direct substitution for these 32 integers. All three are strict for $t\ge9$ in this interval. At $t=7$ the actual residual count is zero.
+
+For $t\ge30$ we have $A(t)=F(t)$, strictly above both other entries. Indeed $F(30)=246\,240$ exceeds $30^4/4$ and $72\cdot30^2+6\cdot30^3$. Divide by $t^4$ and use the increase of $F(t)/t^4$ and decrease of $(72t^2+6t^3)/t^4$, with $R(t)\le72t^2+6t^3$. This completes the independent-exterior comparison. For the last case on page 9 with $t\ge30$, put $x=t-30$. Direct expansion gives
+\[
+ 32\left(6\ff{3(t-4)/4}{3}-p(t)\right)
+ =17x^3+1002x^2+14908x+11736>0.
+\]
+Keep the maximizing $a=\lceil 3(t-4)/4\rceil$ fixed and add $q$ leaves. Then $F(m)\ge F(t)+6q\ff{a}{3}>A(t)+qp(t)$. The connected bound follows. For $m\ge18$ every case is strict except the winning completion on page 1, with all prescribed edges necessary.
+
+\sub{Passing to components}
+Counts add over components. On eight vertices the maximum is $8!/2=20\,160$, requiring every edge since each occurs in some spanning order. For $8\le n\le15$ at most one component contributes and orders 9 through 15 give at most $17\,280$. At 16 or 17 two eight-cliques beat any one component (at most $31\,680$) or orders $8+9$.
+
+At 18 two contributing components have orders $8+8,8+9,8+10$ or $9+9$, giving at most $40\,320<H(18)=41\,184$. A single smaller component also loses. For $n\ge19$, $B(m)/m$ increases strictly for $m\ge9$ since each of its three constituent ratios does. At 19 it exceeds $20\,160/8$. Thus every smaller component has strictly lower count per vertex than $B(n)/n$. This proves the theorem. \cmark
+
+For $n\ge40$ the split interval on page 1 contains two integers exactly when $n\equiv3\pmod4$. Each split yields four isomorphism types, one for each possible number of edges in $U$. Different splits have different numbers of leaves. Thus the number of types is eight in that residue class and four otherwise.
+
+\sub{Sources and verification}
+{\small
+\hypertarget{gstz}{[1]} E. Gy\H{o}ri, N. Salia, C. Tompkins and O. Zamora,
+\href{https://arxiv.org/pdf/1803.03240v5\#page=18}{The maximum number of $P_\ell$ copies in $P_k$-free graphs}, DMTCS 21(1), 2019, article 14. Definition 1 and \S5, Conjecture 1, Remarks 4--5 and Theorem 20. Their indices count edges, so our case has $k=8$. Their preceding result covers $k=6$ for large orders.
+
+\hypertarget{survey}{[2]} D. Gerbner and C. Palmer, \href{https://www.combinatorics.org/ojs/index.php/eljc/article/download/ds27/pdf\#page=48}{Survey of generalized Tur\'an problems---counting subgraphs}, Electronic Journal of Combinatorics, DS27, 2026, pp.\ 47--48, Conjecture 6.6. Its indices count vertices.
+
+\hypertarget{cycles}{[3]} X. Zhao and Y. Wang, \href{https://arxiv.org/pdf/2607.10779v2\#page=2}{Counting Cycles in Graphs with Bounded Circumference}, 2026, Theorem 1.2. Adding a universal vertex turns the paths into nine-cycles but requires the excluded odd boundary $L=q=9$.
+
+\lead{Verification} The argument above is self-contained. The accompanying Lean files verify the construction counts, local obstructions, route estimates and numerical optimization under explicit hypotheses. Translating an arbitrary graph into these cases and establishing full equality are parts of the written proof. The result was developed and independently checked by AI agents. It has not undergone human peer review.\par}
+\end{document}
