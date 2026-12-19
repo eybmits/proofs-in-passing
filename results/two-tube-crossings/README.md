@@ -23,4 +23,4 @@ The proof in the PDF covers the full stated family. Lean verifies the simultaneo
 python3 checks/check_two_tubes.py
 ```
 
-The Python program compares the formula with exact optimizations of both crossing objectives on 47 small matching instances. These computations also exercise instances with a single occupied edge class. This note was developed in an AI-assisted research session. [Integer checker](checks/check_two_tubes.py) · [Proofs in Passing](../../README.md)
+The Python program compares the formula with exact optimizations of both crossing objectives on 47 small matching instances. These computations also exercise instances with a single occupied edge class. This note was developed in an AI-assisted research session. [Integer checker](checks/check_two_tubes.py) · [Theorems and Proofs](../../README.md)

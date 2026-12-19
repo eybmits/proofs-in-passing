@@ -16,4 +16,4 @@ The proof uses linear matroid intersection. A sufficiently large common independ
 
 The note develops the matroid argument from the original proof. [Source revision, `3263630` (private archive)](https://github.com/eybmits/mod4-collisions/blob/326363052ba86da61e6c6c2811334ef32c0d8eec/proof.md)
 
-[← Proofs in Passing](../../README.md)
+[← Theorems and Proofs](../../README.md)

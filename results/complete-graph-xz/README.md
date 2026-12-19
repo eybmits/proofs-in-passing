@@ -43,4 +43,4 @@ python3 checks/amplitudes.py
 python3 checks/check_budgets.py
 ```
 
-This note was developed and checked in an AI-assisted research session. [Pilot record](../../loop/runs/2026-12-04/pilot.md) · [Proofs in Passing](../../README.md)
+This note was developed and checked in an AI-assisted research session. [Pilot record](../../loop/runs/2026-12-04/pilot.md) · [Theorems and Proofs](../../README.md)

@@ -1,4 +1,4 @@
-# <img src="assets/proofs-in-passing.png" alt="Proofs in Passing" width="100%">
+# <img src="assets/theorems-and-proofs.png" alt="Theorems and Proofs" width="100%">
 
 *Conjectures and open problems resolved along the way*
 
@@ -26,4 +26,4 @@ Each resolved problem comes with a full written argument. Where I use Lean, the 
 
 [Research loop and problem selection](loop/) · [Research questions in progress](loop/problems/) · [First research session](loop/runs/2026-12-04/pilot.md)
 
-I publish exploratory studies and short papers in [**Research Marginalia**](https://github.com/eybmits/research-marginalia#readme), including the notes on [quadratic directional derivatives](https://github.com/eybmits/research-marginalia/tree/main/papers/quantum-information-and-algorithms/quadratic-memory#readme) and [the 12-qubit cross-entropy benchmark](https://github.com/eybmits/research-marginalia/tree/main/papers/quantum-information-and-algorithms/clifford-cross-entropy#readme).
+I publish exploratory studies and short papers in [**Exploratory Research**](https://github.com/eybmits/research-marginalia#readme), including the notes on [quadratic directional derivatives](https://github.com/eybmits/research-marginalia/tree/main/papers/quantum-information-and-algorithms/quadratic-memory#readme) and [the 12-qubit cross-entropy benchmark](https://github.com/eybmits/research-marginalia/tree/main/papers/quantum-information-and-algorithms/clifford-cross-entropy#readme).

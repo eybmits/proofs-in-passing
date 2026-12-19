@@ -33,4 +33,4 @@ lean Witness.lean
 
 The note presents the quantum bound from Corollary 5.4 of Markus Baumann’s 27 November 2026 manuscript. The mathematical and literature checks for that version were internal and AI-assisted. The Python files and archived output accompany it. The Lean lemma was added for this collection. [Source revision, `958ddee` (private archive)](https://github.com/eybmits/hamming-bound-witnesses/tree/958ddee449fa0cd731cd4fe7f6a0fca27df05c48)
 
-[← Proofs in Passing](../../README.md)
+[← Theorems and Proofs](../../README.md)
