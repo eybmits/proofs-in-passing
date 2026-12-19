@@ -1,0 +1,805 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=23pt,headsep=18pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scale=0.93]{sourcesanspro}
+\usepackage[scaled=0.88]{inconsolata}
+\usepackage[final]{microtype}
+\usepackage{xcolor,booktabs,fancyhdr,titlesec,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{teal}{HTML}{006862}
+\definecolor{faint}{HTML}{EAF4F3}
+\definecolor{grey}{HTML}{455D6C}
+\definecolor{rulegrey}{HTML}{B5C9CD}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+  pdftitle={The bounded Stein correction for a pure null state},
+  pdfsubject={An explicit prefactor for asymmetric quantum hypothesis testing}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{grey}Quantum hypothesis testing}
+\fancyhead[R]{\sffamily\small\color{grey}The bounded Stein correction}
+\fancyfoot[C]{\sffamily\small\color{grey}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegrey}\leaders\hrule height .35pt\hfill}}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrule}{}
+  \fancyfoot[C]{\sffamily\small\color{grey}\thepage}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt minus .5pt}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\jot}{4pt}
+\raggedbottom
+\titleformat{\section}{\normalfont\sffamily\bfseries\color{ink}\Large}
+  {\textcolor{teal}{\thesection}}{.65em}{}
+\titlespacing*{\section}{0pt}{11pt}{4pt}
+\titleformat{\subsection}{\normalfont\sffamily\bfseries\color{teal}\large}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{7pt}{2pt}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\EE}{\operatorname{\mathbb E}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\bb}{\beta_n^*}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ed}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+
+\begin{document}
+\thispagestyle{first}
+{\sffamily\bfseries\color{teal}\small ASYMMETRIC QUANTUM HYPOTHESIS TESTING\par}
+\vspace{2pt}
+{\sffamily\bfseries\color{ink}\fontsize{24}{27}\selectfont
+The bounded Stein correction\\for a pure null state\par}
+\vspace{4pt}
+{\color{teal}\hrule height 1pt}
+\vspace{6pt}
+\lead{Abstract.} In finite dimensions, fix a pure null and a full-rank alternative with
+positive relative entropy variance. We determine the optimal type-II error
+at fixed type-I tolerance up to relative error tending to zero. The first three
+terms of its negative logarithm leave a bounded remainder. We compute it
+from the spectral law of the alternative in the null state.
+For nonlattice scores the remainder converges. On a lattice its
+value depends on a phase that can vary with the sample size.
+We classify all subsequential limits. For one qubit pair the two
+limits differ by about \(0.94\) bits.
+
+\section{The correction and the optimal error}
+Let \(\rho=\psi\psi^*\) and \(\sigma>0\) be density matrices in a fixed finite
+dimension, with \(\|\psi\|=1\). Put \(u=\psi^{\otimes n}\),
+\(\Sigma=\sigma^{\otimes n}\), \(0<\ed<1\) and \(p=1-\ed\).
+An effect \(M\) accepts the null. The optimum over all joint effects is
+\[
+  \bb=\min\{\tr(\Sigma M): 0\le M\le I,\ u^*Mu\ge p\}.
+\]
+It is positive since \(\tr(\Sigma M)\ge\lambda_{\min}(\sigma)^n\tr M
+\ge p\lambda_{\min}(\sigma)^n\).
+
+Write \(\sigma=\sum_\lambda\lambda P_\lambda\).
+The score \(X=-\log_2\lambda\) has probability \(\psi^*P_\lambda\psi\).
+Drop zero probabilities. Set \(D=\EE X\), \(V=s^2=\EE(X-D)^2>0\)
+with \(s>0\), and \(\kappa_3=\EE(X-D)^3\). The first two parameters
+are the quantum relative entropy and its variance in bits and bits squared.
+Indeed \(\log_2\rho\) kills \(\psi\) under zero extension on the kernel, and
+the variance is \(\|(-\log_2\sigma-DI)\psi\|^2\).
+The third moment refers to the scalar score. For the standard normal
+distribution function \(\Phi\) and density \(\phi\), put
+\[
+ L=\ln 2,\qquad z=\Phi^{-1}(\ed),\qquad q_n=nD+s\sqrt n\,z,\qquad
+ m=\frac{\kappa_3}{6V}(1-z^2).
+\]
+
+\lead{Phase function.} Set \(f(x)=(1+2^{-x})^{-1}\) and \(k=f(1-f)\).
+The score is \emph{lattice} if its support lies in some \(a+h\Z\)
+with \(h>0\). In this case take \(a\in\supp X\), the \emph{maximal}
+span \(h\) and
+\[
+ J(y)=h\sum_{j\in\Z} k(jh-y),\qquad
+ W(y)=L\int_0^y J(w)\dd w-J(y).
+\]
+Otherwise put \(a=0\), \(J=1/L\) and \(W(y)=y-1/L\).
+In both cases define \(Y=W^{-1}\) and
+\[
+ v_n=q_n-na-m,\qquad F(v)=Y(v)-v-\log_2 J(Y(v)).
+\]
+
+\begingroup\setlength{\fboxsep}{9pt}
+\noindent\colorbox{faint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\lead{Theorem 1.} For each such pair, uniformly for \(\ed\) in any compact
+subinterval of \((0,1)\),
+\begin{align}
+ -\log_2\bb
+    &=q_n+\tfrac12\log_2 n-m+\log_2\!\frac{sp}{\phi(z)}
+      +F(v_n)+o(1),\label{eq:main}\\
+ \bb&=2^{-na-Y(v_n)}\frac{\phi(z)J(Y(v_n))}{sp\sqrt n}\,(1+o(1)).
+ \label{eq:relative}
+\end{align}
+The real inverse \(Y\) exists. On a lattice \(F\) is \(h\)-periodic,
+so the choice of \(a\) is immaterial. In the nonlattice case
+\(F=\log_2(\ee L)\).
+\end{minipage}}
+\endgroup
+
+\newpage
+\section{From the quantum test to a scalar threshold}
+
+\subsection{What was known}
+Grootveld and Wilde \cite[Theorem 2.1, (2.29)]{GW} determine the expansion
+through \(\tfrac12\log_2 n+O(1)\) for general fixed pairs with support
+inclusion and positive variance. Their Corollary 2.2 bounds the optimum
+within constant factors, and their \S5 asks for the bounded correction for
+specified pairs. Here we specialize that question to a pure null.
+This is a noncommuting family, since commutation would put \(\psi\)
+in one eigenspace and give \(V=0\). For instance, projecting onto
+\(\psi\) on each copy has exponent \(-\log_2\EE 2^{-X}<D\) by strict Jensen.
+
+Audenaert, Mosonyi and Verstraete \cite[Proposition 3.2, (14)]{AMV}
+give the exact variational formula (here \(H_+\) is the positive part of \(H\))
+\[
+ \bb=\sup_{b\ge0}\{bp-\tr[(buu^*-\Sigma)_+]\}.
+\]
+The rank-one secular equation in Lizarribar-Carrillo, Vazquez-Vilar and
+Koch \cite[Appendix A, Lemma 5, (117)]{LVK} gives
+\(b\,u^*(\Sigma+dI)^{-1}u=1\) for the negative eigenvalue \(-d\) of
+\(\Sigma-buu^*\). These results already supply the finite-dimensional
+mechanism below. The pure--mixed comparison in \cite[Theorem 3, (46)]{LVK}
+uses modified classical tests. We track the acceptance constraint directly.
+
+\subsection{The finite optimum}
+For independent copies \(X_i\), put \(S_n=\sum_{i=1}^n X_i\).
+For real \(t\), set
+\(T=2^t\) and \(w=(I+T\Sigma)^{-1}u\). Write \(A,B,C\) for the first
+three moments of \(f(S_n-t)\) and \(K=A-B=\EE k(S_n-t)\).
+In a product eigenbasis, the squared amplitudes of \(u\) give the
+product probabilities. Coincident eigenvalues simply combine equal
+terms. Thus
+\[
+ A=u^*w,\qquad B=\|w\|^2,\qquad K=T w^*\Sigma w .
+\]
+The projector \(ww^*/B\) has acceptance \(R=A^2/B\) and cost \(K/(TB)\).
+The matrix \(H=uu^*-TA\Sigma\) satisfies \(Hw=Aw\). Its quadratic form
+is strictly negative on \(u^\perp\). Any two-dimensional nonnegative
+spectral subspace would meet \(u^\perp\), so \(A\) is its sole nonnegative
+eigenvalue. Consequently every effect satisfies
+\begin{equation}
+ u^*Mu-TA\tr(\Sigma M)=\tr(HM)\le A,
+ \label{eq:line}
+\end{equation}
+with equality for this projector. If \(R=p\), it minimizes the cost.
+
+Differentiation gives \(A'=-LK,\ B'=-2L(B-C)\) and
+\[
+ R'=2LA(B^2-AC)/B^2<0,\qquad
+ R(-\infty)=1,\qquad R(+\infty)
+   =\left(\frac{(\EE 2^X)^2}{\EE 4^X}\right)^n .
+\]
+The sign uses strict Cauchy--Schwarz on \(f^{1/2},f^{3/2}\), since
+\(f(S_n-t)\) is positive and nonconstant. At the right endpoint
+\(T f(S_n-t)\to2^{S_n}\) in a finite sum.
+The base is strictly less than one by \(V>0\), so there is a unique
+\(t_n\) with \(R(t_n)=p\) for all sufficiently large \(n\), uniformly on
+the indicated error intervals.
+
+For completeness, at \(p\le R(+\infty)\) scale the projector onto
+\(\Sigma^{-1}u\) by \(p/R(+\infty)\). Its cost
+\(p/(u^*\Sigma^{-1}u)\) attains the limiting lower bound from
+\eqref{eq:line}. Hence at every \(n\),
+\begin{equation}
+ \bb=\sup_{t\in\R}2^{-t}\big[p/A(t)-1\big].
+ \label{eq:dual}
+\end{equation}
+Indeed, the secular equation with \(d=1/T\) gives \(b=1/(TA)\), so
+\(bp-d\) equals this objective.
+
+\newpage
+\section{Smoothing the spectral distribution}
+
+The two moments \(A\) and \(K\) are needed to the same precision.
+Although \(K\) tends to zero, the exact identity
+\begin{equation}
+ R=A+K+K^2/B \label{eq:split}
+\end{equation}
+makes \(K\) relevant at the order that determines the threshold.
+In the lattice case define the periodic functions
+\[
+ b(x)=h\left(\tfrac12-\{x/h\}\right),\qquad
+ P(y)=\int_{\R} b(y+w) f'(w)\dd w ,
+\]
+where \(\{r\}=r-\lfloor r\rfloor\). Take both functions to be zero
+in the nonlattice case. Write \(N=s\sqrt n\) and \(d_n=\phi(z)/N\).
+
+\subsection{The smoothed moments}
+For \(t=q_n+c\), \(y=t-na\), uniformly for bounded \(c,z\), we have
+\begin{align}
+ A(t)&=p-d_n[c+m+P(y)]+o(N^{-1}),\label{eq:A}\\
+ K(t)&=d_n J(y)+o(N^{-1}).\label{eq:K}
+\end{align}
+Indeed, for \(r=(x-nD)/N\), the one-term Edgeworth expansion of
+Esseen \cite[Chapter IV, Theorems 2 and 3]{E} gives, uniformly in \(x\),
+\begin{equation}
+ \Prb(S_n\le x)=\Phi(r)
+ +\frac{\phi(r)}{N}
+    \left[\frac{\kappa_3}{6V}(1-r^2)+b(x-na)\right]+o(N^{-1}).
+ \label{eq:cdf}
+\end{equation}
+The score has a finite third absolute moment and positive variance.
+In the lattice case the centered sum has offset \(n(a-D)\), giving
+\(x-na\) in the original coordinates. We use right limits, so the
+sawtooth contributes \(+h/2\) at an included site. Values at isolated
+jumps have no effect on the integrals below. For nonlattice scores the modulus of the characteristic function
+may approach one at arbitrarily high frequencies. Section~\ref{sec:fourier} gives a separate proof of the result
+that avoids \eqref{eq:cdf}.
+
+For \(g=f,k\), integration from \(-\infty\) and \(\int|g'|<\infty\) give
+\[
+ \EE g(S_n-t)=\int_{\R}g'(w)\,[1-\Prb(S_n\le t+w)]\dd w.
+\]
+At \(x=t+w\), Taylor expansion in \eqref{eq:cdf} yields
+\[
+ \Prb(S_n\le t+w)
+  =\ed+d_n[c+w+m+b(y+w)]
+       +O\big((1+w^2)/N^2\big)+o(N^{-1}).
+\]
+Here \(\Phi''\), \(\phi'\) and \(((1-r^2)\phi(r))'\) are bounded,
+and the bounded sawtooth retains its full argument. The two errors
+are integrable at their stated orders because the kernels decay
+exponentially. Since \(f'=Lk\) is an even density, this gives
+\eqref{eq:A}. For \(k\), use \(\int k'=0\),
+\(\int w k'(w)\dd w=-1/L\) and
+\begin{equation}
+ \int b(y+w)k'(w)\dd w=1/L-J(y).
+ \label{eq:parts}
+\end{equation}
+In fact the slope of \(b\) between jumps is \(-1\), and integration
+by parts at each jump adds \(-h k(jh-y)\). The tails are absolutely
+summable. The identity also holds for \(b=0\). This proves \eqref{eq:K}.
+
+\subsection{The phase map}
+Differentiate the smooth kernel in \(P(y)=\int b(w)f'(w-y)\dd w\).
+By \eqref{eq:parts}, \(P'=LJ-1\), and \(P(0)=0\) by oddness of
+\(b\) away from jumps. Thus \(W(y)=y+P(y)-J(y)\). On a lattice the
+series and its derivatives converge locally uniformly by exponential
+decay. In particular
+\begin{equation}
+ W'(y)=LJ(y)-J'(y)=h\sum_{j\in\Z}(f+k)'(jh-y)>0 ,
+ \label{eq:derivative}
+\end{equation}
+since \((f+k)'=2(1-f)f'>0\).
+
+\newpage
+\section{The optimal threshold}
+
+On a lattice \(J\) and \(W'\) are positive, continuous and
+\(h\)-periodic. Both have a strictly positive minimum.
+Also \(W(y+h)=W(y)+h\), so \(W\) maps \(\R\) increasingly onto \(\R\).
+Its inverse \(Y\) is globally Lipschitz and \(Y(v+h)=Y(v)+h\).
+This gives the asserted periodicity of \(F\). For nonlattice laws
+\(Y(v)=v+1/L\), so \(F=1/L+\log_2 L=\log_2(\ee L)\).
+
+\subsection{Locating the optimizer before substitution}
+Fix a compact error interval inside \((0,1)\). Then \(p\) and \(Nd_n\)
+are bounded below by positive constants. On any fixed bounded
+interval of \(c=t-q_n\), \eqref{eq:A}--\eqref{eq:K} give
+\(B=A-K=p+O(N^{-1})\). By \eqref{eq:split},
+\begin{equation}
+ R(t)=p-d_n[W(y)-v_n]+o(N^{-1}),
+ \qquad W(y)-v_n=c+m+P(y)-J(y).
+ \label{eq:invert}
+\end{equation}
+The terms \(m,P,J\) are uniformly bounded. Choose a
+fixed \(C_0\) larger than the sum of those bounds plus one. Applying
+\eqref{eq:invert} first at \(c=\pm C_0\) brackets \(t_n-q_n\) for all
+large \(n\). We may now evaluate it at \(t_n\). Dividing by \(d_n\)
+and applying the Lipschitz inverse gives
+\[
+  W(t_n-na)=v_n+o(1),\qquad t_n=na+Y(v_n)+o(1).
+\]
+There is no loss near a period boundary. Uniform continuity of \(J\)
+and its positive lower bound turn \eqref{eq:K} into
+\(K(t_n)=d_n J(Y(v_n))(1+o(1))\).
+Substituting in \(\bb=2^{-t_n}K(t_n)/B(t_n)\) proves
+\eqref{eq:relative}. Taking negative base-two logarithms gives
+\eqref{eq:main}, including its compact uniformity. \hfill\(\square\)
+
+For nonlattice scores the optimal displacement \(t_n-q_n\) is
+\(1/L-m+o(1)\). Using only \(A=p\) in place of \(R=p\)
+would give \(-m+o(1)\) by \eqref{eq:A}. The missing \(1/L=\log_2\ee\)
+would change the exponential factor \(2^{-t_n}\) by a factor of \(\ee\).
+
+\subsection{Comparison with the harmonic bound}
+The harmonic inequality of Jak\v{s}i\'c et al.\ \cite[Proposition 3.2(2)]{JOPS}
+is used in \cite[Lemma A.1]{GW}. Cheng and Liu
+\cite[Proposition 6.7, (139)--(142)]{CL} obtained the logarithmic
+converse using the optimized bound \(\Gamma_n\). For the present score
+its integrand uses \(1/(1+2^{S_n-t})=1-f(S_n-t)\) at
+\(\gamma=2^{-t}\), so
+\[
+ \Gamma_n=\sup_t 2^{-t}[p-A(t)].
+\]
+For any feasible test of cost \(\beta\), \eqref{eq:line} gives
+\(p-A(t)\le 2^tA(t)\beta\). Positive numerators require \(A(t)<p\).
+Thus \(\bb\ge\Gamma_n/p\) at every \(n\). More precisely,
+\begin{equation}
+ \frac{\Gamma_n}{\bb}=p-d_nJ(Y(v_n))+o(N^{-1}).
+ \label{eq:harmonic}
+\end{equation}
+Indeed, the derivative of the objective is \(L2^{-t}(A+K-p)\).
+Since \(f+k\) increases strictly from zero to one, there is a unique
+maximizer \(t_\Gamma\) satisfying \(A+K=p\). Equation \eqref{eq:invert}
+holds for \(A+K\) as well, so the same bracketing gives
+\(t_\Gamma=na+Y(v_n)+o(1)\). Evaluating the harmonic objective at
+\(t_n\) and using \eqref{eq:line} at \(t_\Gamma\) gives
+\[
+ A(t_n)\le \Gamma_n/\bb\le A(t_\Gamma).
+\]
+At both points \(A=p-K+O(N^{-2})\) and \eqref{eq:K} supplies the same
+leading \(K\). This proves \eqref{eq:harmonic} with the same uniformity.
+The comparison concerns this particular lower bound.
+
+\newpage
+\section{When does the remainder converge?}
+\label{sec:limits}
+
+Fix the error and write
+\[
+  \Delta_n=-\log_2\bb-q_n-\tfrac12\log_2 n,\qquad
+  C_*=-m+\log_2(sp/\phi(z)).
+\]
+For a nonlattice score, \(\Delta_n\to C_*+\log_2(\ee L)\).
+For a lattice put \(\alpha=(D-a)/h\) and \(\eta=sz/h\). The phase is
+\(v_n/h=n\alpha+\eta\sqrt n-m/h\).
+
+\lead{Theorem 2.} For a lattice score, if \(z\ne0\) or \(\alpha\)
+is irrational, the limit set of \(\Delta_n\) is the nondegenerate interval
+\[
+ [C_*+\min F,C_*+\max F].
+\]
+Otherwise, for \(\alpha\) of reduced denominator \(r\), the limit set is
+\[
+  \{C_*+F(jh/r-m):0\le j<r,\ j\in\Z\}.
+\]
+It is a singleton for \(r=1\), and never a singleton for \(r\ge3\).
+For \(r=2\) it is a singleton exactly when \(F(-m)=F(h/2-m)\).
+There is precisely one such value of \(-m\) modulo \(h/2\).
+
+\subsection{Shape of the correction}
+Differentiate the definition and use \eqref{eq:derivative} to obtain
+\begin{equation}
+  F'(v)=\frac{1}{LJ(Y(v))}-1.
+  \label{eq:Fprime}
+\end{equation}
+We show that the even function \(J\) is strictly monotone on
+\((0,h/2)\). The kernel \(k(x)=1/(4\cosh^2(Lx/2))\) extends
+meromorphically to the plane. The sum for \(J\) converges normally
+off its poles by exponential decay in the real direction. It has
+periods \(h,2\pi\ii/L\) and a single double pole modulo these periods,
+at \(\pi\ii/L\), contributed by one term. Thus \(J'\) has a single
+triple pole. Integrate \(J''/J'\) around a translated period rectangle
+whose boundary avoids zeros and poles. Opposite sides cancel, so
+\(J'\) has exactly three zeros with multiplicity by the argument
+principle. Oddness and periodicity give zeros at
+\(0,h/2,h/2+\pi\ii/L\), exhausting them.
+
+The period mean of \(J\) is \(1/L\) by integrating the sum. Hence
+\(J=1/L\) at precisely two points per period. By \eqref{eq:Fprime},
+\(F\) has one minimum and one maximum per period.
+Each value has at most two preimages modulo~\(h\).
+
+\subsection{Visiting the phases}
+If \(\alpha\) is irrational, the first \(K\) multiples of \(\alpha\)
+form a \(\delta\)-net modulo one for suitable finite \(K\), by density
+and compactness. On the block \(n+1,\ldots,n+K\) the drift from
+\(\eta\sqrt n\) is at most \(|\eta|K/\sqrt n\), so every tail of phases
+is dense. For rational \(\alpha\) and \(\eta\ne0\), restrict to multiples
+of the denominator. The square-root term is monotone and unbounded
+with increments tending to zero, again giving density modulo one.
+In the remaining case the phases cycle through exactly the stated grid.
+The limit sets follow by continuity, periodicity and~\eqref{eq:main}.
+
+For two phases, set \(G(v)=F(v)-F(v+h/2)\). Since
+\(Y(v)<Y(v+h/2)<Y(v)+h\), evenness and half-period monotonicity of
+\(J\) give
+\[
+ G'(v)=0\quad\Longleftrightarrow\quad Y(v)+Y(v+h/2)\in h\Z.
+\]
+The sum increases strictly and gains \(h\) on a shift by \(h/2\).
+Consecutive critical points are therefore \(h/2\) apart. Since \(G\)
+changes sign under that shift and is strictly monotone between them,
+their values are opposite and nonzero. There is one zero modulo \(h/2\).
+\hfill\(\square\)
+
+\newpage
+\section{Two limits for a qubit}
+
+Take \(\psi=(1,1)^{\mathsf T}/\sqrt2\), \(\sigma=\operatorname{diag}(256,1)/257\)
+and \(\ed=1/2\). Here \(D=\log_2(257/16)\), \(s=4\), \(m=z=0\) and
+\(h=8\). The phases are \(0\) for even and \(4\) for odd sample sizes.
+Thus \(\Delta_n\) has the two limits \(\log_2(2\sqrt{2\pi})+F(0)\)
+and \(\log_2(2\sqrt{2\pi})+F(4)\).
+
+\begin{center}
+\begin{tikzpicture}[x=1.50cm,y=2.84cm,font=\sffamily\small]
+\draw[grey,line width=.45pt] (0,2.60) -- (8,2.60);
+\foreach \yy in {2.75,3.25,3.75}{
+  \draw[rulegrey,line width=.35pt] (0,\yy) -- (8,\yy);
+  \node[anchor=east,text=grey] at (-.08,\yy) {\yy};}
+\foreach \xx in {0,2,4,6,8}{
+  \draw[grey,line width=.4pt] (\xx,2.6) -- (\xx,2.56);
+  \node[text=grey] at (\xx,2.44) {\xx};}
+\draw[teal,line width=1.2pt] plot[smooth] coordinates {
+(0.0,2.815690) (0.1,2.799373) (0.2,2.784401) (0.3,2.770852) (0.4,2.758805) (0.5,2.748347)
+(0.6,2.739564) (0.7,2.732549) (0.8,2.727400) (0.9,2.724218) (1.0,2.723111) (1.1,2.724191)
+(1.2,2.727574) (1.3,2.733383) (1.4,2.741747) (1.5,2.752796) (1.6,2.766668) (1.7,2.783502)
+(1.8,2.803439) (1.9,2.826620) (2.0,2.853180) (2.1,2.883247) (2.2,2.916936) (2.3,2.954338)
+(2.4,2.995508) (2.5,3.040456) (2.6,3.089122) (2.7,3.141352) (2.8,3.196869) (2.9,3.255232)
+(3.0,3.315794) (3.1,3.377656) (3.2,3.439632) (3.3,3.500232) (3.4,3.557705) (3.5,3.610154)
+(3.6,3.655770) (3.7,3.693137) (3.8,3.721519) (3.9,3.740970) (4.0,3.752180) (4.1,3.756191)
+(4.2,3.754118) (4.3,3.746989) (4.4,3.735685) (4.5,3.720934) (4.6,3.703328) (4.7,3.683349)
+(4.8,3.661393) (4.9,3.637785) (5.0,3.612798) (5.1,3.586661) (5.2,3.559569) (5.3,3.531693)
+(5.4,3.503178) (5.5,3.474154) (5.6,3.444737) (5.7,3.415031) (5.8,3.385130) (5.9,3.355119)
+(6.0,3.325080) (6.1,3.295086) (6.2,3.265207) (6.3,3.235511) (6.4,3.206059) (6.5,3.176914)
+(6.6,3.148134) (6.7,3.119778) (6.8,3.091902) (6.9,3.064564) (7.0,3.037818) (7.1,3.011721)
+(7.2,2.986330) (7.3,2.961701) (7.4,2.937893) (7.5,2.914965) (7.6,2.892976) (7.7,2.871989)
+(7.8,2.852068) (7.9,2.833279) (8.0,2.815690)
+};
+\draw[grey,densely dashed] (4,2.60)--(4,3.75218);
+\fill[ink] (0,2.81569) circle (2.1pt);
+\fill[ink] (4,3.75218) circle (2.1pt);
+\node[anchor=south west,inner sep=2pt,text=ink] at (.03,2.85) {\bfseries Even\enspace 2.81569};
+\node[anchor=south,text=ink,inner sep=2pt] at (4,3.815) {\bfseries Odd\enspace 3.75218};
+\node[anchor=north,text=grey,font=\sffamily\footnotesize] at (4,2.30)
+  {The horizontal axis gives \(v\) in bits. The curve shows \(\log_2(2\sqrt{2\pi})+F(v)\) in bits.};
+\end{tikzpicture}
+\end{center}
+
+\subsection{A finite gap without asymptotics}
+For \(\ell\) copies set \(x_\ell=(257/16)^\ell\beta_\ell^*(1/2)\).
+By Pascal's rule the central masses
+\[
+ a_n=2^{-2n-1}\binom{2n+1}{n+1}
+    =2^{-2n-2}\binom{2n+2}{n+1}\le\tfrac12
+\]
+coincide. We prove, for every integer \(n\ge0\),
+\[
+  x_{2n+1}<5a_n/33,\qquad x_{2n+2}>a_n/6,\qquad
+  \frac{x_{2n+2}}{x_{2n+1}}>\frac{11}{10}.
+\]
+Thus \(\Delta_\ell=-\log_2(\sqrt\ell\,x_\ell)\) drops by more than
+\(\log_2(11/10)\) bits on every step from odd to even.
+
+Use \(T=3(257/16)^\ell\). At count \(k\) of the smaller eigenvalue the
+filter is \(1/(1+3x)\) with \(x=16^\ell 256^{-k}\).
+Complementing the count gives \(1/x\) with the same probability \(w\).
+Such a pair contributes \(8wx/[(1+3x)(3+x)]>0\) to \(1/2-A\).
+For even \(\ell\) the center is a singleton with filter \(1/4\). Thus
+\(1/2-A\ge a_n/4\), and \eqref{eq:line} gives
+\(x_\ell\ge a_n/(12A)>a_n/6\).
+
+For odd \(\ell\) the pairs have \(x=256^{-j}/16\), \(0\le j\le n\),
+and \(w\le a_n\). The pair contribution to \(1/2-A-K\), divided by
+\(w\), is
+\[
+ \left(\frac{3x}{1+3x}\right)^2+\left(\frac3{3+x}\right)^2-1
+ \ \le\ x\left[\frac9{16}-\frac6{(3+1/16)^2}\right]<0.
+\]
+The bound uses \(x\le1/16\) and \(1-9/(3+x)^2=(6x+x^2)/(3+x)^2\).
+Consequently \(R>1/2\) by \eqref{eq:split}. The contribution to \(K\) is
+\(3w[x/(1+3x)^2+x/(3+x)^2]\). Summing the central pair and bounding
+the other \(x\)'s by their geometric sum \(1/4080\) gives
+\[
+ K/a_n\le 3\left(\frac{16}{19^2}+\frac{16}{49^2}
+                   +\frac{1+1/9}{4080}\right)<\frac5{32}.
+\]
+Hence \(B=A-K>1/2-2K>11/32\) and this feasible projector gives
+\(x_\ell\le K/(3B)<5a_n/33\). This also covers sample sizes for
+which the exact threshold is at the endpoint. \hfill\(\square\)
+
+\newpage
+\section{Computing the phase and its limits}
+
+\subsection{Controlling truncation}
+On \(0\le y\le h\), for integer \(M\ge1\), put
+\[
+ J_M(y)=h\sum_{|j|\le M}k(jh-y),\qquad
+ W_M(y)=h\sum_{|j|\le M}[f(jh)-f(jh-y)]-J_M(y).
+\]
+By \(f'=Lk\), \(W_M=L\int_0^y J_M(w)\dd w-J_M(y)\).
+Since \(k(x)\le 2^{-|x|}\), summing the tails from distances \(Mh\)
+and \((M+1)h\) gives
+\[
+ 0\le J-J_M\le E_M=h\,2^{-Mh}\frac{1+2^{-h}}{1-2^{-h}},\qquad
+ |W-W_M|\le (1+Lh)E_M.
+\]
+Let \(\delta=(1+2^{h/2})^{-1}\). At a nearest site both \(f\)
+and \(1-f\) are at least \(\delta\). Thus \(J_M\ge h\delta^2\)
+on this interval and \(W'\ge2hL\delta^3\) globally.
+Also \(\log_2 J\) is 1-Lipschitz by \(|k'|\le Lk\).
+For \(v'=v-\ell h,\ \ell\in\Z\), we obtain
+\[
+ \left|F(v)-[y-v'-\log_2 J_M(y)]\right|
+ \le\frac{|W_M(y)-v'|+(1+Lh)E_M}{hL\delta^3}
+       +\frac{E_M}{Lh\delta^2}.
+\]
+Indeed the error \(|y-Y(v')|\) enters twice, once through the logarithm.
+The last term bounds logarithmic truncation. One can choose \(v'\) in
+\([W(0),W(0)+h]\) and bisect on \([0,h]\).
+The bound is for exact arithmetic and excludes numerical roundoff.
+
+\subsection{Rational enclosures for the qubit}
+For \(v=0,4\), set \(c=Y(v)-v,\ r=2^c\) and \(u_j=2^{v-8j}\).
+Symmetry gives \(L\int_0^v J=v\). Integrating the series from \(v\)
+to \(v+c\) and using \(W(v+c)=v\) yields
+\[
+ 0=\sum_{j\in\Z}\left[\frac1{1+u_j}
+          -\frac{1+2ru_j}{(1+ru_j)^2}\right],
+ \qquad 2^{-F(v)}=8\sum_{j\in\Z}\frac{u_j}{(1+ru_j)^2}.
+\]
+The first series equals \([W(v+c)-v]/8\) and increases strictly
+in \(r>0\). The second decreases.
+On \(1\le r\le4\), for \(j>7\) the first summand has absolute value
+at most \(u_j+(ru_j)^2\le17u_j\). For \(j<-7\) use \(3/u_j\).
+For the second series before multiplication by eight the bounds are
+\(u_j\) and \(1/u_j\). The file \texttt{phase\_certificate.py}
+sums these geometric tails as bounds, checks opposite endpoint
+signs and certifies 36 bisection steps with fractions. It obtains
+\[
+ 1.40438881<2^{F(0)}<1.40438882,\qquad
+ 2.68781163<2^{F(4)}<2.68781164.
+\]
+The decimals in the figure are approximate. The all-size separation
+on the preceding page requires no numerical evaluation.
+
+\subsection{The exceptional two-phase alignment is attainable}
+For any \(h>0\), take \(\sigma\) diagonal with entries proportional to
+\(2^{-jh}\) for \(j=0,1,5\). Set the amplitudes of \(\psi\) to the
+positive square roots of \((1/2+4t,1/2-5t,t)\), \(0<t<1/10\).
+At \(z=0\) the mean index is \(1/2\), the variance is \(1/4+20t\),
+and the third centered moment is \(90t\). Hence
+\(m/h=15t/(1/4+20t)\) ranges continuously from \(0\) to \(2/3\).
+It covers all alignments modulo \(1/2\), realizing both convergence
+and nonconvergence in Theorem~2. For \(h=8\) numerical solution
+of \(F(-m)=F(4-m)\) gives one such alignment at
+\(t\approx0.00354763\). The existence argument is independent of
+this approximation.
+
+\newpage
+\section{An independent Fourier verification}
+\label{sec:fourier}
+We derive \eqref{eq:main} from \eqref{eq:dual} independently of
+Esseen's theorem. As in Section~3 use \(N=s\sqrt n,\ t=q_n+c,\)
+\(y=t-na\). Put
+\(\chi(\xi)=\EE\ee^{\ii\xi(X-D)}\),
+\(g(\xi)=\int\ee^{-\ii\xi w} f'(w)\dd w\), and \(\mu=\kappa_3/(6V)\).
+The transform \(g\) is real, even and rapidly decreasing by repeated
+integration by parts, since every derivative of \(f'\) decays
+exponentially. Fourier inversion integrated from \(0\) gives
+\begin{equation}
+ A(q_n+c)=\tfrac12+\frac1{2\pi}\operatorname{pv}\!
+ \int_{\R}\frac{g(\xi)}{\ii\xi}\chi(\xi)^n
+                    \ee^{-\ii\xi(Nz+c)}\dd\xi .
+ \label{eq:fourier}
+\end{equation}
+Indeed, for each argument \(x\) of \(f\) the quotient
+\((\ee^{\ii\xi x}-1)/(\ii\xi)\) is regular at zero. The subtracted
+term integrates to zero in symmetric principal value.
+
+Choose a support gap \(\Delta>0\) with endpoint probabilities \(p_1,p_2>0\).
+Split the line into cells centered at \(\omega_j=2\pi j/\Delta\)
+of width \(2\pi/\Delta\).
+Since \(1-|\chi(\xi)|^2\ge4p_1p_2\sin^2(\Delta\xi/2)\),
+on cell \(j\) we have
+\[
+ |\chi(\xi)|^n\le\exp[-c_0 N^2(\xi-\omega_j)^2]
+\]
+for a fixed \(c_0>0\). Indeed, within this cell
+\(\abs{\sin(\Delta\xi/2)}\ge\Delta|\xi-\omega_j|/\pi\).
+The estimate is independent of the cell number.
+
+\lead{Central cell.} Put \(u=N\xi\). For \(|u|\le N^{1/12}\),
+Taylor expansion of \(\log\chi\) at zero and \(g(\xi)=1+O(\xi^2)\)
+give, uniformly for bounded \(c\),
+\[
+ g(u/N)\chi(u/N)^n\ee^{-\ii uc/N}
+ =\ee^{-u^2/2}\left[1+\frac{\mu(\ii u)^3-c(\ii u)}N+
+ O\left(\frac{u^2+u^4+u^6}{N^2}\right)\right].
+\]
+Indeed, \(n\log\chi(u/N)=-u^2/2+\mu(\ii u)^3/N+O(u^4/N^2)\).
+On this range the exponent beyond the quadratic is uniformly small.
+The displayed error times the Gaussian remains integrable at
+order \(O(N^{-2})\) after division by \(\ii u\). Outside this
+range the Gaussian bound makes the central-cell tails smaller than
+every inverse power of \(N\).
+Including \(1/2\), the leading term gives \(1-\Phi(z)\) by differentiating
+in \(z\) and evaluating at zero. The correction is
+\((\mu\phi''(z)-c\phi(z))/N=-d_n(m+c)\).
+
+\lead{Other cells.} The supremum of \(|g(\xi)/(\ii\xi)|\) on each
+nonzero cell is \(O((1+|j|)^{-3})\). Put \(u=N(\xi-\omega_j)\).
+The integrand of \(N\) times each such contribution, including
+the Jacobian and extended by zero off the cell, is bounded by
+\[
+  C(1+|j|)^{-3}\ee^{-c_0u^2}.
+\]
+Each fixed cell with \(|\chi(\omega_j)|<1\) vanishes at this scale
+since for fixed \(u\) the modulus at \(\omega_j+u/N\) is eventually
+bounded by a constant strictly below one.
+Dominated convergence over \(u,j\) applies even with arbitrarily
+close resonances. Equality of the modulus to one requires all support
+differences times \(\omega_j\) to lie in \(2\pi\Z\).
+Such nonzero frequencies occur only on a lattice, precisely at
+\(\omega\in (2\pi/h)\Z\setminus\{0\}\) by maximal span.
+
+At a resonance \(\omega\),
+\(\chi(\omega+\xi)=\ee^{\ii\omega(a-D)}\chi(\xi)\).
+The phase at the center is
+\(\ee^{\ii n\omega(a-D)-\ii\omega(Nz+c)}=\ee^{-\ii\omega y}\).
+Rescaling, we can replace \(\chi(u/N)^n\) by \(\ee^{-u^2/2}\)
+and \(\ee^{-\ii uc/N}\) by one, keeping \(\ee^{-\ii uz}\).
+The resulting contribution is
+\(d_n\ee^{-\ii\omega y}g(\omega)/(\ii\omega)\).
+Dominated convergence of the absolute errors with the same bound
+gives \(o(N^{-1})\) total error, uniformly in \(z\) since the
+\(z\)-dependent factors have modulus one.
+
+The Fourier coefficients of \(P\) off zero are
+\(g(\omega)/(\ii\omega)\), by integrating the sawtooth against
+\(\ee^{-\ii\omega y}\) over its period and smoothing. The series is
+absolutely convergent. By oddness the contribution sums to
+\(-d_nP(y)\), proving \eqref{eq:A} for bounded \(c\) and all real \(z\).
+
+\newpage
+\subsection{Maximizing the scalar dual}
+Multiply the objective in \eqref{eq:dual} by \(N2^{q_n}\) and write
+\(t=q_n+c\). For a compact error interval, choose fixed shifts \(c_\pm=\pm C_1\)
+so large in magnitude that \(c_-+m+P(y)<-1\) and \(c_++m+P(y)>1\)
+at every \(y\). By \eqref{eq:A} and monotonicity of \(A\),
+\(p-A<0\) for \(c\le c_-\) eventually. At \(c_+\) the scaled
+objective stays bounded below by a positive constant.
+For \(0\le c\le N\), apply \eqref{eq:A} at shift zero and normal
+argument \(z+c/N\). It gives a positive uniform lower bound on
+\(A\) and \(p-A\le C(1+c)/N\). Thus the scaled objective is bounded
+above by \(C'(1+c)2^{-c}\). For \(c>N\), the quantity
+\(2^tA(t)=\EE[(2^{-t}+2^{-S_n})^{-1}]\) is increasing term by term,
+so an upper bound is \(Np2^{-N}/A(q_n+N)\).
+The maximum therefore lies in a fixed bounded interval of \(c\).
+
+On that interval the scaled objective equals
+\((\phi(z)/p)\,2^{-c}H_c+o(1)\) with \(H_c=c+m+P(y)\), uniformly.
+Since \(H_c'=LJ(y)\),
+\[
+ \frac{\dd}{\dd c}\big(2^{-c}H_c\big)
+     = L2^{-c}[v_n-W(y)] .
+\]
+This changes sign once from positive to negative. The maximizer
+\(c_*=Y(v_n)-v_n-m\) is uniformly bounded because \(Y(v)-v\) is
+bounded. Enlarge the interval to include it. At this point
+\(H_{c_*}=J(Y(v_n))\) is bounded away from zero. The uniform
+additive error thus gives the relative estimate \eqref{eq:relative}.
+\hfill\(\square\)
+
+\section{How slowly can a nonlattice law converge?}
+\label{sec:slow}
+The \(o(1)\) in the nonlattice formula admits no common rate, even
+with constants depending on the pair. Fix \(\ed\in(0,1)\) and any
+positive sequence \(b_n\to0\). There is a fixed nonlattice qutrit
+pair for which the absolute remainder divided by \(b_n\) is unbounded.
+
+For \(2<x<3\) take \(\sigma_x\) diagonal with entries proportional to
+\((1,2^{-1},2^{-x})\), and use a fixed pure vector with positive
+amplitudes of squares \((1-u-v,u,v)\), where
+\(u=\sqrt2/5,\ v=1/4\). For all \(x\), including rational ones, define
+\[
+ e_n(x)=\Delta_n(x)-C_*(x)-\log_2(\ee L).
+\]
+For each \(n\), \(e_n\) is continuous. The feasible set is fixed
+and compact and the objective is jointly continuous, with strictly
+positive minimum. The score moments vary continuously with
+variance bounded away from zero on compact subintervals.
+
+At rational \(x=r/q\) in lowest terms, the span is \(1/q\). With
+\(a\) the least score, \(\alpha=qu+rv\) is irrational. By Theorem~2,
+\(e_n(x)\) has a nondegenerate interval of limit points. Thus for
+each integer \(k\ge1\) the open set
+\[
+ U_k=\bigcup_{n\ge k}\{x\in(2,3): |e_n(x)|>k b_n\}
+\]
+contains every rational in \((2,3)\), hence is dense. By the Baire
+category theorem the intersection of all these sets and the
+irrationals in \((2,3)\) is dense. At any point of that intersection
+the score is nonlattice, \(e_n(x)\to0\) by Theorem~1 and
+\(\limsup_n |e_n(x)|/b_n=\infty\). The selected pair may depend
+on the proposed rate. \hfill\(\square\)
+
+\subsection{A finite illustration}
+Consider independent Bernoulli scores with gaps \(8\) and
+\(16+10^{-6}\sqrt 2\), each with success probability \(1/2\).
+Use their sum as the one-copy score up to a common translation.
+This is realized by normalizing the corresponding four eigenvalues
+proportional to \(2^{-\mathrm{score}}\) and using equal amplitudes.
+At \(n=4096\) and median error the numerical residual is about
+\(3.9732\) bits, while the nonlattice limit is about \(4.4006\) bits.
+The calculation in \texttt{check\_asymptotics.py} illustrates a
+delayed approach to the limit. The rate obstruction follows from
+the preceding argument.
+
+\newpage
+\section{Scope and verification}
+
+\subsection{Relation to fixed-prior testing}
+Nuradha, Bhalerao, Hirche, Wilde and Xu
+\cite[Theorem 4.11 and Example 4.29, (4.155)--(4.156)]{NBHWX}
+give a close precedent for a periodic prefactor in quantum testing.
+Their result treats fixed priors and an interior Chernoff optimizer.
+Here \(\tr(\rho^\alpha\sigma^{1-\alpha})=\EE 2^{-(1-\alpha)X}\)
+is strictly increasing for \(0<\alpha<1\). Its infimum is at the
+left endpoint. The Stein constraint instead fixes acceptance under
+the null, so the optimizing multiplier moves with the copy number.
+The displacement \(Y(v)-v\) changes the prefactor even when
+the unshifted score is well approximated by a Gaussian.
+
+All results concern fixed finite-dimensional pairs with pure null,
+full-rank alternative and positive variance. The estimates impose no
+uniformity in the states or the span. They do not address mixed
+nulls, error probabilities tending to an endpoint or the complexity
+of implementing the projector.
+
+\subsection{Formal and computational checks}
+The accompanying Lean file proves the finite matrix optimality
+statement and eventual uniqueness of the threshold in a product
+spectral basis. It proves the general relative asymptotic conditional
+on scalar moment estimates at two specified trials. The distributional
+estimates and limit classification are analytic proofs in this note.
+
+For the qubit, Lean proves nonconvergence of the actual logarithmic
+residual without a limit theorem as an assumption. It groups Boolean
+words by count. At each fixed distance from the center, the binomial
+weight divided by the central mass tends to one and is bounded by one.
+Summability of the paired filter differences gives distinct parity
+limits of \(x_\ell\) divided by the corresponding central mass. Simple
+binomial bounds and the equality of consecutive central masses
+then exclude convergence of \(\sqrt\ell\,x_\ell\). The finite gap in Section~6 uses a separate argument. The Lean theorem for
+the logarithmic residual is \texttt{PureNullStein.Parity.residual\_no\_limit}.
+
+The checks also compare the finite projector to the spectral dual,
+evaluate the asymptotic formula on examples, and test the exceptional
+alignment. These floating-point experiments are diagnostics.
+The rational enclosures use exact fractions. The accompanying
+README gives the commands and the precise verification scope.
+
+\begingroup\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{GW} A. Grootveld and M. M. Wilde.
+\emph{Attaining the limits of quantum hypothesis testing: Optimal errors up to constant factors}.
+\arxiv{2612.22836v1}, 2026.
+\bibitem{AMV} K. M. R. Audenaert, M. Mosonyi and F. Verstraete.
+\emph{Quantum state discrimination bounds for finite sample size}.
+\arxiv{1204.0711v4}, 2012.
+\bibitem{LVK} J. Lizarribar-Carrillo, G. Vazquez-Vilar and T. Koch.
+\emph{Non-Asymptotic Bounds via the Nussbaum--Szko\l{}a Mapping for Quantum Hypothesis Testing}.
+\arxiv{2610.39784v1}, 2026.
+\bibitem{E} C.-G. Esseen.
+\emph{Fourier analysis of distribution functions. A mathematical study of the Laplace-Gaussian law}.
+Acta Mathematica \textbf{77} (1945), 1--125. Chapter IV, pp.~49 and~56.
+\href{https://doi.org/10.1007/BF02392223}{doi:10.1007/BF02392223}.
+\bibitem{JOPS} V. Jak\v{s}i\'c, Y. Ogata, C.-A. Pillet and R. Seiringer.
+\emph{Quantum Hypothesis Testing and Non-Equilibrium Statistical Mechanics}.
+\arxiv{1109.3804v2}, 2012.
+\bibitem{CL} H.-C. Cheng and P.-C. Liu.
+\emph{Multiple Quantum Hypothesis Testing: One-Shot Pairwise Bounds and Sharp Asymptotics}.
+\arxiv{2606.06246v1}, 2026.
+\bibitem{NBHWX} T. Nuradha, S. Bhalerao, C. Hirche, M. M. Wilde and M. Xu.
+\emph{Super-Multiplicativity of the Noncommutative Minimum and Applications
+to Quantum Privacy and Hypothesis Testing}. \arxiv{2611.30038v1}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

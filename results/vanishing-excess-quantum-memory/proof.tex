@@ -1,0 +1,502 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=23pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[tt=false,type1]{libertine}
+\usepackage[type1,semibold,scaled=.94]{sourcesanspro}
+\usepackage{amsmath,amsthm}
+\usepackage[libertine]{newtxmath}
+\usepackage{microtype,booktabs,enumitem,fancyhdr,titlesec,tikz}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{143449}
+\definecolor{accent}{HTML}{075D67}
+\definecolor{muted}{HTML}{496477}
+\definecolor{warm}{HTML}{883B16}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={Sharp quantum memory costs at vanishing excess entropy},
+  pdfsubject={Stationary binary processes and exact finite-dimensional generation},
+  pdfdisplaydoctitle=true,bookmarksopen=true}
+\usepackage{bookmark}
+\pdfgentounicode=1
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\sffamily\color{muted}Quantum memory at vanishing excess entropy}
+\rhead{\small\sffamily\color{muted}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{muted!40}\leaders\hrule height \headrulewidth\hfill}}
+\cfoot{\sffamily\small\color{ink}\thepage}
+\fancypagestyle{first}{\fancyhf{}\cfoot{\sffamily\small\color{ink}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{16}{18}\selectfont}{\textcolor{accent}{\thesection}}{.68em}{}
+\titlespacing*{\section}{0pt}{11pt plus 2pt minus 1pt}{5pt}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{accent}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{2pt}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\Cq}{C_{\mathrm q}}
+\newcommand{\Cg}{C_{\mathrm{qg}}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\PA}{\overleftarrow{X}}
+\newcommand{\FU}{\overrightarrow{X}}
+\newcommand{\Ep}{E_{\mathrm P}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\op}[1]{\lVert #1\rVert_{\mathrm{op}}}
+\newcommand{\fr}[1]{\lVert #1\rVert_{\mathrm F}}
+\newcommand{\nucl}[1]{\lVert #1\rVert_*}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Eq}{\mathbb E}
+\newcommand{\id}{\mathrm I}
+\newcommand{\Code}[1]{\texttt{\small #1}}
+\DeclareMathOperator{\diag}{diag}
+\setlist[enumerate]{leftmargin=1.65em,topsep=2pt,itemsep=3pt,parsep=0pt,label=\textcolor{accent}{\sffamily\bfseries\arabic*.}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus .5pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\pdfbookmark[1]{Sharp quantum memory costs at vanishing excess entropy}{title}
+
+{\sffamily\bfseries\color{ink}\fontsize{25}{28}\selectfont
+Sharp quantum memory costs\\at vanishing excess entropy\par}
+\vspace{4pt}
+{\color{accent}\hrule height 1.1pt}
+\vspace{5pt}
+\lead{Abstract.}How much memory is needed to generate a binary process whose past tells us almost nothing about its future? We construct mixing processes for which the infimum of stationary quantum memory entropy diverges and reaches the leading term of the upper bound of Sundar, Reaper, Cluskey and Elliott. A rare word in the output triggers a query about an earlier block. Each answer reveals little. Yet the pattern of unlikely answers forces every generator to spread a small fraction of its memory state over exponentially many eigenvectors. A separate shift register gives a simpler separation with a formal proof in Lean.
+
+\section{The bound and its sharpness}
+\sectionmark{Main result}
+Write $\PA=(\ldots,X_{-2},X_{-1})$ and $\FU=(X_0,X_1,\ldots)$ for the two halves of a stationary process. The \emph{excess entropy} is $E=I(\PA\,;\FU)$ in bits. Two pasts have the same predictive or causal state if they give the same conditional probabilities for all future words. Let $n$ count the recurrent states. Write $h_2$ for binary entropy, $\log$ for $\log_2$ and $\ln$ for the natural logarithm.
+
+A stationary quantum generator consists of a finite-dimensional density matrix $\rho$ and completely positive maps $\cE_a$ for the symbols. Their sum is trace preserving and fixes $\rho$. For a word $w=w_1\cdots w_k$, exactness requires
+\[
+  \Pr(w)=\tr\cE_w(\rho),\qquad \cE_w=\cE_{w_k}\circ\cdots\circ\cE_{w_1}.
+\]
+The cost $\Cg$ is the infimum of $S(\rho)=-\tr(\rho\log\rho)$ over all such exact generators. The dimension is unrestricted among finite values. Mixed memory and nonunifilar models are allowed. The cost $\Cq$ restricts to pure memory states indexed by predictive states, with successor determined by the state and output.
+
+For $2\le n<\infty$, Sundar et al.~\cite[Eq.~(23)]{sundar} prove
+\begin{equation}\label{eq:upper}
+ E\le\Cg\le\Cq\le U,\qquad U=h_2(\delta)+\delta\log(n-1),\qquad \delta=1-2^{-E}.
+\end{equation}
+For bounded $n$ this forces $\Cg\to0$ when $E\to0$. We ask how large $\Cg$ can be when $n$ grows.
+
+\lead{Theorem 1.}For $m=2^{2h}$ with integers $h\to\infty$, there are stationary, mixing binary processes with full support and finite Markov order such that
+\begin{equation}\label{eq:sharp}
+  \log n\sim m,\qquad E\sim \frac{1}{\sqrt m\,\ln 2},\qquad
+  \Cg\sim\Cq\sim U\sim\sqrt m .
+\end{equation}
+Thus $\Cg/U\to1$. The coefficient of $\delta\log(n-1)$ is sharp along this sequence, or equivalently $\Cg/(E\log n)\to\ln 2$. This gives no claim of finite-parameter equality or separate optimality of the term $h_2(\delta)$.
+
+The cyclic construction in \cite[Sec.~V.B]{sundar} has diverging cost and approaches fair bits in every fixed window, while its cyclic label contributes at least $\log k$ bits to $E$ for $k$ phases. The qualitative separation $E\to0$, $\Cg\to\infty$ also follows from the additivity results of Polloreno and Smith~\cite{polloreno} and Vuong~\cite{vuong}. Section~\ref{sec:matrix} explains the different rate. The proof of~\eqref{eq:sharp} is independent of those additivity results.
+
+\lead{Route through the proof.}Sections~\ref{sec:marker}--\ref{sec:sharp} prove Theorem~1. Section~\ref{sec:robust} gives an approximation result for growing windows. Sections~\ref{sec:register}--\ref{sec:sign} prove a separate bound with exactly uniform long blocks. Section~\ref{sec:formal} specifies the scope of its formalization.
+
+\clearpage
+\section{What a finite cut says about memory}\label{sec:cut}
+\sectionmark{Finite cuts}
+\subsection{An upper bound for finite Markov order}
+Here is the finite-order case of the upper construction in \cite[Appendix~D]{sundar}. If $a$ is a Markov order, the last $a$ past bits determine the entire future law. After $a$ future bits the rest of the future is conditionally independent of the past. Thus $E$ equals the mutual information between the two adjacent $a$-blocks. If $P_i$ is the next $a$-block law in predictive state $i$, with stationary weight $\pi_i$, and $P=\sum_i\pi_iP_i$, then $E=\sum_i\pi_i\KL(P_i\Vert P)$.
+
+Use the unit vectors $u_i=\sqrt{P_i}$, with entrywise square roots. The overlaps are unchanged for predictions of length $a+1$, since after any common $a$ bits both states give identical next probabilities. Splitting that longer overlap by the first symbol shows that
+\[
+  u_i\longmapsto\sum_b\sqrt{\Pr(b\mid i)}\,|b\rangle\otimes u_{\lambda(i,b)}
+\]
+preserves all inner products. Here $\lambda(i,b)$ is the successor predictive state, determined by conditioning on the emitted symbol. Zero-probability branches can be omitted. Gram preservation gives a well-defined isometry on the span, including when the vectors are dependent. Measuring the symbol register yields the correct transitions and leaves the mixture $\sigma=\sum_i\pi_i u_i u_i^*$ stationary on average.
+
+The Rayleigh quotient on $\sqrt P$ and two applications of Jensen's inequality give
+\[
+  \lambda_{\max}(\sigma)\ge \sum_i\pi_i|\ip{\sqrt P}{u_i}|^2
+  \ge \sum_i\pi_i 2^{-\KL(P_i\Vert P)}\ge 2^{-E}.
+\]
+Indeed $\ip{\sqrt P}{u_i}$ is the $P_i$-mean of $\sqrt{P/P_i}$ on its support. The rank is at most $n$. Spreading the remaining weight uniformly over $n-1$ entries and using $\delta\le1-1/n$ from $E\le\log n$ gives $S(\sigma)\le U$. The entropy envelope $h_2(t)+t\log(n-1)$ increases up to $t=1-1/n$.
+
+\subsection{The stationary spectrum in a joint probability table}
+For adjacent past and future words $u,v$ of fixed lengths, set $A_u=\cE_u(\rho)$ and $B_v=\cE_v^*(\id)$, using the trace adjoint. Stationarity and trace preservation give
+\begin{equation}\label{eq:cut}
+  A_u,B_v\succeq 0,\qquad \sum_u A_u=\rho,\qquad \sum_v B_v=\id,\qquad
+  \Pr(u,v)=\tr(B_v A_u).
+\end{equation}
+Form the complex matrix $T$ of blocks $T_{vu}=\sqrt{B_v}\sqrt{A_u}$. Each block has squared Frobenius norm $\Pr(u,v)$. If $L$ is the block column of $\sqrt{B_v}$ and $R$ the block row of $\sqrt{A_u}$, then $T=LR$, $L^*L=\id$ and $RR^*=\rho$. Hence $TT^*=L\rho L^*$ has exactly the spectrum of $\rho$ up to zeros.
+
+Viewed as a bipartite coefficient matrix, $T$ gives a purification of the diagonal joint law once each visible label is copied into an extra local register. The copies kill off-diagonal entries under the partial trace and preserve the Schmidt spectrum. Hence every generator costs at least the single-copy entanglement of purification $\Ep$ of the cut law, the least entropy across purifications with local ancillas \cite[Sec.~II]{terhal}. See also the seed characterization in \cite[Lemma~2.2]{chen}.
+
+\subsection{The cost of a spectral tail}
+List the eigenvalues $\lambda_i$ of $\rho$ in nonincreasing order, padding with zeros. For integer $r\ge1$ let $T_r$ consist of exactly the first $r$ singular terms of $T$, or all of them if fewer are available. At a tie choose any orthonormal singular basis consistently. Then
+\begin{equation}\label{eq:tail}
+   S(\rho)\ \ge\ \log(r+1)\sum_{i>r}\lambda_i
+       =\log(r+1)\,\fr{T-T_r}^2 .
+\end{equation}
+Indeed $i\lambda_i\le1$ and zero eigenvalues contribute zero. Rank alone leaves this sum uncontrolled. We test how much weight must remain after truncation.
+
+\clearpage
+\section{From additivity to a spectral estimate}\label{sec:matrix}
+\sectionmark{Comparison and method}
+\subsection{The qualitative implication of recent additivity results}
+Consider a simpler stationary register of length $K$. At each time copy the bit $K$ steps ago with probability $(1+\varepsilon)/2$ and flip it otherwise, using independent choices. For $0<\varepsilon<1$ the register has uniform stationary law, since the incoming weights at each word sum to one. Any prescribed $K$ bits can be appended, so the register mixes. The first $K$ future bits are independent noisy copies of the previous $K$ bits. This distinguishes all $2^K$ registers and gives $K$ independent doubly symmetric binary pairs across the cut, with crossover $u=(1-\varepsilon)/2$.
+
+In a recent preprint Polloreno and Smith~\cite[Prop.~9, Eq.~(42)]{polloreno} give strong additivity of $\Ep$ for this pair. Vuong~\cite[Cor.~1.2]{vuong} gives additivity for binary classical--quantum factors. The one-pair evaluation is also covered by Negari and Baghali Khanian~\cite[Thm.~1]{negari}. Applying these results at entropy order one gives
+\[
+  \Cg\ \ge\ \Ep=K h_2\left(\frac{1-\sqrt{1-\varepsilon^2}}2\right),
+  \qquad E=K\bigl(1-h_2(u)\bigr).
+\]
+The bound is attained by the square-root construction of Section~\ref{sec:cut}. The $K$-bit mixture is the tensor power of a one-bit mixture with diagonal entries $1/2$ and off-diagonal entries $\sqrt{u(1-u)}$. Set $\varepsilon^2=1/(K\sqrt{\log K})$. The expansions $1-h_2(u)\sim\varepsilon^2/(2\ln 2)$ and $h_2(t)\sim t\log(1/t)$ at $t\downarrow0$ give
+\[
+  E\sim \frac{1}{2\ln 2\sqrt{\log K}},\qquad \Cg\sim\frac{\sqrt{\log K}}4 .
+\]
+This application to a stationary register yields a cost of order $E\log\log n$. To reach the larger scale $E\log n$, we will force a small part of the spectrum to extend beyond a rank close to $n$ on a logarithmic scale.
+
+\subsection{A bound for a matrix of selected blocks}
+Use the full matrix $T$ of Section~\ref{sec:cut}. Keep the ordering in~\eqref{eq:tail}. Let $H$ retain all terms with $\lambda_i\ge 1/R$, where $R>1$. Select and group some rows and columns according to visible word labels. A prime denotes the resulting submatrix, with every internal coordinate kept. Assume the squared Frobenius norm of each selected row group in the \emph{full} $T$ is at most $d$, and similarly each column group has mass at most $e$. For a scalar matrix $F$ indexed by the groups, write $F\circ H'$ for blockwise multiplication. In operator norm,
+\begin{equation}\label{eq:mask}
+  \op{F\circ H'}\le\sqrt{Rde}\,\op{F}.
+\end{equation}
+To see this, write $H=U_0\diag(\sqrt{\lambda_i})V_0^*$ on the retained indices. Let $U_j,V_k$ be the row groups of the two isometries, and put $D=\diag(\lambda_i^{1/4})$. The masked matrix factors as
+\[
+ \diag_j(U_jD)\,(F\otimes\id)\,\diag_k(DV_k^*).
+\]
+For each left block, $\fr{U_j D}^2=\sum_i\sqrt{\lambda_i}\,\|U_j e_i\|^2
+\le\sqrt R\sum_i\lambda_i\|U_j e_i\|^2\le\sqrt R\,d$ by the full row mass, where $e_i$ are coordinate vectors. The right blocks obey the analogous bound $\sqrt R\,e$. Taking the largest block norm on either side proves~\eqref{eq:mask}. This argument allows unequal group sizes.
+
+The order of operations matters. We take the singular value decomposition before selecting the rows and columns. Thus the spectrum in~\eqref{eq:tail} remains the stationary spectrum. Also, for any matrix $Y$ of rank at most $r$ with $\fr{Y}\le1$, its nuclear norm satisfies $\nucl{Y}\le\sqrt r$ by Cauchy--Schwarz on the singular values. With the Hilbert--Schmidt pairing $\ip{A}{B}=\tr(A^*B)$, duality with the operator norm gives
+\begin{equation}\label{eq:pair}
+  \left|\ip{F\circ H'}{Y}\right|\le \sqrt{Rder}\,\op{F}.
+\end{equation}
+We will use this with $Y$ equal to $H'$ or $T_r'$, and a mask encoding the suppressed answers.
+
+\clearpage
+\section{A binary process that attains the bound}\label{sec:marker}
+\sectionmark{The marker process}
+A typical cut will leave a long word $x$ in the past. The future will generate an independent query $y$, followed by an answer $z$ with one unlikely value depending on $x$ and $y$. The key is to make the schedule visible in the output without inserting a persistent random phase.
+
+For a positive integer $h$ set
+\begin{equation}\label{eq:params}
+  \begin{gathered}
+   q=2^h,\quad p=1/q,\quad m=q^2,\quad \ell=m+h-1,\quad N=2^m,\quad M=2^\ell,\\
+   b=8h,\qquad L=\ell+h+m,\qquad W=m^6 .
+  \end{gathered}
+\end{equation}
+For $x\in\bits^m$ and $y\in\bits^\ell$, define the $h$-bit answer to be suppressed by
+\begin{equation}\label{eq:query}
+  f(x,y)_a=\sum_{i=1}^{m}x_i y_{i+a}\pmod 2,\qquad 0\le a<h .
+\end{equation}
+Detect every occurrence of $0^b1$ as a \emph{marker}, keeping the trailing zero count capped at $b$. In waiting mode emit fresh fair bits, possibly holding a stored word $x$. Whenever a marker ends in waiting mode, use the stored word if present. The following procedure begins with the very next bit.
+
+\begin{enumerate}
+\item \textbf{Query.} Emit $\ell$ fresh fair bits $y$.
+\item \textbf{Answer.} If the marker used a stored $x$, emit $h$ bits $z$ according to
+\begin{equation}\label{eq:answer}
+ D_{x,y}=(1-p)\,\mathrm{Unif}\bigl(\bits^h\setminus\{f(x,y)\}\bigr)
+           +p\,\mathrm{Unif}(\bits^h).
+\end{equation}
+Otherwise use a uniform answer. Emit successive bits conditional on the prefix already emitted. Discard the old word after use.
+\item \textbf{Capture.} Emit $m$ fresh fair bits and store this new word. Enter waiting. If $3W$ waiting bits pass without a marker, discard the word and wait empty.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\fill[accent!11] (0,0) rectangle (2.05,.72);
+\fill[warm!12] (2.10,0) rectangle (3.68,.72);
+\fill[accent!20] (3.73,0) rectangle (6.12,.72);
+\fill[muted!8] (6.17,0) rectangle (10.03,.72);
+\fill[accent!20] (10.16,0) rectangle (12.50,.72);
+\fill[warm!18] (12.55,0) rectangle (14.56,.72);
+\fill[ink] (-.11,-.04) rectangle (0,.76);
+\fill[ink] (10.03,-.04) rectangle (10.14,.76);
+\node[ink] at (1.02,.36) {query};
+\node[ink] at (2.89,.36) {answer};
+\node[ink] at (4.92,.36) {capture $x$};
+\node[ink] at (7.07,.36) {wait};
+\node[ink] at (9.07,.36) {wait};
+\node[ink] at (11.32,.36) {query $y$};
+\node[warm] at (13.55,.36) {answer $z$};
+\draw[ink,dashed,line width=.65pt] (8.05,-.12) -- (8.05,.95);
+\node[anchor=south,ink] at (8.05,.93) {cut};
+\node[anchor=south west,ink,inner xsep=0pt] at (-.11,.8) {marker};
+\node[anchor=south,ink] at (10.085,.8) {marker};
+\end{tikzpicture}
+\par\vspace{-1pt}
+{\small\color{muted}An uninterrupted passage across a cut. Widths are schematic.}
+\end{center}
+
+\lead{Priority of markers.}A marker ending at \emph{any} of the $L$ procedure bits, including the last capture bit, aborts that procedure and starts a fresh one without a word. A marker on the last permitted waiting bit uses the word before expiry. All bit probabilities are strictly positive.
+
+\lead{Size of the machine.}During the query, keep $x$, the last $h$ query bits and an $h$-bit accumulator. As the window starting at $i$ arrives, add it times $x_i$ modulo two. The detector, counters, answer prefix and short work registers have polynomially many configurations in $m$. The machine needs only one $m$-bit word at a time. Thus the number $D_0$ of internal states is at most $N\,\mathrm{poly}(m)$. All updates are determined by the state and the emitted bit.
+
+\subsection{Why this answer law is useful}
+For a full proposal drawn from~\eqref{eq:answer}, the exceptional value has probability $p^2$ and each other value has probability $p+p^2$. The entropy is at least $\log(q-1)$ by concavity. We can sample a whole proposal before emitting its bits and ignore the suffix after an interruption. This describes the same law as sequential sampling. It does not require the machine to retain the proposed word. In particular, we will only use the exceptional probability before conditioning on completion.
+
+\clearpage
+\section{Stationarity and observable windows}\label{sec:windows}
+\sectionmark{Stationarity and windows}
+\subsection{Recovering the state from the output}
+A run of $3W+L+b+2$ ones sends every state to empty waiting with zero trailing zeros. Even if the first one completes a marker, no further one can do so. The common state has a self-loop. Hence the finite chain has one recurrent class, which is aperiodic. In stationarity the two-sided output is mixing and has full support.
+
+Let $d$ be the number of bits after the last marker endpoint. For $d\ge L$ the state is waiting, holding the word from that capture exactly when $d<L+3W$. For $d<L$ a procedure is in progress. If $g$ is the gap between the last two marker endpoints, the current procedure started with a word exactly when
+\[
+                            L<g\le L+3W .
+\]
+The word can then be read from the preceding capture. Replaying the bits since the latest marker reconstructs the state. If there is no endpoint in the relevant range, the corresponding word is absent. Thus $2(L+3W)+b+2$ past bits suffice, including the bits needed to detect the endpoints. This proves finite Markov order and $n\le D_0$.
+
+\subsection{How often the procedure is active}
+Conditional on any reachable starting state, each prescribed word of length $j\le b+1$ has probability at most $4\cdot2^{-j}$. Indeed a piece of one answer costs at most a factor two relative to fair bits. Given an answer prefix, the remaining law is uniform if the exceptional value was excluded by that prefix. Otherwise it is a mixture of uniform and uniform with one value deleted from at least two possibilities. The bound also holds for a prefix of this remainder, including a piece stopped by another marker.
+
+All other bits are fair. Marker endpoints are at least $b+1$ bits apart, and so are starts of answers that are reached. As $h\le b+1$, an interval of length $b+1$ can meet at most two answer pieces. This proves the claimed factor four. In particular the stationary probability $\gamma$ that a bit ends a marker satisfies
+\[
+  \gamma\le 4\cdot 2^{-b-1}=2m^{-4},\qquad
+  \Pr(\text{procedure in progress})\le L\gamma.
+\]
+A stationary window of length $t=W$ or $\lfloor W/2\rfloor$ contains no whole marker with probability at most
+\begin{equation}\label{eq:miss}
+  (L+b)\gamma+(1-2^{-b-1})^{\lfloor t/(b+1)\rfloor}.
+\end{equation}
+Exclude an active procedure at the start and a marker ending in the first $b$ positions. Waiting uses independent fair bits until the first marker, even if a word expires. On the remaining event of no marker this fair stream avoids the marker in every disjoint $(b+1)$-bit test. The last term decays faster than any power of $m$.
+
+\subsection{The two events at a stationary cut}
+Use adjacent windows of $W$ bits on each side. Each event is read on its own side.
+
+\lead{Past event $A$.}There is a whole marker. At least $L$ bits follow the last such endpoint, and the final $b/2$ bits contain a one. Read $x$ from the capture following that marker.
+
+\lead{Future event $B$.}There is a one in the first $b/2$ bits. The first whole marker leaves room for $\ell+h$ further bits, with no marker ending during those bits. Read $y,z$ from them.
+
+These events satisfy
+\begin{equation}\label{eq:good}
+                 \Pr(A^c)=O(m^{-2}),\qquad \Pr(B^c)=O(m^{-2}).
+\end{equation}
+Use~\eqref{eq:miss}, the bound $4\cdot 2^{-b/2}=4m^{-2}$ for the excluded short runs, and $L\gamma$ for a recent past marker. For $B$ require the first internal marker by halfway. From this stopping time no marker can end in the next $b$ bits. At each later offset through $\ell+h$ the short-word bound applies given the history just before the relevant $b+1$ bits. A union bound adds at most $4(\ell+h)2^{-b-1}$.
+
+\clearpage
+\section{How little information crosses the cut}\label{sec:excess}
+\sectionmark{Excess entropy}
+\subsection{The exceptional event and the two marginals}
+On $A$ the state is waiting with $x$ and fewer than $b/2$ trailing zeros. On $A\cap B$ a marker cannot straddle the cut, since the total possible run of zeros across it is shorter than $b$. The first future marker uses $x$ before expiry, with fewer than $2W$ waiting bits since capture. The answer is completed. Consequently
+\begin{equation}\label{eq:rare}
+             \Pr\bigl(A,B,z=f(x,y)\bigr)\le p^2 .
+\end{equation}
+For precision, on $A$ take the first actual marker in the next $W$ steps, if any. Conditional on the history through that marker, independently propose fair $y$ and then $z$ according to~\eqref{eq:answer}. On $A\cap B$ these are the visible $y,z$. Dropping the requirement of completion gives~\eqref{eq:rare}. Conditioning on completion could change the answer law.
+
+In addition, the probabilities of the labels on each side alone satisfy
+\begin{equation}\label{eq:caps}
+    \Pr(A,x)\le W/N,\qquad
+    \Pr(B,y,z)\le W/\bigl(M(q-1)\bigr).
+\end{equation}
+Sum over at most $W$ possible last past marker locations. Given arrival at the capture without interruption, an uninterrupted specified $x$ has probability at most $1/N$. On the other side sum over the possible first internal marker locations. From any state at that endpoint an uninterrupted specified $y,z$ has probability at most $1/[M(q-1)]$, also for a uniform answer. Each bound uses the full marginal, with no restriction on the opposite window.
+
+\subsection{A simulation of the entire future}
+Let $S_0$ be the internal state at the cut. The future depends on the past through $S_0$. Revealing $A$ and then $S_0$ on $A^c$ costs at most $h_2(\Pr(A^c))+\Pr(A^c)\log D_0=O(1/m)$ bits by~\eqref{eq:good}. On $A$ simulate the future from the following transcript.
+
+Draw $W$ independent fair bits $V$ independently of the past. Call $V$ bad if its first $b/2$ bits are all zero or if it has no internal marker. By disjoint tests its bad probability is at most
+\[
+  2^{-b/2}+(1-2^{-b-1})^{\lfloor W/(b+1)\rfloor}=O(m^{-2}).
+\]
+On bad $V$, reveal $S_0$ and use $V$ as the waiting stream until the first marker or the end of $V$, then fresh randomness. On good $V$, the first internal marker is the first actual marker by the trailing-zero bound on $A$. It occurs before expiry. Reveal a full proposal $(Y,Z)$ given $x$, independent of $V$ conditional on $x$. Output the waiting bits through the marker, then the proposal through any interruption or the answer end. From there the old word is irrelevant. An interruption starts an empty procedure, and otherwise the capture begins. The detector is known from the visible bits since the marker. All subsequent output can be simulated with fresh randomness.
+
+The transcript therefore suffices by data processing. On $A$, $Y$ is independent of $x$ and the proposal has $H(Z\mid x,Y,A)\ge\log(q-1)$. Including the $O(m^{-2})\log D_0$ cost of bad $V$ yields
+\begin{equation}\label{eq:small}
+   E\le O(1/m)+I(x\,;Y,Z\mid A)
+      \le O(1/m)+h-\log(q-1)=-\log(1-p)+O(1/m).
+\end{equation}
+Here conditioning on $A$ means conditioning on its occurrence. Hence $\delta\le p+O(1/m)$.
+
+\subsection{How many stored words give different predictions?}
+All but $o(N)$ words $x$ avoid internal markers and do not end in $b$ zeros, by a union bound. Produce a marker, all ones for query and answer, then such an $x$ and one further one. These positive-probability histories leave the machine waiting with $x$ and zero trailing zeros. Force a common marker. For any two different stored words a fraction $1-p$ of the queries distinguish their $f$ values, by the calculation in the next section. We can choose one avoiding markers and not ending in $b-h$ zeros, since the excluded fraction is at most $\ell\,2^{-b-1}+2^{h-b}=o(1)$. No answer can then complete a marker. The answer laws differ, so $n\ge(1-o(1))N$.
+
+\clearpage
+\section{The spectral cost of suppressing one answer}\label{sec:sharp}
+\sectionmark{The sharp lower bound}
+For the $Mq$ row labels $(y,z)$ and the $N$ column labels $x$, set
+\[
+ C_{(y,z),x}=\ind\{z=f(x,y)\},\qquad F=C-pJ ,
+\]
+where $J$ is the all-ones matrix. For distinct $x,x'$, the binary difference $f(x,y)-f(x',y)$ is uniform on $\bits^h$ for uniform $y$. Indeed, if $j$ is their first differing coordinate, the columns $y_j,\ldots,y_{j+h-1}$ of this linear map form a triangular matrix with unit diagonal by~\eqref{eq:query}. The inner product of columns $x,x'$ of $F$ sums $\ind\{f(x,y)=f(x',y)\}-p$ over $y$. Thus
+\begin{equation}\label{eq:orth}
+             F^*F=M(1-p)\id,\qquad \op{F}=\sqrt{M(1-p)} .
+\end{equation}
+
+\lead{A direct check on $E$.}Under the product of the two stationary window marginals, the event in~\eqref{eq:rare} has probability $v=d^\top C e$ with $d_{yz}=\Pr(B,y,z)$ and $e_x=\Pr(A,x)$. Each vector has total mass at most one. By~\eqref{eq:caps} and~\eqref{eq:orth},
+\[
+ |d^\top F e|\le\sqrt{\frac{W}{M(q-1)}}\,\sqrt{M(1-p)}\,\sqrt{\frac{W}{N}}
+   =W\sqrt{p/N}=o(p).
+\]
+Thus $v\sim p$ by~\eqref{eq:good}. The true event probability $u$ is at most $p^2$. Data processing for relative entropy, first to the windows and then to this event, gives
+$E\ge (1-u)\log(1/(1-v))-h_2(u)\sim p/\ln 2$.
+This independently matches~\eqref{eq:small}.
+
+\lead{The stationary spectrum.}Take the matrix $T$ of any exact generator on the two $W$-windows. Select rows in $B$ and columns in $A$, grouping by the labels above. Keep the individual words and internal indices within their groups. Thus $\fr{T'}^2=\Pr(A,B)=1-o(1)$ and $\fr{C\circ T'}^2\le p^2$ by~\eqref{eq:rare}. Set
+\[
+       R=N^{\sqrt p},\qquad r=\lfloor N/R^2\rfloor .
+\]
+It suffices to treat $S(\rho)\le2pm$. Use the full singular basis to form $H$ and $T_r$ as in Sections~\ref{sec:cut} and~\ref{sec:matrix}. Since $H$ retains all $\lambda_i\ge1/R$, its rank is at most $R$, and $r\ge R$ eventually. It is contained in $T_r$. The omitted weight satisfies
+\[
+ \fr{T-T_r}^2\le \fr{T-H}^2\le S(\rho)/\log R\le 2\sqrt p .
+\]
+Restriction contracts Frobenius distance. Thus $\fr{H'}^2=1+o(1)$ and $\ip{H'}{T_r'}=1+o(1)$ by comparison with $T'$. Both have rank at most $r$ and Frobenius norm at most one. For either $Y=H'$ or $Y=T_r'$, the full marginal bounds~\eqref{eq:caps}, the pairing estimate~\eqref{eq:pair} and~\eqref{eq:orth} yield
+\[
+ \left|\ip{F\circ H'}{Y}\right|
+  \le W\sqrt{\frac{Rr M(1-p)}{NM(q-1)}}
+  = W\sqrt{Rrp/N}\le W\sqrt{p/R}=o(p).
+\]
+Here $R=2^{m^{3/4}}$ dominates all polynomial factors. Since $C$ is zero-one, this gives
+\[
+    \fr{C\circ H'}^2=\ip{C\circ H'}{H'}=(1+o(1))p,\qquad
+    \ip{C\circ H'}{T_r'}=(1+o(1))p .
+\]
+For the true table, $\left|\ip{C\circ H'}{T'}\right|\le\fr{C\circ H'}\fr{C\circ T'}=O(p^{3/2})$. Cauchy--Schwarz forces
+\begin{equation}\label{eq:gap}
+  \fr{T-T_r}^2\ge\fr{T'-T_r'}^2
+  \ge \frac{\left|\ip{C\circ H'}{T'-T_r'}\right|^2}{\fr{C\circ H'}^2}
+  \ge (1-o(1))p.
+\end{equation}
+By~\eqref{eq:tail} and $\log(r+1)\ge(1-2\sqrt p)m$, the entropy is at least $(1-o(1))pm$. All errors are uniform in the generator and its finite dimension, so this survives the infimum.
+
+\lead{Conclusion of Theorem 1.}The lower bound excludes $n=1$ eventually, since an independent process needs just one memory state. With $\log n\le m+O(\log m)$ and~\eqref{eq:small},
+\[
+         (1-o(1))pm\le\Cg\le\Cq\le U\le (1+o(1))pm .
+\]
+As $pm\to\infty$ and $h_2(\delta)\le1$, we obtain $\delta\sim p$ and $\log n\sim m$. This proves~\eqref{eq:sharp}.\hfill$\square$
+
+\clearpage
+\section{Stability on two growing windows}\label{sec:robust}
+\sectionmark{Window error and a second example}
+For the marker process let a stationary generator have law $Q$ on the two adjacent windows of $W=m^6$ bits each, and let $P$ denote the target law there. Suppose for some fixed $0\le c<1$ that
+\[
+  \Delta=\tfrac12\sum_{u,v}|P(u,v)-Q(u,v)|\le(c+o(1))p .
+\]
+Then every such generator obeys
+\begin{equation}\label{eq:tv}
+  S(\rho)\ge \bigl((1-\sqrt c)^2-o(1)\bigr)\sqrt m .
+\end{equation}
+In particular the leading lower bound persists for total variation error $o(E)$.
+
+We may again assume $S(\rho)\le 2pm$, since otherwise~\eqref{eq:tv} is immediate. Parse the same labels under either law. Discard past labels for which $Q(A,x)>2W/N$ and future labels for which $Q(B,y,z)>2W/[M(q-1)]$. By~\eqref{eq:caps}, each discarded label has $P$-mass at most half its $Q$-mass. The union on either side costs at most $2\Delta$ under $Q$. The retained selection still has $Q$-mass $1-o(1)$ by~\eqref{eq:good}. Form $T$ for the approximating generator and select these groups after taking the full singular decomposition.
+
+The centered mask is now a submatrix of $F$, so its norm cannot increase. The two marginal caps double, giving at most a factor two in~\eqref{eq:pair}. The centered errors are still $o(p)$. Meanwhile $\fr{C\circ T'}^2\le p^2+\Delta$ by~\eqref{eq:rare}, so $\left|\ip{C\circ H'}{T'}\right|\le(\sqrt c+o(1))p$. The pairing against $T_r'$ remains $(1+o(1))p$. Substitution in~\eqref{eq:gap} gives a tail of at least $((1-\sqrt c)^2-o(1))p$, proving~\eqref{eq:tv}. No agreement at other word lengths is needed. The tolerance shrinks on the specified windows.
+
+\section{An independent shift register}\label{sec:register}
+\sectionmark{Window error and a second example}
+\lead{Theorem 2.}For sufficiently large $m$ divisible by eight set $K=3m$ and $\varepsilon=m^{-3/4}$. There is a mixing, full-support stationary binary process with all $K$-blocks uniform and $n=2^K$ recurrent predictive states, satisfying
+\[
+  E\sim\frac{3}{2\sqrt m\,\ln 2},\qquad \Cg\ge\frac{\sqrt m}{256}.
+\]
+In particular $\Cg$ has order $E\log n$ for this family. The construction below creates many weak correlations across a cut. We add them in a single test and use the second moment to control the cost of truncating the memory.
+
+Given the preceding $K$ bits, assign to each candidate bit $X_t$ the probability $(1+\varepsilon W_t)/2$, where
+\begin{equation}\label{eq:innovation}
+   W_t=(-1)^{g_t},\qquad g_t=X_t+X_{t-K}+\sum_{a=1}^m X_{t-K+a}X_{t-a}\pmod 2 .
+\end{equation}
+The two positive probabilities sum to one. The two predecessors of any register differ at the oldest bit only. Flipping that bit reverses the sign, so incoming weights sum to one. The uniform register is stationary and the $K$-step matrix is strictly positive by appending any prescribed word. This proves mixing and full support.
+
+Number coordinates $0,\ldots,K-1$ from oldest to newest. For two distinct registers let $j$ be the newest differing position. Appending $j$ common bits leaves only the oldest bit different, giving different next laws. This positive-probability continuation distinguishes the original predictions. Thus all $2^K$ registers are distinct predictive states. In particular two registers differing only in the oldest bit have identical $(K-1)$-suffixes but different predictions. The order is exactly $K$. For every fixed window length, the law is exactly fair once $K$ reaches that length.
+
+The class of exact generators is nonempty. For instance, for each register $x$ and bit $a$ take the Kraus operator $\sqrt{\Pr(a\mid x)}\,|\mathrm{shift}(x,a)\rangle\langle x|$ in outcome $a$. The outgoing and incoming sums give completeness and invariance of the uniform diagonal density, respectively.
+
+\clearpage
+\section{Many weak correlations across one cut}\label{sec:sign}
+\sectionmark{The register bound}
+Let $H(k)$ be the entropy of $k$ consecutive bits. With $h_*=h_2((1+\varepsilon)/2)$, constant conditional entropy gives $H(K+j)=K+jh_*$. The Markov property gives
+\[
+   E=K(1-h_*)\sim K\varepsilon^2/(2\ln 2),\qquad E\le K\varepsilon^2/\ln 2 .
+\]
+Indeed $2(1-h_*)\ln 2=(1+\varepsilon)\ln(1+\varepsilon)+(1-\varepsilon)\ln(1-\varepsilon)$. Expansion at zero gives the equivalent, and $\ln(1+t)\le t$ gives the upper bound.
+
+\subsection{Projecting the finite table}
+Let $x,y$ be consecutive $K$-blocks, with joint law $P_{xy}$ and uniform marginals of size $D=2^K$. Use~\eqref{eq:cut}. For $r=2^{m/8}$ and memory dimension $d$, project by $\Pi$ onto exactly $\min(r,d)$ leading eigenvectors of $\rho$, choosing any orthonormal basis within a tie. Define
+\[
+  Q_{xy}=\tr(B_y\Pi A_x\Pi),\qquad t=\tr((\id-\Pi)\rho).
+\]
+The nonnegative array $Q$ has mass $1-t$. Its row sums are at most $1/D$ by $\Pi\le\id$, and its column sums are at most $1/D$ since $\Pi\rho\Pi\le\rho$ by commutation. Thus $\op{Q}\le1/D$ by the geometric mean bound for the maximum row and column sums. Its real rank is at most $r^2$, by trace pairing through the real space of Hermitian matrices of size at most $r$. Hence $\nucl{Q}\le r^2/D$.
+
+The reverse triangle inequality on the Frobenius norms of $\sqrt{B_y}\sqrt{A_x}$ and $\sqrt{B_y}\Pi\sqrt{A_x}$ gives
+\[
+ \sum_{x,y}(\sqrt{P_{xy}}-\sqrt{Q_{xy}})^2
+ \le\sum_{x,y}\fr{\sqrt{B_y}(\id-\Pi)\sqrt{A_x}}^2=t
+\]
+by~\eqref{eq:cut}. Factoring $P-Q$ entrywise, Cauchy--Schwarz gives for any real array $Z$
+\begin{equation}\label{eq:test}
+   |\ip{Z}{P-Q}|^2\le 2t\bigl(\ip{Z^2}{P}+\ip{Z^2}{Q}\bigr),
+\end{equation}
+where squares are entrywise. We use $Q$ without normalizing it or assuming it defines a generator.
+
+\subsection{The sign matrices}
+Set the cut just before time zero. For $m\le j<2m$ the sign~\eqref{eq:innovation} has exponent
+\[
+                    x_j+y_j+\sum_{a=1}^m x_{j+a}y_{j-a}.
+\]
+Each $W_j$ and each entrywise product $W_j W_k$ for $j\ne k$ in this range has operator norm at most $D2^{-m/2}$. Indeed, remove row and column signs. A matrix $(-1)^{x^\top M y}$ with binary rank $s$ for $M$ has identical rows on cosets of $\ker M^\top$ and orthogonal rows otherwise, giving norm $D2^{-s/2}$. For $W_j$ the minor on rows $j+a$ and columns $j-b$, $1\le a,b\le m$, is the identity. For $W_jW_k$ with $k>j$ the additional terms in this minor require $a-b=2(k-j)>0$. The minor stays unit lower triangular, so the binary rank is at least $m$.
+
+By duality with $\nucl Q$, the pairing of $Q$ with each such matrix is at most $\eta=r^2\cdot2^{-m/2}=2^{-m/4}$ in absolute value. Put $Z=m^{-1/2}\sum_{j=m}^{2m-1}W_j$. Under $P$ each sign has mean $\varepsilon$ conditional on its entire past. Thus distinct signs have product mean $\varepsilon^2$. Consequently
+\[
+  \ip ZP=\sqrt m\,\varepsilon,\quad \ip{Z^2}P=1+(m-1)\varepsilon^2,\quad
+  |\ip ZQ|\le\sqrt m\,\eta,\quad \ip{Z^2}Q\le1+(m-1)\eta .
+\]
+Eventually both second moments are at most two and $\eta\le\varepsilon/2$. By~\eqref{eq:test}, $m\varepsilon^2/4\le8t$. Hence~\eqref{eq:tail} gives $S(\rho)\ge t\log(r+1)\ge m^2\varepsilon^2/256=\sqrt m/256$ for every generator. The lower bound survives the infimum. Since $\delta\le E\ln 2$ and $\log n=3m$, the upper bound~\eqref{eq:upper} is $O(\sqrt m)$. This proves Theorem~2.\hfill$\square$
+
+\clearpage
+\section{Formal scope and limitations}\label{sec:formal}
+\sectionmark{Formal scope}
+The companion file \Code{Attempt.lean} proves the shift-register separation on the sequence
+\[
+    s=1,2,\ldots,\qquad m=2^{4s},\quad K=3m,\quad \varepsilon=2^{-3s}.
+\]
+The theorem \Code{binary\_counterexample} concerns finite binary word laws. It verifies consistency at both ends, full support, the $2^K$ distinct suffix-conditioned laws and the eventual equality of each fixed word probability with the fair-coin value. It also proves $E\to0$ and $\Cg\to\infty$ with the cost defined as an infimum over a nonempty set. The marker family in Theorem~1 has an analytic proof only.
+
+\lead{Quantifiers.}The file constructs a stationary register realization and quantifies over finite complex Kraus matrices, with arbitrary finite memory and Kraus index sets. A shared index set for the two outcomes permits padding with zeros. The theorem \Code{stationary\_kraus\_separation} uses only the adjacent $K$-block law. The cost definition requires every finite word probability. Theorems \Code{excess\_rate} and \Code{logarithmic\_obstruction} give
+\[
+   2^{2s} E\ln 2\ \longrightarrow\ 3/2,\qquad
+   (\ln 2)\,E\log n\le 2304\,\Cg .
+\]
+
+\lead{Two proof conventions.}The analytic register proof uses the leading $\min(r,d)$ modes. Lean retains precisely the eigenvalues strictly above $2^{-m/8}$ and discards ties at that threshold. The omitted weight $t$ then contributes at least $tm/8$ directly. A factorization in the retained eigenbasis bounds the sign pairings by $r\,2^{-m/2}$ when at most $r$ modes survive. The proof in Section~\ref{sec:sign} uses the weaker $r^2\cdot 2^{-m/2}$, which suffices for its choice of $r$.
+
+\lead{Definition of excess.}The formal excess is the limit of $2H(j)-H(2j)$, the mutual information of two adjacent $j$-blocks under stationarity. The exact entropy formula for the register makes this expression constant for $j\ge K$. For this finite-order law, the conditional independence argument on page~\pageref{sec:cut} identifies the same constant with the information of the two half-lines.
+
+\lead{Limits.}The two-sided stationary extension, identification with half-line information, mixing by primitivity, the finite-dimensional Kraus representation theorem, and the matching upper bound are outside the formalization. Neither construction gives a uniform mixing-time bound. The results concern stationary finite-dimensional generation. They make no assertion about regularized costs, unrestricted infinite-dimensional memory or approximation at a fixed positive error.
+
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3.5pt}
+\setlength{\parskip}{0pt}
+\bibitem{sundar}
+R. Sundar, J. Reaper, B. Cluskey and T. J. Elliott.
+\emph{Echoes of the Past: Two Modes of Collapse in Quantum Statistical Complexity}.
+\href{https://arxiv.org/abs/2612.28487v1}{arXiv:2612.28487v1} (2026), Secs.~II, V.B--C and VI, Appendix~D.
+\bibitem{polloreno}
+A. M. Polloreno and G. Smith.
+\emph{Common Access in Quantum Gray--Wyner Coding}.
+\href{https://arxiv.org/abs/2612.27660v1}{arXiv:2612.27660v1} (2026), Proposition~9, p.~27.
+\bibitem{vuong}
+T. D. Vuong. \emph{Schatten norm compression for two block rows}.
+\href{https://doi.org/10.5281/zenodo.25179211}{Zenodo 10.5281/zenodo.25179211} (2026), Corollary~1.2.
+\bibitem{terhal}
+B. M. Terhal, M. Horodecki, D. W. Leung and D. P. DiVincenzo.
+\emph{The entanglement of purification}. J. Math. Phys. \textbf{43}, 4286--4298 (2002).
+\href{https://arxiv.org/abs/quant-ph/0202044v3}{arXiv:quant-ph/0202044v3}.
+\bibitem{chen}
+Z. Chen, L. Lin, X. Lin, Z. Wei and P. Yao.
+\emph{The Generations of Classical Correlations via Quantum Schemes}.
+\href{https://arxiv.org/abs/2304.12690v2}{arXiv:2304.12690v2} (2024), Sec.~2.
+\bibitem{negari}
+A.-R. Negari and Z. Baghali Khanian.
+\emph{R\'enyi Entanglement of Purification Is Non-additive}.
+\href{https://arxiv.org/abs/2608.28897v1}{arXiv:2608.28897v1} (2026), Theorem~1.
+\end{thebibliography}
+\endgroup
+\end{document}

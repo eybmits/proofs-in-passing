@@ -1,0 +1,602 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=22.5pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{182D3E}
+\definecolor{accent}{HTML}{006660}
+\definecolor{rulegray}{HTML}{B2C4C6}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,
+  pdftitle={Quadratic interference blockade in a driven cavity},
+  pdfsubject={Attaining the order bound at matter capacity two},
+  pdfauthor={}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Quadratic interference blockade}
+\fancyhead[R]{\small\sffamily\color{accent}\nouppercase{\rightmark}}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .5pt\hfill}}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\textcolor{accent}{\thesection}}{.65em}{}
+\titlespacing*{\section}{0pt}{11pt}{5pt}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\setlength{\jot}{2pt}
+\raggedbottom
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\D}{\mathcal D}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\nn}{\bar n}
+\newcommand{\corr}{g^{(2)}(0)}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\fock}{\ell^2(\mathbb N_0)}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\head}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\chapterpage}[2]{\newpage\markright{#1}\section{#2}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\thispagestyle{first}
+{\color{accent}\small\sffamily\bfseries QUANTUM OPTICS\quad / \quad MATTER CAPACITY TWO\par}
+\vspace{2pt}
+{\fontsize{24}{27}\selectfont\bfseries\color{ink}Quadratic interference blockade\\in a driven cavity\par}
+\vspace{5pt}
+{\color{accent}\hrule height 1pt}
+\vspace{7pt}
+\head{Abstract}
+A single three-level emitter can attain the bound of
+Abd-Rabbou and Qiao on the order of interference photon blockade. We give fixed couplings for which the
+zero-delay pair correlation of a driven cavity falls quadratically with
+its mean photon number. After either a cavity or a matter jump, the leading deviation
+lies in a two-dimensional subspace that cannot feed the two-photon
+population at degree six. Splitting the matter emission into independent transitions
+restores a linear law, even though the effective damping is unchanged.
+We construct the stationary state on the full Fock space and control
+the error of the finite coefficient calculation.
+
+\section{A resonant three-level system}
+Let \(a\) be the cavity annihilator on \(\fock\), \(n=a^\dagger a\), and
+take one matter state \(\ket{s}\) at each excitation \(s=0,1,2\).
+On \(\fock\otimes\mathbb C^3\) set
+\[
+ N=n+\diag(0,1,2)_{\rm mat},\qquad
+ b=\ket0\bra1+\sqrt2\ket1\bra2,\qquad
+ d=\ket0\bra1+2\sqrt2\ket1\bra2 .
+\]
+In the drive frame all detunings and the bare anharmonicity vanish.
+Choose positive real exchange \(g\) and a fixed complex drive ratio \(z\),
+\begin{equation}\label{model}
+ \begin{aligned}
+ H_0&=g(a^\dagger d+d^\dagger a), & g&=\sqrt{55}/7,\\
+ H_E&=H_0+E(V+V^\dagger), & V&=a^\dagger+zb^\dagger,\qquad z=-15\ii/\sqrt{55}.
+ \end{aligned}
+\end{equation}
+Only the real amplitude \(E\) varies. Write
+\(\D[L]\rho=L\rho L^\dagger-\{L^\dagger L,\rho\}/2\).
+Use one cavity loss and one common matter loss,
+\begin{equation}\label{master}
+ \dot\rho=-\ii[H_E,\rho]+2\D[a]\rho+\tfrac{10}{7}\D[d]\rho .
+\end{equation}
+
+\head{Theorem}
+For sufficiently small real \(E\), the normal stationary state is unique
+and analytic at zero. Its intracavity mean and pair moment satisfy
+\begin{equation}\label{moments}
+ \nn=\langle n\rangle=\tfrac{49}{81}E^2+O(E^4),\qquad
+ P=\langle n(n-1)\rangle=c_8 E^8+O(E^{10}),\qquad c_8>0 .
+\end{equation}
+Consequently, as \(E\to0\) through nonzero values,
+\begin{equation}\label{law}
+ \boxed{\displaystyle
+ \corr=\frac{P}{\nn^2}=C\,\nn^2+O(\nn^3),\qquad
+ C=\left(\tfrac{81}{49}\right)^4 c_8=1.7635301216\ldots}
+\end{equation}
+Thus the order \(p\), defined as the leading power of brightness \(\nn\)
+in \(\corr\), equals the matter capacity \(K=2\). Section~\ref{positivepage} proves \(c_8>0\) analytically
+and gives the exact arithmetic for the displayed prefactor.
+
+\chapterpage{Channel dependence}{What changes when the transitions decay separately}
+Write \(d=d_1+d_2\), with \(d_1=\ket0\bra1\) and
+\(d_2=2\sqrt2\ket1\bra2\). For any fixed complex \(\xi\) with
+\(|\xi|\le1\), replace \(\D[d]\) in \eqref{master} by
+\begin{equation}\label{overlap}
+ \D_\xi\rho=\sum_{r,s=1}^2 \Gamma_{rs}
+ \left(d_r\rho d_s^\dagger-\tfrac12\{d_s^\dagger d_r,\rho\}\right),
+ \qquad
+ (\Gamma_{rs})=\begin{pmatrix}1&\xi\\\bar\xi&1\end{pmatrix}.
+\end{equation}
+The matrix is positive semidefinite. Factor it as \(\Gamma=\eta\eta^\dagger\).
+The matter collapse operators are \(\sqrt{10/7}\sum_r \eta_{r\nu}d_r\),
+one per column \(\nu\). Since \(d_1^\dagger d_2=d_2^\dagger d_1=0\),
+only the terms that return population and coherence after a jump change.
+The Hamiltonian and all anticommutator terms stay fixed.
+
+\head{Channel law}
+Existence, uniqueness and analyticity hold also with the replacement
+\eqref{overlap}. The leading mean is unchanged and
+\begin{align}
+ P&=\frac{148120091}{7918602120}(1-\Rea\xi)\,E^6+O(E^8),\label{pair6}\\
+ \corr&=\frac{101979}{1206920}(1-\Rea\xi)\,\nn+O(\nn^2).\label{linear}
+\end{align}
+The shared channel in \eqref{master} has \(\xi=1\). Independent losses
+have \(\xi=0\). Even a rank-one matter channel with \(|\xi|=1\) gives a
+nonzero linear coefficient if its two transition phases are misaligned.
+The change concerns the unconditional generator. Unitary mixing of a
+fixed list of collapse operators, or changing the monitoring of that
+same generator, leaves this observable unchanged.
+
+\subsection*{Relation to the capacity bound}
+Abd-Rabbou and Qiao \cite{AQ} establish the leading-block factorization,
+the bound \(p\le K\) in their Eq.~(30) and the nonnegative contribution
+of each jump to the subleading pair population in Eqs.~(43)--(44). Here \(H_0\) conserves \(N\), the
+control \(b^\dagger\) commutes with the cavity and raises matter
+excitation by one, and the cavity is driven directly. Denote all collapse operators, including
+\(\sqrt2 a\), by \(L_\nu\). Each lowers \(N\) by one. The damping is
+independent of \(\xi\), with
+\begin{equation}\label{damping}
+ D=\tfrac12\sum_\nu L_\nu^\dagger L_\nu=n+\tfrac57d^\dagger d=n+\diag(0,5/7,40/7)_{\rm mat}
+ \ \ge\ \tfrac57 N .
+\end{equation}
+Hence only the vacuum is annihilated by all jumps. This implies complete
+decay in the sense of \cite{AQ}. Sections~\ref{dynamics}--\ref{support}
+justify the regular expansion used there.
+
+The specific ladder excluded in \cite[Sec.~VI, Eq.~(48)]{AQ} uses
+upper weight \(\sqrt2\) in the exchange, decay and control. Here the
+exchange and decay use \(2\sqrt2\) while the control retains \(\sqrt2\).
+The ordinary photon matrix elements \(\sqrt l\) are unchanged.
+The two drives are phase locked. The matter control is specified
+independently as a classical Hamiltonian term. One can see the distinction by
+shifting a collapse operator by a scalar,
+\[
+ \D[L+\alpha I]\rho-\D[L]\rho
+ =-\ii\left[\tfrac{\ii}{2}(\bar\alpha L-\alpha L^\dagger),\rho\right].
+\]
+Displacing the sole matter loss port therefore supplies a raising term
+proportional to \(d^\dagger\), incompatible with the required \(b^\dagger\).
+
+Flayac and Savona \cite{FS} describe linear small-occupation laws.
+Common ladder loss also appears in Tang and Deng \cite{TD}, where the
+atom pump connects the bottom and top levels. Here the two raising terms each add one excitation, and both
+jump responses vanish at the relevant order.
+
+\chapterpage{Unrestricted cavity}{Dynamics without a photon cutoff}\label{dynamics}
+Write \(\HH_m=\ker(N-m)\), \(P_m\) for its projection and
+\(\Pi_L=\sum_{m=0}^L P_m\). In the physical orthonormal basis
+\(\ket{l,s}\) we have \(m=l+s\). The drive link into sector \(m\ge1\)
+has norm at most
+\[
+ v_m^{\rm bd}=\sqrt m+q,\qquad q=\|z b^\dagger\|=15\sqrt{2/55}<3 .
+\]
+The Hamiltonian on finite-sector vectors is essentially self-adjoint.
+Indeed, for a deficiency vector \(H_E^*\psi=\pm\ii\psi\), take imaginary
+parts against \(\Pi_L\psi\). Only the upper drive edge remains, giving
+\[
+ \|\Pi_L\psi\|^2\le |E|v_{L+1}^{\rm bd}
+              \|P_L\psi\|\,\|P_{L+1}\psi\| .
+\]
+If \(\psi\ne0\) the left side stays bounded below for large \(L\).
+This is impossible at \(E=0\). Otherwise the sum of two adjacent
+probabilities would be bounded below by a positive constant times
+\(1/\sqrt{L+1}\), contradicting summability.
+
+\subsection*{Trace-norm dynamics}
+Compress all operators at total excitation \(L\). Lowering jumps \(L_\nu\)
+satisfy \((L_{\nu,\rm cut})^\dagger L_{\nu,\rm cut}=\Pi_L L_\nu^\dagger
+L_\nu\Pi_L\). At finite cutoff the generator has zero trace on every input. Its no-jump part generates
+conjugation by \(\exp[t(-\ii H_{E,\rm cut}-D_{\rm cut})]\).
+The exponential of the jump map is completely positive by its series.
+Thus the product formula gives a completely positive semigroup \(T_L(t)\)
+that preserves trace on the cutoff.
+Its adjoint is unital and completely positive, hence norm contractive.
+Compressing inputs and embedding outputs gives trace-norm contractions.
+
+For a finite-support initial density and \(L\) large enough, put
+\(\rho_L(t)=T_L(t)\rho(0)\), \(p_m=\Tr(P_m\rho_L(t))\).
+Factoring through \(\sqrt{\rho_L(t)}\) gives
+\(\|P_m\rho_L(t)P_j\|_1\le\sqrt{p_m p_j}\) by Hilbert--Schmidt
+Cauchy--Schwarz. For \(Y=\Tr((1+N)^2\rho_L(t))\), the loss terms
+are nonpositive and \(H_0\) gives zero. The change across each drive
+edge gives
+\[
+ Y'\le2|E|\sum_{m<L}(2m+3)v_{m+1}^{\rm bd}\sqrt{p_m p_{m+1}}
+       \le 6|E|(1+q)Y ,
+\]
+using \(2\sqrt{p_mp_{m+1}}\le p_m+p_{m+1}\) and
+\((2m+3)v_{m+1}^{\rm bd}\le 3(1+q)(m+1)^2\).
+Thus \(p_L(t)\le C_T/(L+1)^2\) on every finite interval \([0,T]\),
+uniformly in \(L\). Comparing with any larger cutoff, the generator
+difference on \(\rho_L(t)\) contains only the outgoing drive edge.
+Its trace norm is at most \(2|E|v_{L+1}^{\rm bd}\sqrt{p_L(t)}\),
+since \(\|P_L\rho_L(t)\|_1\le\sqrt{p_L(t)}\).
+Duhamel's formula and contraction now give a uniform \(O_T(L^{-1/2})\)
+difference of the two trajectories.
+
+By linear span, density and contraction, \(T_L(t)\) converges strongly
+on trace class, locally uniformly in time. Trace and positivity at each
+finite matrix amplification pass to the limit. The contraction bound
+allows varying inputs in the semigroup law. This gives a strongly
+continuous trace-preserving completely positive semigroup \(T(t)\).
+For finite-sector \(F\) the formal adjoint generator applied to \(F\)
+is finite-sector and stabilizes at large cutoffs. The integrated
+equation for \(\Tr(F\rho(t))\) passes to the limit, giving the weak
+stationary equations for any invariant density.
+
+\head{Generator domain.}
+Write \(\mathcal L\) for the finite-support expression and
+\(\mathcal L_L\) for its cutoff. For finite-support \(X\),
+\(T_L(t)X-X=\int_0^t T_L(s)\mathcal L X\,\dd s\) at large \(L\),
+so the limit generator extends \(\mathcal L\). It is its closure.
+Indeed, for \(X\) a finite-support density and \(\lambda>3|E|(1+q)\),
+set \(Z_L=\int_0^\infty e^{-\lambda t}T_L(t)X\,\dd t\).
+Then \((\lambda-\mathcal L_L)Z_L=X\) and
+\[
+ \|(\mathcal L-\mathcal L_L)Z_L\|_1
+ \le\frac{2|E|v_{L+1}^{\rm bd}\sqrt{Y(0)}}{(L+1)(\lambda-3|E|(1+q))}
+ \longrightarrow0
+\]
+by the same edge estimate. Hence \(\lambda-\mathcal L\) has dense
+range by linear span. For the limit generator \(G_*\), apply its
+bounded Laplace resolvent \((\lambda-G_*)^{-1}\) to approximants of
+\((\lambda-G_*)X\). This approximates each \(X\in\operatorname{dom}G_*\)
+by finite matrices in graph norm.
+
+\chapterpage{Weak-drive expansion}{Existence, regularity and uniqueness}\label{analytic}
+\head{Flux between sectors.}
+For any invariant density \(\rho\) put \(p_m=\Tr(P_m\rho)\).
+Apply the weak equation to \(\Pi_{m-1}\), which projects below
+sector \(m\). Only jumps from sector \(m\) and the drive link between
+\(m-1\) and \(m\) change this probability. For \(m\ge1\) this gives
+\[
+ 2(5/7)m p_m\le 2\Tr(DP_m\rho)
+     \le 2|E|v_m^{\rm bd}\sqrt{p_m p_{m-1}} .
+\]
+The test has finite support and needs no moment assumption. The right
+inequality uses \(\|P_m\rho P_{m-1}\|_1\le\sqrt{p_m p_{m-1}}\). Since \(v_m^{\rm bd}\le4\sqrt m\),
+squaring and iterating, including \(p_m=0\), yields
+\begin{equation}\label{factorial}
+ m p_m\le (28|E|/5)^2p_{m-1},\qquad
+ p_m\le p_0(28|E|/5)^{2m}/m! .
+\end{equation}
+
+\head{The rotated equation.}
+Conjugate \(\rho\) to \(\sigma=U^\dagger\rho U\) with \(U=(-\ii)^n\).
+The rotation preserves photon moments and gives
+\(U^\dagger a^\dagger U=\ii a^\dagger\).
+Put \(R_r=gd_r\), \(R=gd\) and \(V'=a^\dagger-15 b^\dagger/\sqrt{55}\).
+Since \(-\ii z=-15/\sqrt{55}\), the generator becomes \(S+J+EB\), with
+\begin{equation}\label{operators}
+ \begin{aligned}
+ M&=D+R^\dagger a-a^\dagger R, & S X&=-MX-XM^\dagger,\\
+ J X&=2aXa^\dagger+\tfrac{14}{11}\sum_{r,s} \Gamma_{rs} R_r X R_s^\dagger,
+ & B X&=[V'-V'^\dagger,X].
+ \end{aligned}
+\end{equation}
+Use Banach norms on block matrices, with \(X_{mj}=P_mXP_j\),
+\[
+ \|X\|_{\mathcal F}=\sum_{m,j}4^{m+j}\|X_{mj}\|_1,\qquad
+ \|X\|_{\mathcal X}=\sum_{m,j}(1+m+j)4^{m+j}\|X_{mj}\|_1 .
+\]
+Each space embeds in trace class by absolute summation.
+Polynomial photon moments are continuous since \(n\le m\) in sector
+\(m\) and the weights grow exponentially. By \eqref{factorial},
+\(\sum_m(1+m)4^m\sqrt{p_m}<\infty\), so the positive block bound
+puts every invariant density in \(\mathcal X\).
+
+Let \(Q\) delete the single block \((0,0)\). On its range, write
+\(s=m+j\ge1\) and \(M_m=M|_{\HH_m}\). Then
+\[
+ S_{mj}^{-1}Z=-\int_0^\infty e^{-tM_m}Z e^{-tM_j^\dagger}\,\dd t,
+ \qquad \|S_{mj}^{-1}\|_{1\to1}\le\frac7{5s}.
+\]
+Indeed \(\|e^{-tM_m}\|\le e^{-5mt/7}\) follows by differentiating a
+squared norm and using \eqref{damping}. Also \(\|M_m\|=O(1+m)\), so
+\(S\) maps \(Q\mathcal X\) boundedly onto \(Q\mathcal F\) with
+inverse norm at most \(\sup_{s\ge1}7(1+s)/(5s)=14/5\).
+
+The photon term of \(J\) has trace-norm multiplier at most \(2\sqrt{mj}\).
+For the matter part apply the map to a unit singular dyad
+\(\ket u\bra v\). The trace norm is bounded by
+\(\sum_{\nu\,{\rm mat}}\|L_\nu u\|\|L_\nu v\|\le
+(10/7)\|d^\dagger d\|=80/7\) by Cauchy--Schwarz. Sum with the
+singular values. A surviving term of \(QJ\) has input \(s\ge3\) and loses two powers
+of four. Thus
+\[
+ \|QJS^{-1}\|_{Q\mathcal F\to Q\mathcal F}
+ \le\sup_{s\ge3}\frac{7(s+80/7)}{16\cdot5s}
+ =\frac{101}{240}<1 .
+\]
+Hence \(A=S+QJ=(I+QJS^{-1})S\) has inverse norm at most \(672/139\).
+
+\chapterpage{Coefficient support}{From the full cavity to finitely many blocks}\label{support}
+Let \(\omega=\ket{0,0}\bra{0,0}\) and write
+\(\sigma=\omega+\TT Y\), with \(Y\in Q\mathcal X\) and
+\(\TT Y=Y-(\Tr Y)\omega\).
+The drive \(B\) maps \(\mathcal X\) boundedly into \(\mathcal F\).
+Each input block of index sum \(s\) gives at most four shifts, each
+with multiplier at most \(\sqrt{s+1}+q\). Two shifts increase the weight
+by a factor of four, two decrease it by that factor. Thus
+\(\|B\|_{\mathcal X\to\mathcal F}\le2(4+1/4)(1+q)<34\).
+Also \(\|\TT\|_{Q\mathcal X\to\mathcal X}\le1+1/48\) since
+non-vacuum diagonal blocks have weight at least \(3\cdot4^2\).
+The generator has zero trace on \(\mathcal X\) by density of finite-support
+matrices. The projected stationary equation
+\begin{equation}\label{neumann}
+ Y=-E A^{-1}QB\omega-EA^{-1}QB\TT Y
+\end{equation}
+therefore implies the vacuum equation too. All operator bounds above
+hold uniformly at finite cutoffs. Indeed, the compressed jumps still lower both indices and no new
+boundary damping appears. The Neumann series solves \eqref{neumann}
+uniquely and analytically near zero. In detail, set
+\(Y_1=-A^{-1}QB\omega\) and \(K_0=-A^{-1}QB\TT\). Then
+\[
+ Y=E\sum_{k\ge0} E^k K_0^kY_1,\qquad
+ \|K_0\|\le (672/139)\cdot34\cdot(49/48)<200 .
+\]
+This gives a common geometric majorant on compact subdiscs of
+\(|E|<1/200\), since \(\|Y_1\|_{\mathcal X}\) is uniformly bounded.
+
+Write \(\sigma=\sum_{k\ge0}E^k\sigma^{(k)}\).
+On finite support \(A^{-1}=S^{-1}\sum_{r\ge0}(-QJS^{-1})^r\) is a
+finite sum. It preserves or lowers the two sector indices together.
+The drive shifts one index by one. The trace correction adds a vacuum contribution only from
+equal-index blocks. Induction gives
+\begin{equation}\label{parity}
+ \sigma^{(k)}_{mj}=0
+ \quad\text{unless}\quad m+j\le k,\qquad k-m-j\text{ even}.
+\end{equation}
+No input or output up to degree \(k\) can leave a cutoff \(L\ge k\),
+so those coefficients coincide with the infinite ones. The common tail bound gives convergence in \(\mathcal X\)
+of the normalized cutoff solutions. At real drive each finite
+Lindblad system has a stationary density by taking a convergent subsequence of
+time averages. Any fixed time shift changes an average over \([0,T]\)
+by \(O(1/T)\). Uniqueness identifies it with the series, so the limit is
+positive with trace one. Strong convergence and contraction of the
+semigroups show that the limit is invariant. Equation~\eqref{factorial}
+puts all invariant densities in the uniqueness class of \eqref{neumann}.
+
+\head{Remainder for the measured moments.}
+A term ending in a diagonal block after \(k\) drive factors must have
+\(k/2\) increases and \(k/2\) decreases of \(m-j\). Raising the left
+index uses an increase, raising the right uses a decrease. All other
+operations preserve or lower each index. Hence each index along such a
+term stays at most \(k/2\). The cutoff \(L\) gives the exact diagonal
+coefficients through degree \(2L+1\), including the vanishing odd
+degrees. Analyticity and continuity of the moment functionals give an
+\(O_L(E^{2L+2})\) error for both moments. In particular \(L=4\)
+suffices for degree eight. This argument counts the reachable blocks
+as in \cite[discussion of Table~II]{AQ} within a convergent expansion.
+
+\subsection*{Leading blocks}
+Set \(v_0=\ket{0,0}\), \(V_m=P_m V'P_{m-1}\) and
+\(M_mv_m=V_m v_{m-1}\) for \(m\ge1\).
+At order \(k=m+j>0\), \eqref{parity} excludes recycling and the two
+lowering drive terms. For \(X=\sigma^{(k)}_{mj}\) the equation is
+\[
+ M_m X+X M_j^\dagger=
+ V_m\sigma^{(k-1)}_{m-1,j}+\sigma^{(k-1)}_{m,j-1}V_j^\dagger ,
+\]
+where missing terms vanish. Substituting \(X=v_mv_j^\dagger\)
+solves this equation by induction. Invertibility gives \(\sigma^{(m+j)}_{mj}=v_m v_j^\dagger\).
+
+\chapterpage{Jump terms}{The first pair contributions}
+In each \(\HH_m\), order the basis by increasing matter excitation \(s\).
+For arithmetic, scale the kets to
+\begin{equation}\label{scale}
+ \frac{\ket{l,s}}{\sqrt{l!}\,e_s},
+ \qquad (e_0,e_1,e_2)=(1,g,g g_2),\qquad g_2=2\sqrt2 g .
+\end{equation}
+The nonzero lowering entries of \(a\) and \(R\) are one.
+Photon raising has coefficient \(l+1\), and the matter entries of
+\(V'\) are \(-15/7,-60/7\). Use tildes for scaled ket coordinates. The matrices of \(M\) are
+\[
+ \widetilde M_1=\begin{pmatrix}1&-1\\55/49&5/7\end{pmatrix},\qquad
+ \widetilde M_m=\begin{pmatrix}
+ m&-m&0\\55/49&m-1+5/7&-(m-1)\\0&440/49&m-2+40/7
+ \end{pmatrix}\quad(m\ge2).
+\]
+Direct substitution into the leading equations gives, in these coordinates,
+\begin{equation}\label{vectors}
+ 9\widetilde v_1=(-7,-16)\trans,\qquad
+ 9\widetilde v_2=(0,7,13)\trans,\qquad
+ 9\widetilde v_3=(0,0,-7)\trans .
+\end{equation}
+For example, the rows of \(\widetilde V_2\) are
+\((2,0),(-15/7,1),(0,-60/7)\). The first coordinate of \(v_1\)
+is unscaled. Thus the mean starts with
+\(c_2=\|a v_1\|^2=49/81\), and \(a^2v_2=a^2v_3=0\).
+The fourth-degree pair coefficient vanishes. At degree six, the sector
+three contribution vanishes too. Only the degree-six population of
+\(\ket{2,0}\) in sector two can still contribute.
+
+\subsection*{A closed subleading equation}
+Use physical adjoints and outer products for the next equation.
+On \(\mathcal K=\HH_0\oplus\HH_1\oplus\HH_2\) set
+\[
+ G=\Pi_2(-M+V')\Pi_2,\qquad
+ \tau_{mk}=\sigma^{(m+k+2)}_{mk}\quad(0\le m,k\le2).
+\]
+Assemble columns on this space by stacking three sectors,
+\[
+ v=(v_m)_{m=0}^2,\quad f=(V_{m+1}^\dagger v_{m+1})_{m=0}^2,
+ \quad u_L=(L v_{m+1})_{m=0}^2\quad (L=a,R_1,R_2).
+\]
+At degree \(m+k+2\), the two lower-index drive terms are
+\(V_m\tau_{m-1,k}+\tau_{m,k-1}V_k^\dagger\).
+The higher-index drive terms act on leading blocks and give
+\[
+ -V_{m+1}^\dagger v_{m+1}v_k^\dagger
+ -v_m v_{k+1}^\dagger V_{k+1}=-f_m v_k^\dagger-v_m f_k^\dagger .
+\]
+Each jump acts on the leading block
+\((m+1,k+1)\). Collecting the drive and jump terms gives
+\begin{equation}\label{tau}
+ G\tau+\tau G^\dagger=
+ fv^\dagger+vf^\dagger-2u_a u_a^\dagger
+ -\tfrac{14}{11}\sum_{r,s} \Gamma_{rs}u_{R_r}u_{R_s}^\dagger .
+\end{equation}
+For example, \((a\sigma a^\dagger)_{mk}\) at this degree is
+\((a v_{m+1})(a v_{k+1})^\dagger\). The leading amplitudes through
+sector three therefore fix the whole right side.
+
+Let \(B_0\) have the six scaled ket columns from \eqref{scale}.
+Represent \(\tau=B_0 T B_0^\dagger\) by dyads, and a column \(x\)
+by \(\widetilde x=B_0^{-1}x\). Multiplying \eqref{tau} by \(B_0^{-1}\)
+and its adjoint replaces \(G\) by \(\widetilde G=B_0^{-1}GB_0\)
+and all columns by their tilded versions. In zero-based indexing
+the population coefficient of \(\ket{2,0}\) is \(T_{33}/2\) since
+that scaled ket has norm \(1/\sqrt2\). Its pair weight is two.
+Thus the desired sixth-degree coefficient is exactly \(T_{33}\).
+
+\chapterpage{The cancellation}{A three-coordinate test of both loss channels}
+Using \eqref{vectors} and the ket matrices, we obtain
+\begin{equation}\label{data}
+\begin{aligned}
+49\widetilde G&=\begin{pmatrix}
+ 0&0&0&0&0&0\\49&-49&49&0&0&0\\-105&-55&-35&0&0&0\\
+ 0&98&0&-98&98&0\\0&-105&49&-55&-84&49\\0&0&-420&0&-440&-280
+ \end{pmatrix},\\[-2pt]
+9\widetilde v&=(9,-7,-16,0,7,13)\trans,\quad
+9\widetilde u_a=(-7,0,7,0,0,-7)\trans,\\
+9\widetilde u_{R_1}&=(-16,7,0,0,0,0)\trans,\qquad
+9\widetilde u_{R_2}=(0,0,13,0,-7,0)\trans .
+\end{aligned}
+\end{equation}
+Consider the map on these coordinates
+\[
+ F(x_0,p,q,x,y,z)=(x,\ p+y,\ x_0-10p/7+2q+z)\trans .
+\]
+It retains the two-photon amplitude in its first coordinate.
+Multiplication gives
+\begin{equation}\label{short}
+ F\widetilde G=-\widetilde M_2F,\qquad
+ F\widetilde v=F\widetilde u_a=0,\qquad
+ 9F\widetilde u_{R_2}=-9F\widetilde u_{R_1}=h=(0,-7,26)\trans .
+\end{equation}
+This shows how the shared channel works. Its jump column
+\(\widetilde u_R=\widetilde u_{R_1}+\widetilde u_{R_2}\)
+and the cavity jump column both belong to the invariant kernel of \(F\).
+Subtracting their vacuum components times \(\widetilde v\) leaves them
+in its invariant plane
+\[
+ (0,p,q,0,-p,10p/7-2q)\trans .
+\]
+Indeed \(\widetilde G\) has zero vacuum row. Every power of \(\widetilde G\) applied to either deviation
+therefore has zero two-photon readout.
+The first-sector projections are
+\((-49,-49)\trans/81\) for cavity loss and \((-49,-139)\trans/81\)
+for matter loss, so the deviations span this plane.
+
+\subsection*{The cost of resolving the transitions}
+Put \(Z=FTF\trans\), using the real matrix \(F\).
+Applying \eqref{short} to the scaled form of \eqref{tau} removes
+both drive dyads and the cavity term. The matter sum has factor
+\(1+1-\xi-\bar\xi\) because its two projected columns are opposite.
+Hence
+\begin{equation}\label{lyap}
+ \widetilde M_2Z+Z\widetilde M_2\trans=\tfrac{28}{891}(1-\Rea\xi)\,hh\trans .
+\end{equation}
+At \(\xi=1\), \(e^{-t\widetilde M_2}Ze^{-t\widetilde M_2\trans}\) is constant by \eqref{lyap}.
+It tends to zero since \(\widetilde M_2\) is similar to \(M_2\), whose eigenvalues
+have positive real part.
+Thus \(Z=0\). For the general value, set
+\[
+ W=\begin{pmatrix}
+ 29508080&10764320&1241660\\
+ 10764320&7024640&1056440\\
+ 1241660&1056440&184877
+ \end{pmatrix},\qquad e=(1,0,0)\trans .
+\]
+Directly \(\widetilde M_2\trans W+W\widetilde M_2=142197120\,ee\trans\) and
+\(h\trans Wh=84640052\). Taking the trace of \eqref{lyap} against
+\(W\) gives
+\[
+ T_{33}=e\trans Ze
+ =\frac{28\cdot84640052}{891\cdot142197120}(1-\Rea\xi)
+ =\frac{148120091}{7918602120}(1-\Rea\xi).
+\]
+This proves \eqref{pair6}. Dividing by \(\nn^2\) and using
+\(E^2=\nn/c_2+O(\nn^2)\) gives \eqref{linear}.
+
+The corresponding six-coordinate witness is \(W_6=F\trans W F\).
+It annihilates \(\widetilde v,\widetilde u_a,\widetilde u_R\) by
+\eqref{short}. The file \texttt{certificate.py} checks both matrix
+identities and the lift to the witness used in Lean.
+
+\chapterpage{Brightness law}{A strictly positive eighth-order coefficient}\label{positivepage}
+Return to the common channel \(\xi=1\).
+The scaled fourth-sector equation has right side
+\(\widetilde V_4 \widetilde v_3=(0,0,-14/9)\trans\) and solution
+\[
+ \widetilde v_4=(x,y,z_4)\trans=(-2401,-2401,-3871)\trans/33057 .
+\]
+Every basis state in sector four has at least two photons. Restoring the physical norms yields
+\begin{equation}\label{positive}
+ \|a^2v_4\|^2
+ =\frac{x^2}{2}+\frac{y^2}{55/49}
+       +\frac{z_4^2}{(55/49)(440/49)}
+ =\frac{230021324701}{26444919025800}>0 .
+\end{equation}
+For real \(E\), the pair observable is positive and commutes with
+\(P_4\). Its full expectation is at least the sector-four contribution,
+which equals \(E^8\|a^2v_4\|^2+O(E^{10})\) by leading-block purity
+and parity. Divide by \(E^8\) and let \(E\to0\). Since the lower pair
+coefficients vanish, \(c_8\ge\|a^2v_4\|^2>0\). This proves the claimed
+order without assumptions on signs of higher corrections in other sectors.
+
+\subsection*{Reproducing the prefactor}
+For completeness, the following finite recurrence specifies the full
+arithmetic. Work in the orthonormal basis at total cutoff four.
+Start with \(X^{(0)}=\omega\). For \(r=1,\ldots,8\), visit the blocks of
+\(X^{(r)}\) in descending \(m+k=8,\ldots,1\), solving
+\begin{equation}\label{replay}
+ M_m X^{(r)}_{mk}+X^{(r)}_{mk} M_k^\dagger
+       =(B X^{(r-1)})_{mk}+(J X^{(r)})_{mk}.
+\end{equation}
+Use the physical operators of \eqref{operators} compressed to the cutoff.
+The last term needs only the already computed block \((m+1,k+1)\),
+or zero outside the cutoff. Each solve has at most nine unknowns.
+Set \(X^{(r)}_{00}=-\sum_{m=1}^4\Tr X^{(r)}_{mm}\) in the scalar
+vacuum coordinate. The vacuum equation follows from trace preservation.
+Weighting the last diagonal by \(l(l-1)\) gives
+\[
+ c_8=\sum_{l+s\le4}l(l-1)\bra{l,s}X^{(8)}\ket{l,s}
+ =\frac{6514846097501164807384569567602093}
+        {27585256979795040521190793260748800}.
+\]
+Section~\ref{support} controls the omitted terms. The accompanying
+\texttt{orthonormal.py} evaluates the equivalent recurrence before
+phase rotation at cutoffs four and eight with exact radicals.
+Finally \(P/\nn^2=(c_8/c_2^4)\nn^2+O(\nn^3)\), proving \eqref{law}.
+
+\head{Scope.}
+The result concerns the intracavity, zero-delay weak-drive limit
+of the specified Markov model. It requires the given transition weights
+and relative phase. Exact cancellation at nonzero drive and general
+obstructions for independent losses are outside its scope.
+
+\begingroup\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{3}
+\setlength{\itemsep}{1pt}
+\bibitem{AQ} M.~Y. Abd-Rabbou and Cong-Feng Qiao,
+\emph{Quantum jumps, excitation capacity, and the order of interference photon blockade},
+\arx{2612.28418v1}. See Secs.~II, IV--VI and Eqs.~(26)--(30), (43)--(44), (48).
+\bibitem{FS} H. Flayac and V. Savona, \emph{The unconventional photon blockade},
+\arx{1709.06484v2}, Sec.~III.A and Fig.~13(c).
+\bibitem{TD} Tang and Deng, \arx{2209.13390v1}, Eqs.~(2)--(3) and Methods, Eq.~(6).
+\end{thebibliography}
+\endgroup
+\end{document}
