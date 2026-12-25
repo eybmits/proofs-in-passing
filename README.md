@@ -1,6 +1,4 @@
-# <img src="assets/theorems-and-proofs.png" alt="Theorems and Proofs" width="100%">
-
-*Conjectures and open problems resolved along the way*
+# <a name="theorems-and-proofs"></a><picture><source media="(max-width: 575px)" srcset="assets/cover-mobile.svg"><img src="assets/cover.svg" alt="Theorems and Proofs" width="100%"></picture>
 
 Every so often, a side question in my research leads to a result worth publishing in its own right. I collect those proofs, counterexamples, and algorithms here, and I’ll keep adding to the collection as I write them up.
 

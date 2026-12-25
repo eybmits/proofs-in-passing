@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="170" viewBox="0 0 540 170" role="img" aria-labelledby="name">
+  <title id="name">Theorems and Proofs</title>
+  <defs><clipPath id="frame"><rect width="540" height="170" rx="10"/></clipPath></defs>
+  <g clip-path="url(#frame)" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">
+    <rect width="540" height="170" fill="#ffe5cf"/>
+      <g transform="translate(23 24) scale(.524 .71)">
+      <g transform="translate(940 19)"><path fill="#a12510" d="M0 0l222 215v300l-222 -215Z"/><path fill="#f04b19" d="M0 0l-31 160v300l31 -160Z"/><path fill="#f04b19" d="M0 0l222 215 -253 -55Z"/><path fill="#ff9262" d="M0 0l222 215 -165 -116Z"/></g>
+      <g transform="translate(893 30.7)"><path fill="#a12510" d="M0 0l222 215v300l-222 -215Z"/><path fill="#f04b19" d="M0 0l-31 160v300l31 -160Z"/><path fill="#f04b19" d="M0 0l222 215 -253 -55Z"/><path fill="#ff9262" d="M0 0l222 215 -165 -116Z"/></g>
+      <g transform="translate(846 42.4)"><path fill="#a12510" d="M0 0l222 215v300l-222 -215Z"/><path fill="#f04b19" d="M0 0l-31 160v300l31 -160Z"/><path fill="#f04b19" d="M0 0l222 215 -253 -55Z"/><path fill="#ff9262" d="M0 0l222 215 -165 -116Z"/></g>
+      <g transform="translate(799 54.099999999999994)"><path fill="#a12510" d="M0 0l222 215v300l-222 -215Z"/><path fill="#f04b19" d="M0 0l-31 160v300l31 -160Z"/><path fill="#f04b19" d="M0 0l222 215 -253 -55Z"/><path fill="#ff9262" d="M0 0l222 215 -165 -116Z"/></g>
+      <g transform="translate(752 65.8)"><path fill="#a12510" d="M0 0l222 215v300l-222 -215Z"/><path fill="#f04b19" d="M0 0l-31 160v300l31 -160Z"/><path fill="#f04b19" d="M0 0l222 215 -253 -55Z"/><path fill="#ff9262" d="M0 0l222 215 -165 -116Z"/></g>
+      <g transform="translate(705 77.5)"><path fill="#a12510" d="M0 0l222 215v300l-222 -215Z"/><path fill="#f04b19" d="M0 0l-31 160v300l31 -160Z"/><path fill="#f04b19" d="M0 0l222 215 -253 -55Z"/><path fill="#ff9262" d="M0 0l222 215 -165 -116Z"/></g>
+      <g transform="translate(658 89.19999999999999)"><path fill="#a12510" d="M0 0l222 215v300l-222 -215Z"/><path fill="#f04b19" d="M0 0l-31 160v300l31 -160Z"/><path fill="#f04b19" d="M0 0l222 215 -253 -55Z"/><path fill="#ff9262" d="M0 0l222 215 -165 -116Z"/></g>
+      <g transform="translate(611 100.89999999999999)"><path fill="#a12510" d="M0 0l222 215v300l-222 -215Z"/><path fill="#f04b19" d="M0 0l-31 160v300l31 -160Z"/><path fill="#f04b19" d="M0 0l222 215 -253 -55Z"/><path fill="#ff9262" d="M0 0l222 215 -165 -116Z"/></g>
+      <g transform="translate(564 112.6)"><path fill="#a12510" d="M0 0l222 215v300l-222 -215Z"/><path fill="#f04b19" d="M0 0l-31 160v300l31 -160Z"/><path fill="#f04b19" d="M0 0l222 215 -253 -55Z"/><path fill="#ff9262" d="M0 0l222 215 -165 -116Z"/></g>
+      <g transform="translate(517 124.3)"><path fill="#a12510" d="M0 0l222 215v300l-222 -215Z"/><path fill="#f04b19" d="M0 0l-31 160v300l31 -160Z"/><path fill="#f04b19" d="M0 0l222 215 -253 -55Z"/><path fill="#ff9262" d="M0 0l222 215 -165 -116Z"/></g>
+      <g transform="translate(470 136)"><path fill="#a12510" d="M0 0l222 215v300l-222 -215Z"/><path fill="#f04b19" d="M0 0l-31 160v300l31 -160Z"/><path fill="#f04b19" d="M0 0l222 215 -253 -55Z"/><path fill="#ff9262" d="M0 0l222 215 -165 -116Z"/></g>
+  </g>
+      <text x="22" y="71" font-size="49" font-weight="bold" letter-spacing="-2.25" fill="#381e17">Theorems<tspan x="22" dy="48">and Proofs</tspan></text>
+  </g>
+</svg>
