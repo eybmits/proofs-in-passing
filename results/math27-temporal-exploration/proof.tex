@@ -1,0 +1,402 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=26mm,vmargin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[tt=false,type1]{libertine}
+\usepackage{amsmath,amsthm}
+\usepackage[libertine]{newtxmath}
+\usepackage{microtype}
+\usepackage[hidelinks,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+
+% Keep repeated builds of the same source stable under pdfLaTeX.
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfgentounicode=1
+\hypersetup{pdfcreator={},pdfproducer={},allbordercolors={0 0 0}}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\theoremstyle{definition}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+
+\newcommand{\papertitle}{Strict temporal cycles and exploration in connected snapshots}
+\hypersetup{pdftitle={\papertitle}}
+
+\begin{document}
+\pdfbookmark[1]{\papertitle}{title}
+\begin{center}
+  {\LARGE\papertitle\par}
+\end{center}
+
+\begin{abstract}
+\noindent Consider $L$ connected snapshots on $n$ vertices. If $L>n$, every
+edge on a cycle of their union lies on a strict temporal cycle. We prove
+this by recovering an occurrence of an edge from a bridge cut at a later
+round. Examples at $L=n$ show that the threshold is sharp for every
+$n\ge4$. In the absence of strict temporal cycles, the long schedules
+are therefore constant trees. At the two shorter feasible deadlines a
+walk visiting all vertices has at most one repeated vertex. These
+observations give a linear-time decision algorithm for strict temporal
+exploration on the promised inputs.
+\end{abstract}
+
+\section{The question}
+
+Komusiewicz, Majumdar, Morawietz and Sommer~\cite[Section~6, p.~36]{kmms}
+ask \emph{\textquotedblleft Is Temporal Exploration polynomial-time solvable
+on always connected temporal graphs with $\mathrm{fcn}=0$?\textquotedblright}
+We give an affirmative answer in the strict model
+of~\cite[Sections~2 and~5]{kmms}.
+
+Let $G_1,\ldots,G_L$ be connected simple undirected graphs on a common
+vertex set $V$, with $n=|V|\ge1$ and $L\ge0$. Their union $F$ is the
+\emph{footprint}. A \emph{strict temporal cycle} is a simple cycle of $F$
+of length at least three, with a choice of starting vertex and direction
+such that its edges occur in succession at strictly increasing times.
+Strict feedback connection number zero means that no such cycle exists.
+A walk may still traverse an edge and immediately return along it.
+
+For a prescribed $s\in V$, an \emph{exploration} is a walk
+$w_0=s,w_1,\ldots,w_L$ visiting all vertices, with $w_j=w_{j-1}$ or
+$w_{j-1}w_j\in E(G_j)$ in each round $j$. The endpoint is free.
+An earlier finish can be padded with waits.
+
+\begin{thm}\label{th:edges}
+Fix an edge $e$ of $F$. Other edges may lie on strict temporal cycles.
+\begin{enumerate}
+\item If $L\ge n$ and $e$ lies on no strict temporal cycle, it is a
+bridge of every snapshot containing it.
+\item If $L\ge n+1$, then $e$ lies on a strict temporal cycle if and
+only if it lies on a static cycle of $F$. In particular, there are no
+strict temporal cycles exactly when all snapshots are the same tree.
+\end{enumerate}
+For every $n\ge4$, the second assertion can fail at $L=n$.
+\end{thm}
+
+\begin{thm}\label{th:algorithm}
+Under the promise of no strict temporal cycle, exploration can be decided
+deterministically in $O(n+L+\sum_{j=1}^L |E(G_j)|)$ word operations
+and $O(n)$ auxiliary words. The input consists of indexed adjacency
+lists on numbered vertices. A word holds a vertex, time or input index.
+The bound excludes checking the promise.
+\end{thm}
+
+\section{Recovering an edge occurrence from a cut}
+
+Fix an edge $e=uv$ on no strict temporal cycle. This property survives
+taking any subsequence of snapshots in the original order. It also
+survives rotating the schedule. Indeed, the times selected by a cycle
+in a rotation occur in cyclically shifted order in the original schedule.
+Starting the tour at the corresponding vertex preserves the cycle
+and all its chosen edges.
+
+Consider a schedule of $m\ge n$ such snapshots, now denoted by $G_t$
+with indices modulo $m$. Let $I$ be the set of slots containing $e$.
+For each $i\in I$, start at $u$ just after round $i$, and track reachable
+vertices in the next $n-1$ rounds, allowing waits and deleting $e$
+throughout. Set
+\[
+  R_0=\{u\},\qquad
+  R_a=R_{a-1}\cup N_{G_{i+a}-e}(R_{a-1})
+  \quad(1\le a\le n-1),
+\]
+where $N_H(S)$ collects all neighbors in $H$ of vertices in $S$.
+
+\begin{lem}\label{lem:perm}
+For each $i\in I$, there is a first $a$ with $|R_a|\le a$.
+The map $i\mapsto t=i+a\bmod m$ is a permutation of $I$.
+For each such target $t$, the edge $e$ is a bridge of $G_t$, and
+the component of $u$ in $G_t-e$ is $R_{a-1}$ of size $a$.
+\end{lem}
+
+\begin{proof}
+We have $v\notin R_{n-1}$. Otherwise, erase portions of a walk between
+repeated vertices, waiting through the freed times. This gives a simple
+path from $u$ to $v$ with at least two moves since $e$ is absent.
+Traversing $e$ from $v$ to $u$ at round $i$ and then taking that path
+gives a strict cycle in a rotation. All rounds used are distinct as
+$n-1<m$.
+
+Thus $|R_{n-1}|\le n-1$. At the first $a$ with $|R_a|\le a$ we have
+$|R_{a-1}|>a-1$ and $R_{a-1}\subseteq R_a$, so
+\[
+  1\le a\le n-1,\qquad R_{a-1}=R_a,\qquad |R_a|=a .
+\]
+No edge of $G_t-e$ crosses the cut of $R_a$. Both sides are nonempty,
+so connectivity of $G_t$ forces $e$ to be present as the unique
+crossing edge. Each side is internally connected, since a component
+missing its endpoint of $e$ would be disconnected in $G_t$.
+Hence $t\in I$ and the component of $u$ in $G_t-e$ is $R_{a-1}$.
+
+The target snapshot determines the size $s_t$ of that component.
+This recovers $a=s_t$ and therefore $i=t-s_t\bmod m$.
+The map is injective from the finite set $I$ into itself, hence bijective.
+\end{proof}
+
+This proves the first assertion of Theorem~\ref{th:edges}. Searching
+between endpoints while avoiding a distinguished edge is used
+in~\cite[Observation~5]{haag}. The usual growth argument in connected
+rounds~\cite[Lemma~3.2 and Corollary~3.3]{kuhn} may fail after deleting
+$e$. Here the precise size when growth falls behind determines the inverse
+of a permutation.
+
+\begin{lem}\label{lem:change}
+Consider two schedules of $n$ connected snapshots, identical except
+possibly at slot $r$. Suppose neither has a strict cycle through $e$.
+If $e$ occurs at $r$ in one schedule, it occurs there in both with
+the same bridge cut.
+\end{lem}
+
+\begin{proof}
+Suppose $e$ occurs at $r$ in the first schedule. Its inverse image $i$
+under the first permutation is distinct from $r$, so $e$ occurs at $i$
+also in the second schedule. Let $t$ be the image of $i$ there.
+
+If $t\ne r$, both schedules have the same snapshot at $t$, including
+the same bridge cut. Thus $t$ has the same inverse image $t-s_t$ in both.
+That inverse image is $i$, contradicting the fact that $i$ maps to $r$
+in the first schedule. Therefore $t=r$, and $e$ occurs there also in
+the second schedule.
+
+The displacement from $i$ to $r$ has a unique representative
+$a\in\{1,\ldots,n-1\}$. The $a-1$ intermediate rounds are identical.
+By Lemma~\ref{lem:perm} the component of $u$ at $r$ after deleting $e$
+is the same reachable set $R_{a-1}$ in both schedules.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:edges}, second assertion]
+Let $L\ge n+1$ and suppose $e$ lies on no strict temporal cycle.
+Take consecutive snapshots and choose $n-1$ other slots, possible
+since $L-2\ge n-1$. Form two schedules by including one or the other
+of the consecutive snapshots with the chosen slots in increasing order.
+The changed snapshot has the same index in the two schedules.
+By Lemma~\ref{lem:change}, if $e$ occurs in either, it occurs in both
+with the same cut. Propagating in both directions from any occurrence
+of $e$ gives a single cut with $e$ as the only crossing edge throughout.
+Thus $e$ is a bridge of $F$.
+
+Every edge on a static cycle is a nonbridge, so it must lie on a strict
+temporal cycle. The converse follows by forgetting the times. In
+particular, absence of strict cycles forces the connected footprint
+to be a tree. Every connected spanning subgraph of that tree contains
+all its edges. Conversely, a repeated tree has no strict cycle.
+\end{proof}
+
+\paragraph{Scope.}
+Take four copies of the star on $0,1,2,3$ with center $0$, followed
+by the star with center $1$. Edge $01$ lies on the strict triangle
+$2,0,1,2$ in rounds $1,2,5$. Its occurrence at time $5$ cannot be used
+in a strict cycle, since the other edge of the cycle at $1$ would also
+require time $5$. The prescribed static cycle $0,2,1,3,0$ cannot be
+timed either, since $12$ and $13$ occur only in the last slot.
+
+\paragraph{Sharpness.}
+The alternating omissions on four vertices appear in~\cite{excess}.
+For each $n\ge4$, take the cycle with edges $e_i=\{i,i+1\}$ modulo $n$.
+In zero-based slot $t=0,\ldots,n-1$ omit just $e_{m_t}$, where
+\[
+ m_t=
+ \begin{cases}
+  3t\bmod n & \text{if $n$ is odd},\\
+  2(t\bmod 2) & \text{if $n$ is even}.
+ \end{cases}
+\]
+Every snapshot is a path. The omissions vary, so the union is the
+cycle. Any strict cycle would require all slots, using $e_{a+t}$ or
+$e_{a-t}$ throughout. Both $m_t-t$ and $m_t+t$ permute the residue
+classes modulo $n$. For odd $n$ they multiply by two and four.
+For even $n$ each is a translation or reflection on each parity class.
+In either direction some required edge is missing.
+
+For $n\le2$ no static cycle is possible. For $n=3$ the classification
+already holds at $L=3$. If the union is a triangle, choose distinct edges
+in the first two slots. If the third edge is unavailable last, the last
+slot offers both previously chosen edges. Switch one earlier slot
+offering the third edge to that edge and use its old edge last.
+Any ordering of the three triangle edges gives a strict cycle.
+
+\section{Deciding exploration}
+
+We prove Theorem~\ref{th:algorithm}. A singleton is already explored.
+For $n\ge2$ reject if $L<n-1$, since each round adds at most one vertex.
+For $L\ge n+1$ use the common tree given by Theorem~\ref{th:edges}.
+To finish at $z$ one must traverse each edge at least twice except for
+those on the $s$-to-$z$ path, which require at least one traversal.
+Indeed, one must visit both sides of each edge cut and return across
+it if $s$ and $z$ are on the same side. Attain the bound by touring
+the off-path branches out and back at each path vertex, then moving
+forward along the path. Thus accept exactly when
+\[
+  L\ \ge\ 2(n-1)-\max_{z\in V}d(s,z).
+\]
+A breadth-first search in one snapshot suffices.
+
+\subsection{The two remaining deadlines}
+
+Suppose $L=n-1$ or $L=n$. There are $L+1$ positions including the start.
+In a successful walk with $L=n-1$ all are distinct. At $L=n$ exactly
+one vertex occurs twice and all others once. These repeated positions
+are consecutive, giving a wait, or enclose just one vertex, giving an
+excursion $x,y,x$. A longer return would have distinct internal vertices
+and form a strict cycle.
+
+Suppress the wait or the two moves of the excursion, retaining a single
+$x$ and the original times of all remaining moves. Call these remaining
+moves the \emph{reduced path}. It is simple in a successful walk.
+Conversely, simplicity of a candidate reduced path is guaranteed by
+requiring that consecutive moves never reverse each other, even across
+a suppressed operation. A shortest return would have at least three
+moves and form a strict cycle. This is the strict case
+of~\cite[Lemma~3.3]{kmms}.
+
+For an excursion at $x$, require also that $y$ differ from the
+predecessor $p$ and successor $r$ of $x$ on the reduced path whenever
+they exist. Then $y$ is absent from that path. An earlier occurrence of
+$y$ would give at least two moves from $y$ to $x$ followed by the
+outward move to $y$, a strict cycle. A later one would close a strict
+cycle beginning with the return move from $y$ to $x$. Thus the excursion
+contributes one more vertex.
+
+\subsection{Transitions and correctness}
+
+At a transition boundary after $j$ rounds, let $P_j^b(x)$ contain
+the possible predecessors of $x$ on a reduced path ending there. The
+symbol $\bot$ means there is no previous vertex. The flag $b$ counts the
+suppressed operations so far, at most $L+1-n$. Start with
+$P_0^0(s)=\{\bot\}$ and all other entries empty. Process $j$ in increasing
+order. For each $p\in P_j^b(x)$ use the following transitions within
+the horizon.
+
+\begin{description}
+\item[Move.] For a neighbor $r$ of $x$ in round $j+1$ with $p\ne r$,
+insert $x$ into $P_{j+1}^b(r)$.
+\item[Wait.] If $L=n$ and $b=0$, insert $p$ into $P_{j+1}^1(x)$.
+\item[Excursion.] If $L=n$, $b=0$ and $j+2\le L$, take
+$y\in C_j(x)$ with $p\ne y$, where
+\[
+  C_j(x)=N_{G_{j+1}}(x)\cap N_{G_{j+2}}(x).
+\]
+If $j+2=L$, accept. Otherwise combine the two excursion moves with a
+move to a neighbor $r$ of $x$ in round $j+3$. Require $p,y,r$ to be
+pairwise distinct and insert $x$ into $P_{j+3}^1(r)$.
+\end{description}
+
+Apart from terminal excursions, accept exactly if some
+$P_L^{L+1-n}(x)$ is nonempty. Every successful exploration decomposes
+into these transitions. In particular, an excursion that ends before
+the deadline must be followed by an ordinary move because the one
+repetition is spent. The reduced path and excursion obey the stated
+inequalities, so the transitions realize the decomposition.
+
+Conversely, concatenate the transitions of any accepting derivation.
+They give a feasible timed walk with a simple reduced path. With no
+operation or one wait the reduced path has $n$ vertices. With one
+excursion it has $n-1$ vertices, and the excursion adds the remaining
+vertex. This includes terminal excursions, even for $n=2$.
+
+\subsection{Three entries suffice}
+
+Keep up to three distinct entries per predecessor set and per
+common-neighbor set, taking the first three in a fixed scan order whenever
+there are more. Such a set can still avoid any two excluded values
+whenever the original set could. In particular a move can avoid its one
+excluded value. For a feasible excursion followed by $r$, first choose a
+retained predecessor avoiding the original $y$ and $r$, then a retained
+common neighbor avoiding that chosen predecessor and $r$. Both choices
+exist by the two-value property. For a terminal excursion drop the
+conditions on $r$. Thus all possible singleton insertions and terminal
+tests are preserved. Waiting copies a representative set.
+
+A union of represented sets, truncated to three distinct entries,
+represents the full union. If any contributing set was truncated it
+already supplies three distinct entries, and otherwise every contribution
+is exact. Induction on the layers proves that truncation preserves
+acceptance. Every retained entry comes from a legal transition.
+
+Use four circular layers, each of $O(n)$ words, because transitions
+advance by at most three. For each $x$ with enough rounds left for an
+excursion, mark its neighbors in round $j+1$, scan its list in round
+$j+2$ for common neighbors, then clear the marks. A single reusable
+array suffices, with constant work per incidence. Test ordinary arcs
+and each candidate following arc $xr$ in round $j+3$ against sets of
+constant size. Each snapshot is scanned only constantly often. The
+$O(n)$ cost per layer for initialization and clearing is absorbed by
+connectedness, since each snapshot has at least $n-1$ edges for $n\ge2$.
+The trivial cases and the tree test also fit the bounds, completing
+the proof of Theorem~\ref{th:algorithm}.
+
+\section{Related bounds}
+
+The public report~\cite{excess} gives a $4^k\operatorname{poly}(n,L)$
+bit-time bound under strict cycle exclusion even for disconnected
+snapshots, with $k=\max(0,L+1-h)$ for visiting at least $h$ vertices.
+At $h=n$ this covers both short deadlines here. The report leaves the
+always-connected problem for unrestricted lifetimes open. Our proof
+is independent of that algorithm.
+
+Erlebach and Spooner~\cite{spooner} parameterize by how many vertices
+are to be visited, which can equal $n$. Erlebach, Marica and
+Thielen~\cite{chains} give bounds using chain parameters of the
+footprint, which need not be small here. Even a static star has
+linearly many vertices of degree different from two. Meintrup~\cite{mein}
+gives exploration guarantees for sufficiently large lifetimes.
+The lifetime bounds in~\cite[Section~2 and Lemmas~3.3--3.4]{proper}
+use proper time labels. In that model each snapshot is a matching,
+precluding connected snapshots for $n\ge3$, and different occurrences
+of one vertex pair can form a multigraph cycle.
+
+\begin{thebibliography}{9}
+
+\bibitem{kmms}
+C.~Komusiewicz, D.~Majumdar, N.~Morawietz and F.~Sommer.
+\href{https://arxiv.org/abs/2612.39701v1}{\emph{Restless Paths, Spanning
+Trees, and Exploration in Nearly Temporally Acyclic Graphs}}.
+arXiv:2612.39701v1, 2026.
+
+\bibitem{haag}
+R.~Haag, H.~Molter, R.~Niedermeier and M.~Renken.
+\href{https://arxiv.org/abs/2003.13641v2}{\emph{Feedback Edge Sets in
+Temporal Graphs}}. arXiv:2003.13641v2, 2021.
+
+\bibitem{kuhn}
+F.~Kuhn, N.~Lynch and R.~Oshman.
+\href{https://disco.ethz.ch/courses/fs10/podc/references/kuhn10.pdf}{\emph{Distributed
+Computation in Dynamic Networks}}. STOC, 2010.
+
+\bibitem{excess}
+AlyciaBHZ.
+\href{https://github.com/the-omega-institute/trureturing-research/issues/313}{Public
+report on temporal exploration with bounded excess time}.
+GitHub, the-omega-institute/trureturing-research, issue~313,
+24~December 2026.
+
+\bibitem{spooner}
+T.~Erlebach and J.~T.~Spooner.
+\href{https://arxiv.org/abs/2212.01594}{\emph{Parameterized Temporal
+Exploration Problems}}. arXiv:2212.01594, 2022.
+
+\bibitem{chains}
+T.~Erlebach, E.~Marica and C.~Thielen.
+\href{https://arxiv.org/abs/2612.37535}{\emph{Exploring One Chain at a
+Time: A Structural Approach to Optimal Temporal Graph Exploration}}.
+arXiv:2612.37535, 2026.
+
+\bibitem{mein}
+J.~Meintrup.
+\href{https://arxiv.org/abs/2612.34952v2}{\emph{Nearly Tight Bounds for
+Temporal Exploration}}. arXiv:2612.34952v2, 2026.
+
+\bibitem{proper}
+D.~Carnevale, A.~Casteigts and D.~Schindl.
+\href{https://arxiv.org/abs/2606.15606v3}{\emph{Structural Lemmas on
+Temporal Connectivity}}. arXiv:2606.15606v3, 2026.
+
+\end{thebibliography}
+\end{document}

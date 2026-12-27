@@ -1,0 +1,223 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=26mm,vmargin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[tt=false,type1]{libertine}
+\usepackage{amsmath,amsthm}
+\usepackage[libertine]{newtxmath}
+\usepackage{microtype}
+\usepackage[hidelinks,pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+
+% Keep repeated builds of the same source stable under pdfLaTeX.
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\pdfgentounicode=1
+\hypersetup{pdfcreator={},pdfproducer={},allbordercolors={0 0 0}}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\theoremstyle{definition}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+
+\newcommand{\papertitle}{Token sliding on cactus graphs}
+\hypersetup{pdftitle={\papertitle}}
+
+\begin{document}
+\pdfbookmark[1]{\papertitle}{title}
+\begin{center}
+  {\LARGE\papertitle\par}
+\end{center}
+
+\begin{abstract}
+\noindent
+For an independent set on a cactus, consider the set of vertices that
+can be occupied after a sequence of token slides. We give a polynomial
+algorithm to compute this support. Two placements are connected exactly
+when their supports agree and each component of the induced support
+contains the same number of tokens in both placements.
+The key step replaces a cycle and its attached trees by a path while
+preserving simultaneous vacancies in the rest of the graph. The algorithm
+applies this step only within classes in which every vertex can be occupied.
+\end{abstract}
+
+\section{Reachable supports}
+
+All graphs are finite, simple and undirected. A cactus is a graph in which each edge lies on at most one simple cycle. A state is an independent vertex set, and a slide replaces one of its members by an unoccupied neighbor, preserving independence. Tokens are indistinguishable. Write $I\sim_G J$ for connectivity by any finite number of slides, including zero. The \emph{support} of the resulting class is
+\[
+ U_G(I)=\bigcup_{X\sim_G I} X.
+\]
+A class is \emph{full} if its support is the whole vertex set. Fullness only requires that each vertex can be occupied at some time.
+
+\begin{thm}\label{main}
+On every cactus $G$, two equal-size states $I,J$ are connected if and only if $U_G(I)=U_G(J)=U$ and
+\[
+  |I\cap C|=|J\cap C|
+  \quad\text{for every component } C\text{ of } G[U].
+\]
+The support of a given state can be computed in polynomial time in the explicit input size.
+\end{thm}
+
+This addresses Open Problem 1 of Banerjee and Hoang~\cite{bh}. The earlier cactus algorithm of Hoang and Uehara~\cite[Lemma~6]{hu} used a path confinement criterion for which Francis and Prabhakaran supplied a counterexample~\cite{note}. The same criterion appears in Lemma~7 of the first version of Hoang and Uehara's subsequently withdrawn manuscript~\cite{withdrawn}. On trees the result of Demaine et al.~\cite[Lemma~7]{tree} connects equal-size states whose tokens are all movable. Francis and Prabhakaran~\cite[Theorem~2]{block} obtained a criterion in terms of excluded vertices and component counts for block graphs. The theorem here uses a related form of invariant. The proof below derives all required connectivity statements and does not use a confinement criterion.
+
+The key restriction in our reductions is that we apply them to full classes. We first prove that at each token count there is at most one full class on a connected cactus and give a test for simultaneous vacancies in such a class. We then construct the support from below, so that the test only receives inputs satisfying this restriction.
+
+\section{Matched states on trees}
+
+An independent set $X$ in a tree $T$ is \emph{matched} if a matching of $|X|$ edges pairs every token with a neighboring vacancy. Equivalently, choose one endpoint on each matching edge, subject to independence. A legal slide from a matched state gives a matched state. Indeed, the new token position had no other occupied neighbor. It was unused by the matching or already paired with the moving token. Pair the token to its old position and retain the other pairs.
+
+\begin{lem}\label{tree}
+For each $k$, all matched $k$-sets in a tree are connected by slides. For $k>0$, whenever such sets exist their class is full. On a tree of order at least two every full class consists of matched sets.
+\end{lem}
+\begin{proof}
+Fix a matching. Two independent endpoint choices can be joined by changing one choice at a time toward the target. For an edge still needing a change, any other edge whose current choice blocks the desired endpoint must itself need a change, by independence of the target. Draw an arrow to each such blocking edge. There is no directed cycle. Contracting the matching in a tree gives a tree, and opposite arrows between the same two edges would require two distinct connecting edges, one incident to each of the two different choices on the first edge. Thus, as long as a change is needed, some needed change is unblocked. It is a legal slide along its matching edge. Iteration finishes the transformation.
+
+The matchings of a given positive size are connected by replacing one edge by another sharing an endpoint, retaining a matching throughout. To see this, take a longest path with end leaf $a$ and neighbor $b$. At most one neighbor of $b$ is a nonleaf, by maximality of the path. Bring a matching edge to $b$ by taking a matched endpoint nearest to $b$ and moving its edge successively along the path to $b$. More explicitly, on the path from $b$ to that endpoint every vertex before the endpoint is unmatched. Pivot the edge toward $b$ one step at a time, keeping each successive edge disjoint from all other matching edges. If $b$ was already matched no approach is needed. Replace its edge by $ba$ if necessary. Delete $b$ and its leaf neighbors, leaving at most one nonempty tree, and use induction there on the remaining matching, with size zero trivial. In this way any two matchings can be connected through matchings containing $ba$. For each replacement the old and new matchings admit a common independent endpoint choice. Use the bipartition color of the shared endpoint on every pair. Together with the preceding paragraph this proves connectivity. The nearest-edge argument can bring a matching edge to any specified vertex. Choosing its color then proves fullness.
+
+Finally, from an unmatched independent set repeatedly discard a token having a neighboring vertex adjacent to just that token among the remaining ones. Assign each discarded token its chosen neighbor. These are distinct partners among the initial vacancies, since a partner has no remaining token neighbor after the discard. Hence some nonempty subset $D$ remains, with every neighbor of $D$ adjacent to at least two members of $D$. No first slide of a token from $D$ is possible. Its neighbors stay vacant, excluding fullness on a nontrivial tree.
+\end{proof}
+
+We will also use this last argument in a larger graph. If $T$ is an induced tree of order at least two, a state restricted to $T$ avoids every vertex of $T$ incident to an exterior edge, and that restriction is unmatched, the same set $D$ cannot make a first move even in the larger graph. Its vertices have no exterior exits. Thus the global class cannot be full.
+
+For $Z\subseteq V(T)$ let $m(T,Z)$ be the largest size of a matched independent set missing $Z$. Every size from zero to $m(T,Z)$ occurs by deleting pairs. This number is computable by a tree dynamic program. Root $T$. Give each vertex one of the three statuses unused, token, or partner, forbidding tokens on $Z$. A selected edge joins a token to a partner. Require zero selected edges incident to an unused vertex and exactly one incident to each other vertex. Forbid adjacent tokens even on unselected edges. For each vertex, its status and the bit saying whether the parent edge is selected, maximize the number of tokens below and including it. Combine the child tables successively, retaining the number of selected child edges so far, zero or one, rejecting any excess and checking the stated edge rules. At the end impose the degree rule including the parent bit. At the root the parent bit is zero. These local conditions are exactly the matching and independence conditions, and combining tables takes a constant number of operations per child on integers of $O(\log(|T|+2))$ bits.
+
+\section{Replacing a tree attached through two neighbors}
+
+Let $G$ be connected, $p$ a vertex, and $H$ a component of $G-p$ which is a tree with exactly two vertices in
+$B=N_G(p)\cap V(H)$. Let $R$ be the graph induced on all the other vertices of $G-p$, and assume $R$ is nonempty. Put $K=G[V(H)\cup\{p\}]$. We use graph names also for their vertex sets. There are no $H$--$R$ edges. A \emph{crossing} is a slide along an edge from $p$ to $R$ or vice versa. A state of $H$ is \emph{clear} if it avoids $B$. Its \emph{level} is its number of tokens. A clear state allows $p$ to be occupied as far as the branch is concerned. To receive a slide from $p$ into $b\in B$, every neighbor of $b$ within $H$ must also be vacant.
+
+Define
+\[
+ A=m(H,B),\qquad
+ f=\begin{cases}
+ 1 &\text{if } m(H,B\cup N_H(b))=A\text{ for some }b\in B,\\
+ 0 &\text{otherwise.}
+ \end{cases}
+\]
+Replace $H$ by a path $H'$ on $L=2A+f$ new vertices. Its only edge to the remaining graph joins its first vertex to $p$. Call the result $G'$. Denote the singleton boundary of $H'$ by $B'$. Here $1\le L\le |H|$. In fact $A=0$ implies $f=1$, and the matching covers $2A$ vertices. If $f=1$, the witnessing vertex $b$ is unused in the corresponding matching since neither it nor its neighbors are tokens.
+
+The path has the same parameters. A clear matched $A$-set chooses the even positions, with partners immediately to their left. Matching size is at most $A$. For $L=2A$ avoiding both the first and second positions leaves room for at most $A-1$ independent tokens. For $L=2A+1$ and $A>0$, tokens at $3,5,\ldots,2A+1$ paired with their predecessors avoid both positions. For $A=0$ the replacement is a single vertex and the empty set admits a slide into it.
+
+For either branch, at every level $0\le j<A$ there is a clear matched $j$-set to which a token can be added from $p$ to a boundary vertex, yielding a matched $(j+1)$-set connected internally to a clear matched $(j+1)$-set. Indeed start with a clear matched $(j+1)$-set and use Lemma~\ref{tree} to reach a first occupation of the boundary. Exactly one boundary vertex is then occupied. Delete its token to obtain the required $j$-set. Reversing this construction also provides the removal to $p$. At $j=A$, a clear matched set can accept the token from $p$ in some such placement exactly for $f=1$, by the definition of $f$. At this top level we will only use the single slide and its reverse, with no requirement on the resulting branch state.
+
+\begin{lem}\label{cross}
+Full classes containing a crossing in $G$ map injectively to full classes containing a crossing in $G'$, preserving the total token count. The class and its image give the same answer to every question of whether a specified subset of $R\cup\{p\}$ can be simultaneously vacant.
+\end{lem}
+\begin{proof}
+At every crossing the state on $H$ is unchanged by the slide and is clear, since $p$ is occupied at one end. In a full class it is matched by the obstruction following Lemma~\ref{tree}, because $H$ has at least two vertices. For $H'$ of order one a clear state is empty, hence also matched. Record a crossing by the state on $R$ on its $p$-vacant side and the vertex of $R$ exchanging a token with $p$. At fixed total size this determines the $R$-state on both sides and the common number $j$ of tokens inside the branch, with $0\le j\le A$. At the $p$-vacant side we may change between any two clear matched representatives at level $j$ by internal slides. Temporary occupation of the boundary is harmless because $p$ is vacant. In particular at the fixed total size a crossing record identifies at most one class having this record with a matched branch representative. It can be instantiated in either graph, since the two branches admit the same clear matched levels and the exterior conditions for this slide agree.
+
+Consider a walk starting and ending with crossings. Record all its crossings in order with their directions. In a gap between consecutive crossings, the combined count on $p$ and the branch is constant. The projected $R$-moves form a legal walk on $R$. We replay each gap with the other branch. Call the status of $p$ on or off according as it is occupied or vacant.
+\begin{itemize}
+\item If both ends are off, hold $p$ vacant and replay $R$, using a fixed clear matched placement at the common branch count.
+\item Suppose the gap goes from on to off. The branch count changes from $j$ to $j+1\le A$ by the endpoint records. Use the addition construction above, moving the token from $p$ into the branch at the start, then arranging a clear matched $(j+1)$-set. Replay $R$ while $p$ is off. For off to on use the reversed construction with the $R$-moves before the removal.
+\item Suppose both ends are on, with $j$ branch tokens. If $p$ never became vacant in the original gap, use a fixed clear matched $j$-set and replay $R$ with $p$ on. Otherwise, at the first departure from $p$ the original clear $j$-set was still matched, since the branch had only made internal slides. A departure into the branch was possible, so $j<A$ or $f=1$. Choose a clear matched $j$-set admitting that slide in the replacement. Make the slide, replay $R$ with $p$ off, then reverse the slide. The neighbors of $p$ in $R$ are empty at both on endpoints by independence.
+\end{itemize}
+The choices for distinct gaps do not conflict. Within a gap with two on ends we have chosen their representatives jointly. Each crossing has exactly one on side, so at most one adjacent gap specifies the branch state to use during that crossing. On its off side we can change between this representative and the one required by the other gap, using Lemma~\ref{tree} without changing $R$. At the ends of the walk we are free to choose any still unspecified clear matched representative of the recorded level. Thus consecutive gaps fit, including zero-length gaps. This gives a replay between matched representatives, in either direction of substitution, for every such walk whose crossings have matched representatives. In the replay the $R$-states are retained, and any $R$-state witnessed while $p$ was off can still be witnessed while it is off.
+
+Start with a crossing of a full class in $G$ and take its record in $G'$. To see that the new class is full, any desired visit in $R$ can be placed between crossings by starting with the chosen crossing, going to the visit, retracing and crossing back. Replay this walk. The vertex $p$ itself is visited at the crossing. If the branch count there is positive, the off side allows full exploration of $H'$ by Lemma~\ref{tree}. At count zero the on side allows a slide from $p$ into the empty branch, and this one token can visit the whole branch.
+
+Consequently every crossing in the new class also has a matched representative. Replay in reverse is available. In either class one may start with the chosen crossing, reach and execute any desired crossing, then retrace the walk. The replay starts in the other class because its initial record determines that class. Hence the sets of crossing records coincide. Thus the image is independent of the chosen record, and two full classes with the same image share a record, so coincide. Using out-and-back walks for vacancy witnesses in both directions proves the last assertion.
+\end{proof}
+
+\section{Full classes on cacti}
+
+We recall the structure needed to choose a replacement. A cycle in a cactus has no chord. There is also no path through edges outside that cycle joining two distinct vertices of the cycle with all internal vertices outside it, since such a path would put a cycle edge in two cycles. View each cycle as one block and each edge on no cycle as a bridge block. The incidence graph whose nodes are these blocks and all the original vertices, with edges for membership, is a tree when the cactus is connected. Indeed it is connected. For acyclicity, a circuit through a block would give a walk outside that block between distinct vertices of the block. Each other block on the circuit supplies a path within that block. Erasing repetitions and taking consecutive visits to the original block gives a forbidden outside path, or contradicts that its edge is a bridge.
+
+A connected cactus containing a cycle admits a replacement with nonempty $R$ unless the whole graph is a single cycle. If there are several cycle blocks, root the incidence tree at one of them and take a farthest other cycle block. Its parent vertex is $p$. Below that cycle there are only bridge blocks, so deleting $p$ leaves its other vertices joined along a path with trees attached, forming $H$. There is an exterior toward the root. With one cycle and a nonempty attachment choose $p$ at an attachment. The substitution removes exactly one cycle and preserves the cactus property.
+
+\begin{lem}\label{unique}
+For every connected cactus and every prescribed number of tokens there is at most one full class. In any replacement as above with nonempty $R$, a full class maps to a full class of the same size, preserving simultaneous vacancy queries on $R\cup\{p\}$.
+\end{lem}
+\begin{proof}
+Induct lexicographically on the number of cycles and the number of vertices. For trees use Lemma~\ref{tree}, treating the singleton directly. On a bare cycle of order $n$, the existence of an independent $k$-set requires $2k\le n$. At equality the two alternating states are frozen, so neither class is full. For $0<2k<n$, some token has at least two vacancies ahead of it in clockwise order. Slide it clockwise once and then do the same for each successive predecessor. Each has the required two vacancies after its successor moved. This rotates the state by one step. After rotating two given states to occupy a common prescribed vertex, keep that token fixed. The remaining path placements are connected by packing from the left, successively moving the leftmost remaining token to its first available position with one intervening vacancy. The empty state needs no argument.
+
+In the remaining case use any replacement with nonempty $R$. Lemma~\ref{cross} deals with full classes having a crossing. Consider a full class having none. Its projections lie in single classes $\mathcal K$ on $K$ and $\mathcal R$ on $R$, since all moves stay in one part. They are full by the original fullness. In fact the original class consists of all compatible pairs from these two classes, where compatibility just requires that if $p$ is occupied its $R$-neighbors be vacant. There is a state of $\mathcal K$ with $p$ vacant because a neighbor in $H$ can be occupied. There is also a state of $\mathcal R$ avoiding $N_G(p)\cap R$ because $p$ can be occupied. From any compatible pair with $p$ on, move first in $K$ to turn it off with $R$ fixed. With $p$ off, arrange the chosen $R$-state. Now the $K$-state can be changed arbitrarily. This connects all compatible pairs.
+
+Let $s$ be the count on $K$. With $p$ occupied, $H$ is clear and matched, so $1\le s\le A+1$. Suppose $s\le A$. A clear matched $s$-set of $H$, leaving $p$ vacant, belongs to a full class on $K$. Indeed all of $H$ can be visited by Lemma~\ref{tree}, and at first contact with $B$ exactly one boundary token is present and can slide to $p$. As $K$ is smaller than $G$, induction gives uniqueness on $K$. Thus this same clear state with $p$ vacant belongs to $\mathcal K$. Keep it fixed while moving in $\mathcal R$ from a state avoiding the $R$-neighbors of $p$ to a first occupation of one of them. Such occupation is possible by fullness and nonempty exterior in a connected graph. Its token can now slide to $p$, contradicting absence of crossings.
+
+Hence $s=A+1$. Since $p$ can be occupied and vacated without crossing, some slide from $p$ into $H$ occurs. At that time the clear matched $A$-set accepts a token, proving $f=1$. The replacement $K'=G'[V(H')\cup\{p\}]$ is a path on $2A+2$ vertices with $A+1$ tokens. Its alternating placements together cover the path, and path packing connects all placements at this size. Thus its class at that size is full and $p$ can be on or off. With $p$ off its neighbor on the path is necessarily occupied, since the remaining $2A$ vertices hold at most $A$ tokens.
+
+Pair this path class with $\mathcal R$. All compatible pairs are connected as before, and no crossing is possible. Entry to $p$ from $R$ is blocked when $p$ is off. A departure to $R$ while $p$ is on would equally have been possible in the original class with the same $R$-state. Thus the compatible pairs constitute a full class in $G'$ and preserve the attainable states on $R\cup\{p\}$. This assignment is injective on the classes without crossings, since the image recovers $\mathcal R$ and the smaller-graph induction determines $\mathcal K$ at $s=A+1$.
+
+The two kinds of images are disjoint by presence or absence of a crossing. The graph $G'$ has fewer cycles, so has at most one full class of the given size by induction. Injectivity proves uniqueness on $G$, and both constructions give the asserted preservation.
+\end{proof}
+
+\section{Testing a vacancy}
+
+Suppose a connected cactus $Q$ is known to have a full class of $k$-token states. Given just $Q,k$ and a nonempty marked set $Z$ of at most two vertices, we ask if that class contains a state missing $Z$. In the two-vertex case assume that a path of bridges joins the marked vertices.
+
+For a singleton mark the answer is yes whenever $Q$ has another vertex, since a neighbor is occupiable. On a singleton graph the full class occupies it. For two marks, root the block incidence tree on the bridge path. If some cycle remains, choose a farthest cycle and let $p$ be its parent vertex. The corresponding $H$ is disjoint from the marked path, and $R$ is nonempty since the marks are distinct. Lemma~\ref{unique} preserves a full class of size $k$ and preserves the answer. The path joining the marks still consists of bridges. Repeat to obtain a tree $T$.
+
+The answer on $T$ is yes precisely for $k\le m(T,Z)$. The necessity follows from matchedness. For sufficiency, any matched $k$-set avoiding $Z$ belongs to the prescribed class by Lemma~\ref{tree}. The promise of fullness is used throughout. There is no need to find a representative of any intermediate class.
+
+\section{Growing the support}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Initialize $S=I$. Maintain that every vertex of $S$ can be occupied from $I$ using only vertices of $S$. This holds initially. To enlarge $S$, test a vertex $v$ outside it for the existence, inside $G[S]$, of a state reachable from $I$ having exactly one occupied neighbor of $v$. If the test succeeds, slide that token to $v$ to obtain a witness for $v$ in $G[S\cup\{v\}]$. All earlier witnesses remain valid. Add $v$ and restart the tests. If no test succeeds, return $S$. Indeed, if a sequence ever left $S$, its first such slide would witness a successful test.
+
+Here is the test. In each component $Q$ of $G[S]$ the projected class is full by the maintained property, at count $|I\cap Q|$. These classes can be used independently since slides within one component have no effect on another. Put $Z_Q=N_G(v)\cap Q$ and ignore empty marks. There are at most two marks in each component. With three, two cycles formed using paths from one marked vertex to each of the others inside $Q$ would share the edge from $v$ to the first mark. With two, a simple path joining the marks in $Q$ consists of bridges of $Q$, since each path edge already lies on a cycle through $v$ in $G$.
+
+Each nonempty $Z_Q$ can attain exactly one occupied vertex. For a single mark this follows from fullness. For two, if they can both be empty, walk from such a state to first occupation of either one. If they cannot both be empty, vacate one by occupying a neighbor in $Q$. The other must then be occupied. The vacancy test above tells whether zero is attainable. Thus the test at $v$ succeeds exactly when there is at least one marked component and at most one marked component unable to attain zero.
+
+There are at most $|V|$ additions and $O((|V|+1)^2)$ tests. Each test uses only connected component searches and the stated vacancy computations. Each substitution removes a cycle without increasing order. One can find a suitable branch even by trying every $p$ and each component of its deletion, checking the tree, two boundary vertices, nonempty exterior and retention of both marks. The branch parameters require at most three tree computations. For example, write $n=|V|$. Using an adjacency matrix, one scan of all candidate vertices $p$ takes $O((n+1)^3)$ elementary operations, since for fixed $p$ all components and their edge and boundary counts are found in one quadratic scan. Over all components in any one test there are at most $n$ substitutions, since each cycle block contributes at least one new vertex when traversing the incidence tree. The final tree computations take polynomial time as well. This gives a coarse bound of $O((n+1)^6)$ operations on indices and counts of $O(\log(n+2))$ bits, hence polynomial bit complexity. The algorithm never enumerates the sliding classes.
+
+Finally, connected states have the same support by reversibility. Every slide stays within a component of the induced graph on that support, so the component counts agree. Conversely suppose the supports agree and each component count agrees. Within each component of $G[U]$ the restrictions of both states belong to full classes, because all witnesses of support lie entirely inside $U$. These classes coincide by Lemma~\ref{unique}. Perform the component sequences in succession. They lift to $G$ since no vertex outside $U$ is occupied. This includes disconnected graphs and the empty support.
+\end{proof}
+
+\section{Scope and boundary examples}
+
+A full class need not have a crossing. Consider the triangle $pbc$ with the two edges $pr,rs$ attached. Start with tokens at $p,s$. By moving the first token around the triangle and moving the second between $r,s$ when $p$ is vacant, every vertex can be occupied. A first slide over $pr$ is impossible. At $p$ the token would have to move toward a token at $s$, and at $r$ it would have to move toward the token at $b$ or $c$. Here $H$ is the edge $bc$, $A=0$ and $f=1$.
+
+On an alternating even cycle every outside vertex has two singleton marked components that cannot be emptied. Growth stops at the initial occupied vertices. In the six-vertex counterexample of Francis and Prabhakaran~\cite[Figs.~1--2]{note}, numbered as there, the successive states
+\[
+ \{1,5\},\ \{1,3\},\ \{1,4\},\ \{1,6\},\ \{2,6\},\ \{3,6\}
+\]
+let the initial token on the path $1,2$ leave it. The graph has edges $12,23,34,46,35$. In the initial state and its alternative $\{2,5\}$, the path token is immobile after deleting edge $12$. In the first state it is isolated, and in the second the two tokens block one another at vertex $3$. The support calculation permits the other token to move first. No step assumes that an inability to escape in a disconnected auxiliary graph proves confinement in the original graph.
+
+The result concerns unrestricted token sliding and gives a polynomial decision procedure. It makes no claim on the length of a witnessing walk. The cactus condition is used both in finding a removable cycle and in delimiting the marked sets. The PSPACE-completeness result for general outerplanar graphs~\cite{ms} concerns a larger class.
+
+\begin{thebibliography}{9}
+\bibitem{bh}
+N. Banerjee and D. A. Hoang.
+\emph{Token Sliding and Jumping on Graphs of Small Treewidth: Of Hardness and Tractability}.
+\href{https://arxiv.org/abs/2612.35252v1}{arXiv:2612.35252v1}, 2026, Section~6.
+
+\bibitem{tree}
+E. D. Demaine, M. L. Demaine, E. Fox-Epstein, D. A. Hoang, T. Ito, H. Ono, Y. Otachi, R. Uehara and T. Yamada.
+\emph{Linear-Time Algorithm for Sliding Tokens on Trees}.
+\href{https://arxiv.org/abs/1406.6576v2}{arXiv:1406.6576v2}, 2014.
+
+\bibitem{block}
+M. C. Francis and V. Prabhakaran.
+\emph{Token sliding independent set reconfiguration on block graphs}.
+\href{https://arxiv.org/abs/2410.07060v1}{arXiv:2410.07060v1}, 2024.
+Conference version in FSTTCS 2025, \href{https://doi.org/10.4230/LIPIcs.FSTTCS.2025.31}{LIPIcs 360, article 31}.
+
+\bibitem{note}
+D. A. Hoang.
+\href{https://hoanganhduc.github.io/events/ISAAC2016/note.pdf}{\emph{A note regarding \textquotedblleft Sliding Tokens on a Cactus\textquotedblright}}.
+14 July 2024.
+
+\bibitem{hu}
+D. A. Hoang and R. Uehara.
+\emph{Sliding Tokens on a Cactus}.
+ISAAC 2016, \href{https://doi.org/10.4230/LIPIcs.ISAAC.2016.37}{LIPIcs 64, article 37}.
+
+\bibitem{withdrawn}
+D. A. Hoang and R. Uehara.
+\emph{Polynomial-Time Algorithms for Sliding Tokens on Cactus Graphs and Block Graphs}.
+\href{https://arxiv.org/abs/1705.00429v1}{arXiv:1705.00429v1}, 2017.
+The \href{https://arxiv.org/abs/1705.00429v2}{withdrawal notice} of 2018 concerns Proposition~20 on block graphs.
+
+\bibitem{ms}
+A. E. Mouawad and S. Siebertz.
+\emph{Mobile constraint logic and token sliding on outerplanar graphs}.
+\href{https://arxiv.org/abs/2612.37995v1}{arXiv:2612.37995v1}, 2026.
+\end{thebibliography}
+\end{document}
